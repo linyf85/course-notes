@@ -1,0 +1,285 @@
+:: stats-bayes | stats | probability | na | na | 贝叶斯：由结果反推来源
+tags: 全概率 条件概率 后验
+match: 知各来源比例和条件概率，反问来源。
+setup: 用互斥完备事件划分来源。
+step: 列各来源先验与产生结果的概率。
+step: 分母把各来源乘积相加。
+step: 目标来源的乘积除以总概率。
+formula: P(A_i\mid B)=\frac{P(A_i)P(B\mid A_i)}{\sum_jP(A_j)P(B\mid A_j)}
+problem: 甲线占 20%，次品率 40%；乙线占 80%，次品率 22.5%，抽到次品来自甲线概率？
+answer: $0.08/(0.08+0.18)=4/13$。
+trap: 正向条件概率不是反向后验。
+note: ../n5-01.html
+
+:: stats-cdf-transform | stats | random | na | na | 随机变量变换：先求分布函数
+tags: 平方 密度 支持集 分布函数
+match: 已知 $X$ 的分布，求非单调变换 $Y=g(X)$。
+setup: 先找 $Y$ 的值域。
+step: 将 $g(X)\le y$ 改写为对 $X$ 的限制。
+step: 分区间求概率并补齐两端。
+step: 连续情形在内部求导取密度。
+formula: F_Y(y)=P(g(X)\le y),\quad f_Y(y)=F_Y'(y)
+problem: $X$ 均匀于 $[-2,2]$，$Y=X^2$ 在 $0<y<4$ 的分布函数和密度。
+answer: $F_Y(y)=\sqrt y/2$，$f_Y(y)=1/(4\sqrt y)$。
+trap: 平方要计正、负两侧。
+note: ../n5-01.html
+
+:: stats-joint-marginal | stats | random | na | na | 联合密度：边缘与条件
+tags: 二维联合 支持域 累积 密度
+match: 给二维密度的有效区域，求边缘或条件。
+setup: 先按区域画切片。
+step: 固定保留变量，积分消去另一个。
+step: 条件密度用联合除相应边缘。
+step: 写出条件的取值区间并验积分为 1。
+formula: f_X(x)=\int_{\mathbb R} f_{X,Y}(x,y)\,dy,\quad f_{Y\mid X=x}(y)=\frac{f_{X,Y}(x,y)}{f_X(x)}
+problem: $f_{X,Y}=2$ 在 $0<y<x<1$。
+answer: $f_X(x)=2x$；固定 $x$ 后，$0<y<x$ 上条件密度 $1/x$。
+trap: 积分上下限通常由支持集决定。
+note: ../n5-01.html
+
+:: stats-clt-mean | stats | random | na | na | 中心极限定理与样本均值
+tags: CLT 标准误 正态近似
+match: 求大样本均值落入某区间的近似概率。
+setup: 独立同分布且方差有限非零。
+step: 写均值的均值和标准误。
+step: 将区间两端分别标准化。
+step: 用标准正态分布函数之差。
+formula: P(a\le\bar X\le b)\approx\Phi((b-\mu)/(\sigma/\sqrt n))-\Phi((a-\mu)/(\sigma/\sqrt n))
+problem: 个体均值 20、标准差 8，64 个观测的均值落在 19 至 21 的概率？
+answer: 标准误 1，近似 $0.6827$。
+trap: 个体标准差不是均值的标准误。
+note: ../n5-01.html
+
+:: stats-mle-exponential | stats | inference | na | na | 指数分布的极大似然估计
+tags: 极大似然 率 尺度
+match: 给独立样本，估计指数分布率参数。
+setup: 确定密度是 $\lambda e^{-\lambda x}$ 的率参数约定。
+step: 密度相乘得到似然。
+step: 取对数、求导、求驻点。
+step: 检查最大值后代入样本。
+formula: \ell(\lambda)=n\log\lambda-\lambda\sum_i x_i,\quad\hat\lambda=n/\sum_i x_i
+problem: 样本 1、2、3 的率估计。
+answer: $0.5$，尺度估计为 2。
+trap: 率和尺度互为倒数。
+note: ../n5-02.html
+
+:: stats-mean-ci | stats | inference | na | na | 方差未知的均值区间估计
+tags: 置信区间 t分布 双侧
+match: 给正态总体的样本均值、标准差及样本量，求双侧区间。
+setup: 独立正态抽样，标准差未知。
+step: 置信水平决定 $\alpha$。
+step: 取自由度 $n-1$ 的 $1-\alpha/2$ 分位数。
+step: 样本均值两边加减临界值乘标准误。
+formula: \bar x\pm t_{1-\alpha/2,n-1}\frac{s}{\sqrt n}
+problem: $n=25,\bar x=12,s=5,t_{0.975,24}=2.064$。
+answer: 区间 $(9.936,14.064)$。
+trap: 95% 指方法的重复抽样覆盖率，不是固定参数的后验概率。
+note: ../n5-02.html
+
+:: stats-chi-fit | stats | tests | na | na | 卡方拟合优度
+tags: Pearson 观测频数 期望频数
+match: 检验类别频数是否符合指定概率。
+setup: 类别互斥、样本独立，期望频数不太稀。
+step: 总样本量乘理论概率得到各期望频数。
+step: 求标准化平方偏差之和，扣除拟合参数的自由度。
+step: 查卡方右尾临界值。
+formula: X^2=\sum_i(O_i-E_i)^2/E_i,\quad \nu=k-1-r
+problem: 40 次出现两类各 25、15 次，检验各占一半，5% 水平。
+answer: 卡方值 2.5、自由度 1，小于 3.841，不拒绝。
+trap: 不能把概率直接当期望次数。
+note: ../n5-02.html
+
+:: stats-oneway-anova | stats | anova | na | na | 单因素方差分析
+tags: ANOVA 组间 组内 平方和
+match: 比较一个因素多个水平的总体均值。
+setup: 经典检验用独立、正态、同方差误差。
+step: 用组样本量加权求组间平方和。
+step: 求各观测相对组均值的组内平方和。
+step: 分别除自由度，形成 F 并查右尾。
+formula: F=\frac{SS_{\rm between}/(k-1)}{SS_{\rm within}/(N-k)}
+problem: 三组为 (1,2)、(3,4)、(5,6)。
+answer: 组间 16、组内 1.5；$F=16$，自由度 $(2,3)$。
+trap: 拒绝全组均值相同不代表任意两组都不同。
+note: ../n5-02.html
+
+:: stats-simple-regression | stats | regression | na | na | 一元线性回归：拟合与预测
+tags: 最小二乘 斜率 截距
+match: 拟合带截距的直线并预测。
+setup: 分清自变量与响应，横坐标不全相同。
+step: 算两坐标均值、中心化叉积和横轴平方和。
+step: 叉积和除横轴平方和得到斜率，通过均值点定截距。
+step: 代回预测并检查是否外推。
+formula: \hat\beta_1=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},\quad\hat\beta_0=\bar y-\hat\beta_1\bar x
+problem: 数据 $(1,2),(2,3),(3,5)$，预测 $x=2$。
+answer: 斜率 $3/2$、截距 $1/3$、预测 $10/3$。
+trap: 不要求穿过全部数据点。
+note: ../n5-02.html
+
+:: stats-bootstrap-se | stats | simulation | na | na | Bootstrap 估标准误
+tags: 自助法 有放回 重抽样
+match: 难解析求统计量标准误时用经验抽样分布。
+setup: 独立样本的普通非参数 Bootstrap，每次同样本量。
+step: 有放回抽成新样本。
+step: 重算同一统计量多次。
+step: 重算值的样本标准差是标准误估计。
+formula: \widehat{\rm SE}_{\rm boot}=\sqrt{\frac{\sum_{b=1}^B(\hat\theta_b^*-\bar\theta^*)^2}{B-1}}
+problem: 教学示例重算出 2、3、4。
+answer: 标准误估计为 1；实际应使用远多于三次。
+trap: 无放回且抽足样本量只会重排。
+note: ../n5-03.html
+
+:: stats-markov-stationary | stats | process | na | na | 马尔可夫链的平稳分布
+tags: 转移矩阵 状态分布
+match: 求一步演化后仍不变的概率向量。
+setup: 行随机矩阵，概率写行向量。
+step: 解 $\pi P=\pi$。
+step: 加入归一化。
+step: 检查概率非负；若问长期收敛另查周期等条件。
+formula: \pi P=\pi,\quad\sum_i\pi_i=1,\quad\pi_i\ge0
+problem: 两态间 1 到 2 概率 $1/4$，2 到 1 概率 $1/2$。
+answer: $(2/3,1/3)$。
+trap: 平稳分布存在不等于任意初态都收敛。
+note: ../n5-03.html
+
+:: stats-monte-carlo-integral | stats | simulation | na | na | 蒙特卡罗估计定积分
+tags: 均匀抽样 期望 数值积分
+match: 用重复随机样本近似定积分。
+setup: 在 $[a,b]$ 上独立均匀抽样。
+step: 将积分写成区间长度乘期望。
+step: 代入各样本求平均。
+step: 最后乘区间长度，可另估标准误。
+formula: \widehat I=(b-a)\frac1n\sum_{i=1}^n f(U_i)
+problem: 对 $\int_0^1x^2 dx$，恰抽到 $1/4,3/4$。
+answer: 一次估计 $5/16$，不等于真实值 $1/3$。
+trap: 区间长度不是 1 时不能漏乘。
+note: ../n5-04.html
+
+:: ai-binary-conversion | ai | data | na | na | 二进制位权换算
+tags: 进制 位权 无符号
+match: 无符号二进制整数转十进制。
+setup: 最右是第 0 位。
+step: 给每位写 $2^i$。
+step: 只留 1 对应的项。
+step: 相加并注明十进制。
+formula: N=\sum_{i=0}^{m-1}b_i2^i
+problem: $110101_2$ 转十进制。
+answer: $32+16+4+1=53$。
+trap: 补码最高位约定不同。
+note: ../n6-01.html
+
+:: ai-image-bytes | ai | data | na | na | 图像分辨率、位深和容量
+tags: RGB 像素 字节 无压缩
+match: 求裸像素数据大小。
+setup: 不计文件头、行填充和压缩。
+step: 宽乘高求像素数。
+step: 乘通道数和每通道位数。
+step: 除 8 换字节，再按约定换 KiB。
+formula: \mathrm{Bytes}=WHCb/8
+problem: 64×32 的 RGB，每通道 8 bit。
+answer: 6144 Byte，即 6 KiB。
+trap: 每像素已经是 24 bit 时不能再乘通道数。
+note: ../n6-01.html
+
+:: ai-bfs-unweighted | ai | search | na | na | BFS 的无权图最少步数
+tags: 队列 广度优先 状态空间
+match: 边代价相同，找最少动作的路径。
+setup: 状态为顶点，边为动作，用先进先出队列。
+step: 起点打标入队，距离零。
+step: 邻居首次发现时记录距离和前驱后入队。
+step: 到目标后回溯前驱。
+formula: d(v)=d(u)+1,\quad \mathrm{pred}(v)=u
+problem: 边为 $A\to B,A\to C,B\to D,C\to E,E\to D$。
+answer: $A\to B\to D$，两步。
+trap: 带权图不保证最小总代价。
+note: ../n6-02.html
+
+:: ai-confusion-metrics | ai | evaluate | na | na | 混淆矩阵的 P、R 与 F1
+tags: 精确率 召回率 分类指标
+match: 已知二分类各类计数，求指标。
+setup: 区分实际值、预测值和正类。
+step: 精确率分母是预测为正。
+step: 召回率分母是真实为正。
+step: F1 是二者的调和平均。
+formula: P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2TP}{2TP+FP+FN}
+problem: $TP=30,FP=10,FN=20,TN=40$。
+answer: P=0.75，R=0.60，$F_1=2/3$。
+trap: 分母为零时看题设的处理约定。
+note: ../n6-02.html
+
+:: ai-kmeans-iteration | ai | ml | na | na | K-means 一轮手算
+tags: 聚类 质心 欧氏距离
+match: 给起始中心和样本，要做一轮分配更新。
+setup: 标准 K-means 用欧氏距离。
+step: 比较每个点到各质心的距离。
+step: 选最近质心，并列按题设。
+step: 各簇全部样本的坐标均值作为新中心。
+formula: \mu_j^{\rm new}=\frac1{|C_j|}\sum_{x_i\in C_j}x_i
+problem: 数据 0、2、9、11，中心 0 和 9。
+answer: 更新成 1 和 10。
+trap: 不是一边分组一边更新质心。
+note: ../n6-02.html
+
+:: ai-pca-variance | ai | ml | na | na | PCA 保留多少主成分
+tags: PCA 降维 协方差 解释方差
+match: 给样本或协方差矩阵，按阈值选保留维数。
+setup: 样本先中心化，是否标准化看量纲和题设。
+step: 求协方差特征值及单位特征向量。
+step: 按特征值降序算累计方差比。
+step: 选达到阈值的最少成分并按其方向投影。
+formula: R_m=\frac{\sum_{i=1}^{m}\lambda_i}{\sum_{i=1}^{d}\lambda_i}
+problem: 协方差 $\operatorname{diag}(9,3,0)$，解释至少 90% 方差。
+answer: 一项为 75%，两项为 100%，需两个。
+trap: 特征向量是方向，特征值是对应方差。
+note: ../n6-02.html
+
+:: ai-cnn-output | ai | deep | na | na | 卷积层输出尺寸
+tags: CNN 通道 stride padding
+match: 给输入、卷积核、步长和填充，算输出形状。
+setup: 无空洞、两侧对称填充。
+step: 每个空间维度先加两侧填充再减核大小。
+step: 除以步长向下取整，再加一。
+step: 输出通道读卷积核个数。
+formula: H_{\rm out}=\left\lfloor\frac{H_{\rm in}+2P-K}{S}\right\rfloor+1
+problem: 输入 25×25×3，16 个 3×3 核，步长 2、填充 1。
+answer: 13×13×16。
+trap: 不能把核尺寸当输出通道。
+note: ../n6-03.html
+
+:: ai-rnn-unroll | ai | deep | na | na | RNN 隐藏状态逐步递推
+tags: RNN 隐藏态 共享参数
+match: 给输入序列及权重，手算每时刻。
+setup: 先读激活函数、初态和递推式。
+step: 用首个输入和初态算第一步。
+step: 逐次使用上一隐藏态。
+step: 按输出映射求每步或最后一步。
+formula: h_t=\phi(W_xx_t+W_hh_{t-1}+b_h),\quad y_t=\psi(W_yh_t+b_y)
+problem: $h_0=0,h_t=2x_t+h_{t-1}/2,y_t=3h_t$，输入 1、2。
+answer: 隐藏态 2、5；输出 6、15。
+trap: 别每次重用 $h_0$。
+note: ../n6-03.html
+
+:: ai-attention-row | ai | nlp | na | na | 缩放点积注意力
+tags: Transformer Query Key Value Softmax
+match: 给查询、键和值，求注意力输出。
+setup: 确认键维数及掩码。
+step: 查询和每个键点积，除以维数平方根。
+step: 如有掩码先屏蔽，再对一行 Softmax。
+step: 对值向量作加权和。
+formula: \operatorname{Attention}(Q,K,V)=\operatorname{softmax}(QK^\top/\sqrt{d_k})V
+problem: 两个键得分相同，无掩码，值为 2、6。
+answer: 权重各一半，输出 4。
+trap: 加权的是值，不是键。
+note: ../n6-04.html
+
+:: ai-gradient-step | ai | deep | na | na | 梯度下降的一步更新
+tags: 梯度下降 BP 学习率
+match: 给损失或梯度，算下一步参数。
+setup: 先看优化方向，这里最小化。
+step: 在当前参数求导。
+step: 学习率乘梯度，从原参数减去。
+step: 需要时比较更新前后损失。
+formula: \theta_{t+1}=\theta_t-\eta\nabla L(\theta_t)
+problem: $L(w)=(w-3)^2,w_0=1,\eta=0.1$。
+answer: 梯度 -4，$w_1=1.4$。
+trap: BP 是算梯度，不是优化器的更新规则。
+note: ../n6-05.html
