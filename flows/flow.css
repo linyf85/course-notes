@@ -59,3 +59,19 @@ dialog .results ul{display:block;max-height:40vh}
  body[data-view=reading] .directory{display:none}
  .read-tools{margin-top:-5px}
 }
+/* Related models are nested; the initial screen shows branches, not a flat card list. */
+:root{--directory-width:274px}
+.tree-branch{margin:2px 0 3px}
+.tree-branch>summary{display:list-item;cursor:pointer;color:#524f49;border-radius:5px;padding:6px 5px;line-height:1.43;min-height:35px;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.tree-branch>summary:hover{background:#eeedea}
+.tree-branch>summary::marker{font-size:.82em;color:#746e63}
+.tree-branch[open]>summary{color:var(--text)}
+.tree-branch.subject>summary{font-weight:740;padding-left:7px;min-height:39px}
+.tree-children{border-left:1px solid #dedbd4;margin:0 0 4px 10px;padding-left:7px}
+.tree-leaves{list-style:none;padding:0;margin:0}
+.tree-leaves .tree-item{padding-left:3px;gap:5px;font-size:13px;min-height:34px}
+.tree-leaves .doc-icon{width:13px;flex:none}
+@media(max-width:740px){
+ .tree-branch>summary{min-height:41px;padding-top:9px;padding-bottom:8px}
+ .tree-leaves .tree-item{min-height:41px;font-size:14px}
+}
