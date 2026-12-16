@@ -1,0 +1,259 @@
+:: complex-roots | complex | analytic | na | na | 复数开方
+tags: 极坐标 辐角 n次根
+match: 求非零复数的全部 $n$ 次根。
+setup: 先化极坐标 $w=re^{i\theta}$。
+step: 根模取 $r^{1/n}$。
+step: 辐角先加 $2k\pi$ 再除以 $n$。
+step: 从 $k=0$ 到 $n-1$ 枚举。
+formula: z_k=r^{1/n}e^{i(\theta+2k\pi)/n}
+problem: 求 $z^3=-8$ 的根。
+answer: $1+i\sqrt3,-2,1-i\sqrt3$。
+trap: 不能只算主辐角对应的一根。
+note: ../n4-01.html
+
+:: complex-cr | complex | analytic | na | na | C–R 方程与共轭调和
+tags: 解析 实部 共轭调和 CR
+match: 由实部求解析函数或检查一对实、虚部。
+setup: 假定一阶偏导连续，区分一点可导与区域解析。
+step: 检查实部调和。
+step: 由 $v_y=u_x$ 对 $y$ 积分，保留 $x$ 的任意函数。
+step: 再用 $v_x=-u_y$ 确定余项。
+formula: u_x=v_y,\quad u_y=-v_x
+problem: 实部为 $x^2-y^2+2x$ 的整函数。
+answer: $f=z^2+2z+iC$，$C$ 为实数。
+trap: 有孔区域不能只凭调和性断言有全局单值共轭。
+note: ../n4-01.html
+
+:: complex-cauchy | complex | integrals | na | na | Cauchy 积分：分母幂次决定求导阶数
+tags: 柯西积分公式 围道 解析
+match: 被积函数可写 $g(z)/(z-a)^{m+1}$，$g$ 在围道及内部解析。
+setup: 判断 $a$ 是否内部、围道是否正向。
+step: 内部时读取幂次 $m+1$。
+step: 求 $g^{(m)}(a)$ 并除以 $m!$。
+step: 乘 $2\pi i$；无内部奇点时为零。
+formula: \oint_C\frac{g(z)}{(z-a)^{m+1}}\,dz=\frac{2\pi i}{m!}g^{(m)}(a)
+problem: 逆时针沿 $|z|=2$ 积分 $e^z/(z-1)^3$。
+answer: $\pi i e$。
+trap: 三次幂是二阶导，奇点在围道上另行处理。
+note: ../n4-02.html
+
+:: complex-laurent | complex | series | na | na | Laurent 展开按圆环选方向
+tags: 泰勒 洛朗 几何级数 收敛域
+match: 同一函数围绕同一中心在不同圆环展开。
+setup: 找奇点距展开中心的距离。
+step: 简单分式分开判断。
+step: 选模小于 1 的比值作几何级数。
+step: 合并并写收敛圆环。
+formula: (1-w)^{-1}=\sum_{n=0}^{\infty}w^n,\quad|w|<1
+problem: $1/(z-2)$ 在 $|z|<2$ 与 $|z|>2$。
+answer: 内区 $-\sum z^n/2^{n+1}$，外区 $\sum 2^n/z^{n+1}$，皆从 $n=0$。
+trap: 不能不写收敛域。
+note: ../n4-02.html
+
+:: complex-residue-type | complex | residues | na | na | 孤立奇点与留数
+tags: 可去 本质 极点 留数 洛朗主部
+match: 要判定孤立奇点类型并求留数。
+setup: 先消去公因子或检查 Laurent 主部。
+step: 无负幂可去，有限负幂是极点，无穷负幂是本质奇点。
+step: 无论何种奇点，留数取 $(z-a)^{-1}$ 的系数。
+step: 若是 $m$ 阶极点，用高阶导数公式。
+formula: \operatorname{Res}_{a}f=\frac1{(m-1)!}\left.\frac{d^{m-1}}{dz^{m-1}}\big[(z-a)^mf(z)\big]\right|_{z=a}
+problem: $e^z/z^2$ 在 0。
+answer: 二阶极点，留数 1。
+trap: 最高负幂决定极点阶数，不是留数所在的幂次。
+note: ../n4-02.html
+
+:: complex-contour | complex | residues | na | na | 留数定理与围道方向
+tags: 围道积分 留数 逆时针
+match: 闭合围道内有孤立奇点。
+setup: 围道不经过奇点，先标方向。
+step: 只选包含的奇点。
+step: 求各留数并相加。
+step: 逆时针乘 $2\pi i$，反向变号。
+formula: \oint_C f(z)\,dz=2\pi i\sum_{a\ {\rm inside}\ C}\operatorname{Res}_a f
+problem: 逆时针 $|z|=2$ 积分 $1/[(z-1)(z-3)]$。
+answer: 只含 1，留数 $-1/2$，得到 $-\pi i$。
+trap: 围道外的极点不参与。
+note: ../n4-02.html
+
+:: complex-real-integral | complex | residues | na | na | 留数法求整条实轴积分
+tags: 反常积分 圆弧估计
+match: 实轴无极点，且有理函数分母次数至少高二次。
+setup: 取实段加上半圆构成正向围道。
+step: 找上半平面极点与留数。
+step: 用 $O(R^{-2})$ 和圆弧长 $\pi R$ 证明弧积分消失。
+step: 令 $R\to\infty$ 得实积分。
+formula: \int_{-\infty}^{\infty}f(x)\,dx=2\pi i\sum_{\operatorname{Im}a>0}\operatorname{Res}_{a}f
+problem: 积分 $1/(x^2+4)$。
+answer: 只取 $2i$，留数 $1/(4i)$，积分 $\pi/2$。
+trap: 不能省略圆弧估计；实轴极点要另处理。
+note: ../n4-02.html
+
+:: linear-system-rank | linear | systems | na | na | 含参数的线性方程组
+tags: 高斯消元 秩 解的分类
+match: 含参数求无解、唯一或无穷多解。
+setup: 写增广矩阵，暂不除可能为零的参数式。
+step: 找主元退化值并分别代回。
+step: 比较系数矩阵和增广矩阵的秩。
+step: 有解时数自由变量并写通解。
+formula: Ax=b\text{ 有解}\iff r(A)=r([A\mid b]),\qquad \dim\ker A=n-r(A)
+problem: 讨论 $x+y=1,x+ay=b$。
+answer: $a\ne1$ 唯一；$a=1,b=1$ 无穷多；$a=1,b\ne1$ 无解。
+trap: 不要未经讨论先除 $a-1$。
+note: ../n7-01.html
+
+:: linear-det | linear | determinants | na | na | 行消元算行列式
+tags: 三角矩阵 换行 符号
+match: 用行变换把矩阵化三角。
+setup: 行加倍数不改行列式，交换变号，倍乘计因子。
+step: 先尽量用不改行列式的操作。
+step: 记录任何交换或倍乘。
+step: 乘最终对角元，再除以累计因子。
+formula: \det A_{\rm tri}=(-1)^s\Bigl(\prod_j k_j\Bigr)\det A
+problem: 求 $\begin{vmatrix}0&1&0\\2&3&0\\1&0&4\end{vmatrix}$。
+answer: 交换前两行，三角行列式为 8，原式为 -8。
+trap: 行倍乘不能像解方程组那样不记因子。
+note: ../n7-01.html
+
+:: linear-basis | linear | vector-spaces | na | na | 向量组的极大无关组
+tags: 基 秩 主元列 线性表示
+match: 要选原向量组的一组基或表示其余向量。
+setup: 向量按列排入 $A$。
+step: 行消元找到主元列编号。
+step: 回原矩阵取同号列。
+step: 用原始基向量联立方程求表示系数。
+formula: \dim\operatorname{span}(v_1,\ldots,v_m)=r([v_1\ \cdots\ v_m])
+problem: $(1,1,0)^T,(0,1,1)^T,(2,3,1)^T$。
+answer: 第三列等于第一列的 2 倍加第二列，前两列即基。
+trap: 消元后的列不能直接当原列空间的一组基。
+note: ../n7-01.html
+
+:: linear-inverse | linear | matrices | na | na | 用增广矩阵求逆
+tags: 求逆 可逆 单位矩阵
+match: 给定方阵求逆或判可逆。
+setup: 写 $[A\mid I]$。
+step: 所有行操作同时做两边。
+step: 左边化为单位矩阵即取右边。
+step: 若无足够主元则不可逆，用乘积验算可逆结果。
+formula: [A\mid I]\ \longrightarrow\ [I\mid A^{-1}]
+problem: 求 $\begin{pmatrix}2&1\\1&1\end{pmatrix}$ 的逆。
+answer: $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$。
+trap: 不允许只变左边，或混用列操作。
+note: ../n7-02.html
+
+:: linear-eigen | linear | diagonalization | na | na | 相似对角化与重根
+tags: 特征值 特征向量 代数重数 几何重数
+match: 判对角化或求相似矩阵。
+setup: 在指定数域解特征方程。
+step: 对每个 $\lambda$ 解 $(A-\lambda I)v=0$。
+step: 总计有 $n$ 个独立特征向量才可对角化。
+step: 将向量按列排入 $P$，按同序排列 $D$。
+formula: AP=PD,\quad P^{-1}AP=D
+problem: $\begin{pmatrix}2&1\\0&2\end{pmatrix}$ 能否对角化？
+answer: 2 的代数重数 2、几何重数 1，不能。
+trap: 重根不必然妨碍对角化。
+note: ../n7-02.html
+
+:: linear-symmetric | linear | diagonalization | na | na | 实对称矩阵正交对角化
+tags: 正交 归一 特征基
+match: 要求正交矩阵而非一般相似矩阵。
+setup: 先求各特征子空间。
+step: 不同特征值的空间正交。
+step: 同一空间必要时做 Gram–Schmidt，再归一。
+step: 排列并验证 $Q^TQ=I$ 与对角元次序。
+formula: Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)
+problem: 正交对角化 $\begin{pmatrix}2&1\\1&2\end{pmatrix}$。
+answer: 取 $(1,1)^T/\sqrt2$ 与 $(1,-1)^T/\sqrt2$，对角元 3、1。
+trap: 只正交但不归一不能把逆写成转置。
+note: ../n7-02.html
+
+:: linear-quadratic | linear | quadratic | na | na | 二次型正定与参数范围
+tags: 顺序主子式 Sylvester 合同
+match: 从二次型判正定。
+setup: 对称矩阵的交叉项系数平分。
+step: 按变量顺序算每个顺序主子式。
+step: 要求全部严格为正。
+step: 零边界值只能排除正定，需另判类型。
+formula: q\text{ 正定}\iff \det A_{1:k,1:k}>0\quad(k=1,\ldots,n)
+problem: $2x^2+4xy+ay^2$ 何时正定？
+answer: 主子式 $2$、$2a-4$，故 $a>2$。
+trap: 不能把正定规则改成「非负即半正定」。
+note: ../n7-02.html
+
+:: thermo-first-law | thermo | first-law | na | na | 第一律：热量、内能与功
+tags: 理想气体 等压 等容 过程
+match: 给理想气体的路径和初末态，求吸热或做功。
+setup: 吸热与气体对外做功均取正。
+step: 用状态方程求 $\Delta T$，定容热容视为常数时算 $\Delta U$。
+step: 由路径求功，等容为零，准静态等压用 $p\Delta V$。
+step: 代第一律得到热量。
+formula: \Delta U=Q-W,\quad \Delta U=nC_V\Delta T
+problem: 一摩尔单原子理想气体准静态等压升温 $\Delta T$。
+answer: $W=R\Delta T,\Delta U=3R\Delta T/2,Q=5R\Delta T/2$。
+trap: 热与功依赖路径。
+note: ../n8-01.html
+
+:: thermo-adiabatic | thermo | first-law | na | na | 可逆绝热的终态和功
+tags: 绝热 泊松关系 比热容比
+match: 给理想气体绝热的体积或压强比。
+setup: 可逆、定量且 $\gamma$ 视为常数时才用泊松关系。
+step: 选已知量匹配的关系。
+step: 求终态温度和其余状态量。
+step: $Q=0$，取对外做功正则 $W=-\Delta U$。
+formula: pV^\gamma=\mathrm{const},\quad TV^{\gamma-1}=\mathrm{const}
+problem: 单原子气体可逆绝热膨胀到两倍体积。
+answer: $T_2/T_1=2^{-2/3}$。
+trap: 绝热自由膨胀不可逆，不能套泊松关系。
+note: ../n8-01.html
+
+:: thermo-cycle | thermo | cycles | na | na | 热机净功与卡诺上限
+tags: 卡诺 循环 热效率
+match: 判断给定热机能否实现。
+setup: $Q_H,Q_C$ 为吸、排热的正量。
+step: 循环净内能变化为零。
+step: 算 $W=Q_H-Q_C$ 和效率。
+step: 两恒温热源用开尔文温度查卡诺上限。
+formula: \eta=1-Q_C/Q_H\le1-T_C/T_H
+problem: 600 K 和 300 K 间吸 1000 J，放 400 J，可行吗？
+answer: 声称效率 60%，超过 50%，不可能。
+trap: 温标不能直接用摄氏度。
+note: ../n8-01.html
+
+:: thermo-entropy | thermo | entropy | na | na | 理想气体熵变
+tags: 自由膨胀 熵增加 状态函数
+match: 已知两平衡态，求系统或整体熵变。
+setup: 对理想气体和近似常数 $C_V$，用始末态算。
+step: 代入温度比和体积比。
+step: 恒温热源的熵变用它吸到的热量除以自身温度。
+step: 系统与环境相加，孤立整体应非负。
+formula: \Delta S=nC_V\ln(T_2/T_1)+nR\ln(V_2/V_1)
+problem: 一摩尔气体绝热自由膨胀至两倍体积。
+answer: $T$ 不变，气体熵变 $R\ln2$。
+trap: 不可逆时实际 $Q/T$ 不是系统熵变。
+note: ../n8-01.html
+
+:: thermo-maxwell | thermo | entropy | na | na | 热力学势与 Maxwell 关系
+tags: 自由能 混合偏导 固定变量
+match: 将熵偏导改写成可由状态方程求的量。
+setup: 固定粒子数时 $dF=-S\,dT-p\,dV$。
+step: 选自然变量匹配的势。
+step: 读出各一阶偏导，令二阶混合偏导相等。
+step: 代给定状态方程。
+formula: \left(\frac{\partial S}{\partial V}\right)_T=\left(\frac{\partial p}{\partial T}\right)_V
+problem: $p=nRT/V$，求左边。
+answer: $nR/V$。
+trap: 保留偏导的固定变量和符号。
+note: ../n8-01.html
+
+:: thermo-molecular-speed | thermo | statistics | na | na | 三种分子特征速率
+tags: 麦克斯韦 分布 最概然 方均根
+match: 给温度与分子质量，要分清三种特征速率。
+setup: 平衡麦克斯韦速率分布，开尔文温度。
+step: 分布峰值给最概然速率。
+step: 一阶矩给平均速率。
+step: 二阶矩先取均值再开根得方均根速率。
+formula: v_p=\sqrt{2k_BT/m},\quad\bar v=\sqrt{8k_BT/(\pi m)},\quad v_{\rm rms}=\sqrt{3k_BT/m}
+problem: 同种气体绝对温度变成 4 倍。
+answer: 三种速率均变为 2 倍。
+trap: 速率均值不是速度矢量的均值。
+note: ../n8-01.html
