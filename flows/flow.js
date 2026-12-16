@@ -1,10 +1,10 @@
 "use strict";
 const cards=JSON.parse(document.getElementById("flow-data").textContent), byId=new Map(cards.map(c=>[c.id,c]));
-const get=id=>document.getElementById(id), q=get("q"), fields=["equation","domain","boundary","source"].map(get);
+const get=id=>document.getElementById(id), q=get("q"), fields=["subject","equation","domain","boundary","source"].map(get);
 const search=get("search-dialog"), compare=get("compare-dialog"), list=get("result-list");
 const articles=[...document.querySelectorAll(".flow-card")], items=[...document.querySelectorAll(".tree-item")];
 const heading=get("crumb-current"), reading=get("reading"), home=get("library-home");
-const keyFields=["type","area","bc","src"];
+const keyFields=["subject","type","area","bc","src"];
 const canonical=s=>s.toLowerCase().replace(/[，。；、,;：:？?()（）]/g," ")
  .replace(/lplace|laplace/g,"laplace").replace(/无界(?:情况)?(?:下)?(?:的)?|全空间|整条实轴/g,"全直线")
  .replace(/热(?:传导)?方程/g,"热传导").replace(/波动方程/g,"波动")
