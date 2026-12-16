@@ -1,0 +1,207 @@
+:: snell-critical | optics | interface | na | na | 折射与全反射
+tags: 斯涅尔 临界角 折射
+match: 给两种介质折射率和入射角，判断有没有传播的折射光。
+setup: 各角从法线量，标清入射侧。
+step: 写 $n_1\sin\theta_1=n_2\sin\theta_2$。
+step: 只在 $n_1>n_2$ 时求临界角，与入射角比较。
+step: 未超过临界角时求折射角，核对偏折方向。
+formula: \theta_c=\arcsin(n_2/n_1),\quad n_1>n_2
+problem: 折射率 1.50 的玻璃以 $45^\circ$ 射向空气。
+answer: 临界角约 $41.8^\circ$，发生全反射。
+trap: 从低折射率射向高折射率侧不能全反射。
+note: ../n2-01.html
+
+:: brewster-p | optics | interface | na | na | 布儒斯特角与反射偏振
+tags: 菲涅耳 p偏振 s偏振
+match: 问透明界面上 p 反射恰好消失的角度。
+setup: p 的电场在入射面内，s 垂直入射面。
+step: 标清 $n_1,n_2$。
+step: 反射与折射方向正交，联立折射定律。
+step: 检查反射是否仍有 s 分量。
+formula: \tan\theta_B=n_2/n_1,\quad\theta_B+\theta_2=90^\circ
+problem: 空气射向折射率 1.50 的玻璃。
+answer: $\theta_B\approx56.3^\circ$。
+trap: 布儒斯特角不是临界角。
+note: ../n2-01.html
+
+:: optical-beats | optics | superposition | na | na | 拍频与包络
+tags: 差频 同频近似 光强
+match: 求接近频率光束的明暗起伏周期。
+setup: 在固定位置对光学载波周期平均。
+step: 统一两频率单位。
+step: 在光强交叉项找差频余弦。
+step: 差频取绝对值，周期是倒数。
+formula: f_{\rm beat}=|f_1-f_2|,\quad T_{\rm beat}=1/f_{\rm beat}
+problem: 频率相差 2.0 MHz。
+answer: 光强起伏周期为 $0.50\,\mu\mathrm{s}$。
+trap: 电场振幅的半差频不是光强拍频。
+note: ../n2-02.html
+
+:: optical-group-velocity | optics | superposition | na | na | 相速度与群速度
+tags: 色散 折射率 窄带脉冲
+match: 用 $k(\omega)$ 或 $n(\lambda_0)$ 求载波或包络速度。
+setup: 窄带且只取中心频率一阶色散。
+step: 载波用 $\omega/k$，包络用 $d\omega/dk$。
+step: 若按波长求导，用真空波长换算角频率。
+step: 零色散检查回到 $c/n$。
+formula: v_p=c/n,\quad v_g=c/(n-\lambda_0\,dn/d\lambda_0)
+problem: $\lambda_0=0.60\,\mu\mathrm m$、$n=1.50$、$dn/d\lambda_0=-0.05\,\mu\mathrm m^{-1}$。
+answer: 群速度约 $0.654c$。
+trap: 波长取真空波长。
+note: ../n2-02.html
+
+:: young-double-slit | optics | interference | na | na | 杨氏双缝条纹
+tags: 明纹 暗纹 干涉 条纹间距
+match: 同相双缝给缝距、屏距，求明暗纹。
+setup: 近轴，原点为中央明纹。
+step: 写程差 $dx/L$。
+step: 明纹取整波长、暗纹取半奇数波长。
+step: 得到坐标，同类相邻条纹相减。
+formula: x_m^{\rm bright}=m\lambda L/d,\quad \Delta x=\lambda L/d
+problem: $\lambda=600\,\mathrm{nm}$，$L=1\,\mathrm m$，$d=0.5\,\mathrm{mm}$。
+answer: 间距 $1.2\,\mathrm{mm}$。
+trap: 明到暗是半个同类间距。
+note: ../n2-03.html
+
+:: thin-film-reflection | optics | interference | na | na | 薄膜反射与半波损失
+tags: 薄膜 等厚 反射 明暗
+match: 给膜厚和介质折射率，问反射相长相消。
+setup: 用真空波长、膜内角。
+step: 写传播程差 $2nt\cos\theta_t$。
+step: 分别判断近法向的两次反射倒相，取相对相移。
+step: 总相位取整数倍 $2\pi$ 时相长。
+formula: \Delta\phi=(2\pi/\lambda_0)\,2nt\cos\theta_t+\Delta\phi_{\rm r}
+problem: 空气中的膜 $n=1.50$，垂直照 600 nm，最小非零反射相长厚度？
+answer: 一次相对翻相，厚度 100 nm。
+trap: 两束都翻相时相对相移为零。
+note: ../n2-03.html
+
+:: newton-rings | optics | interference | na | na | 牛顿环暗环和曲率
+tags: 牛顿环 平凸透镜 暗环直径
+match: 用暗环直径及级差求波长或曲率半径。
+setup: 空气薄膜、近法向反射。
+step: 用 $t\approx r^2/(2R)$。
+step: 一次翻相时暗环为 $2t=m\lambda$。
+step: 两环直径平方相减后求参量。
+formula: R=\frac{D_{m+p}^2-D_m^2}{4p\lambda}
+problem: 500 nm 光，相隔 5 级的暗环直径平方差 $10\,\mathrm{mm^2}$。
+answer: $R=1.0\,\mathrm m$。
+trap: 平方差不是差的平方。
+note: ../n2-03.html
+
+:: thin-lens-image | optics | imaging | na | na | 薄透镜像距、正倒、倍率
+tags: 近轴成像 实像 虚像 放大率
+match: 已知焦距与物距，判断像的性质。
+setup: 实物 $s>0$、实像 $s'>0$、会聚透镜 $f>0$。
+step: 代成像式求像距。
+step: 用像距正负定实虚与像侧。
+step: 倍率符号判正倒、绝对值判大小。
+formula: \frac1f=\frac1s+\frac1{s'},\quad M=-s'/s
+problem: $f=10\,\mathrm{cm}$，物距 15 cm。
+answer: 像距 30 cm、倍率 -2。
+trap: 不要混用符号约定。
+note: ../n2-04.html
+
+:: ray-matrix | optics | imaging | na | na | ABCD 矩阵找像面
+tags: 近轴矩阵 传递矩阵 B为零
+match: 多段传播和透镜组合求像面。
+setup: 同一介质，列向量取高度和近轴角。
+step: 写传播及透镜矩阵。
+step: 最先经过的放在乘积最右侧。
+step: 总矩阵 $B=0$ 时成像，$A$ 为倍率。
+formula: M=P(b)L(f)P(a),\quad P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\quad L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}
+problem: 物、像面各距焦距为 $f$ 的透镜 $2f$。
+answer: $B=0,A=-1$，倒立等大。
+trap: 改用 $n\theta$ 时矩阵也须按新约定。
+note: ../n2-04.html
+
+:: single-slit-dark | optics | diffraction | na | na | 单缝暗纹和中央亮纹
+tags: 夫琅禾费 单缝 暗纹
+match: 单缝远场求暗纹与中央宽度。
+setup: 区分缝宽 $a$、屏距 $L$、波长。
+step: 暗纹用 $a\sin\theta_m=m\lambda$，排除零级。
+step: 用 $x=L\tan\theta$，近轴方可近似。
+step: 第一对暗纹间距是中央亮纹宽度。
+formula: W_{\rm central}\approx2L\lambda/a
+problem: 缝宽 0.20 mm、波长 500 nm、屏距 2 m。
+answer: 中央亮纹约 10 mm。
+trap: 零级是明纹。
+note: ../n2-05.html
+
+:: fresnel-zones | optics | diffraction | na | na | 菲涅耳圆孔半波带
+tags: 近场 半波带 轴上明暗
+match: 估算圆孔开放整数带时轴上明暗。
+setup: 源和观察点距孔面 $a,b$，孔半径 $\rho$，近轴。
+step: 展开孔边相对轴线的程差。
+step: 每半波长为一带。
+step: 近整带才用奇数偏亮、偶数偏暗。
+formula: N\approx\frac{\rho^2(a+b)}{\lambda ab}
+problem: 平面波 500 nm，$b=1\,\mathrm m$，半径 1 mm。
+answer: 约两带，轴上偏暗。
+trap: 相邻带振幅不完全相等，偶数带不必严格零强度。
+note: ../n2-05.html
+
+:: alkali-fine-terms | atomic | alkali | na | na | 单价电子精细谱项
+tags: 碱金属 自旋轨道 精细结构
+match: 给定价电子轨道，要列允许谱项。
+setup: 认出 $l$，单价电子 $s=1/2$。
+step: 用角动量耦合得到允许 $j$。
+step: 写 $n\,{}^{2s+1}L_j$。
+step: $l=0$ 仅一项。
+formula: j=|l-s|,\ldots,l+s
+problem: 列 $3d$ 的谱项。
+answer: $3\,{}^2D_{3/2}$ 和 $3\,{}^2D_{5/2}$。
+trap: 重数 $2s+1$ 不等于磁简并度 $2j+1$。
+note: ../n3-01.html
+
+:: alkali-e1 | atomic | alkali | na | na | 电偶极跃迁选择定则
+tags: E1 发射 谱线
+match: 给上下能级判断单价电子 E1 跃迁。
+setup: 标出 $l,j$，这里只判 E1。
+step: 查 $\Delta l=\pm1$。
+step: 查 $\Delta j=0,\pm1$ 且排除 $0\leftrightarrow0$。
+step: 发射由高到低，以正能量差算频率。
+formula: \nu=(E_u-E_l)/h
+problem: $D_{5/2}\to P_{1/2}$ 和 $D_{5/2}\to P_{3/2}$ 哪条允许？
+answer: 第一条禁戒，第二条允许。
+trap: E1 禁戒不代表所有其他机制都不存在。
+note: ../n3-01.html
+
+:: equivalent-electrons | atomic | multi-electron | na | na | 同科双电子的 LS 谱项
+tags: 泡利 洪特 p平方
+match: 枚举同一亚层双电子的谱项。
+setup: LS 耦合，双电子 $S=0$ 或 1。
+step: 枚举 $L$，剔除 $L+S$ 为奇数组合。
+step: 枚举各项 $J$。
+step: 用适用的洪特规则选基谱项。
+formula: J=|L-S|,\ldots,L+S
+problem: 两个等价 p 电子的允许谱项与基谱项？
+answer: $\,{}^1S_0,{}^1D_2,{}^3P_{0,1,2}$，基谱项 $\,{}^3P_0$。
+trap: $3p4p$ 不是同科电子。
+note: ../n3-02.html
+
+:: lande-interval | atomic | multi-electron | na | na | 朗德间隔定则
+tags: LS 精细能级 相邻间距
+match: 同一 LS 项内由一个相邻间隔推另一个。
+setup: 一阶模型中同一谱项的 $A$ 相同。
+step: 排允许 $J$。
+step: 相邻间隔用较大的那个 $J$。
+step: 先求带符号能量差，需要大小再取绝对值。
+formula: E_J-E_{J-1}=AJ
+problem: $\,{}^3P$ 的 $E_1-E_0=15\,\mathrm{cm^{-1}}$，求 $E_2-E_1$。
+answer: $30\,\mathrm{cm^{-1}}$。
+trap: 不用于不同谱项之间。
+note: ../n3-02.html
+
+:: weak-zeeman | atomic | magnetic | na | na | 弱场塞曼的谱线频移
+tags: 朗德因子 磁量子数 频移
+match: 弱磁场下列跃迁频移。
+setup: 磁相互作用小于精细结构间隔。
+step: 求上下态 $g_J$，$J=0$ 时一阶无位移。
+step: 列磁量子数并筛选 $\Delta m=0,\pm1$。
+step: 算上下态位移差，相同频移合并。
+formula: \Delta\nu=\frac{\mu_BB}{h}(g_um_u-g_lm_l)
+problem: $\,{}^1P_1\to{}^1S_0$ 有几个不同频移？
+answer: 上态 $g=1$，下态一阶不移，故有三种。
+trap: 不能只数上态磁能级就断定谱线数。
+note: ../n3-03.html
