@@ -1,0 +1,84 @@
+:: pde-pick | methods | classification | na | na | 从题面判断：波动、热传导还是稳定场
+tags: 分类 定解条件 初值 初速度 稳定场 波动 热传导 泊松 齐次
+match: 题目混给方程、初始条件和边界条件，先辨认各行条件的角色。
+setup: 先识别最高阶时间导数，然后确定空间区域、内部源项 $F$ 和边界数据。
+step: 存在 $u_{tt}$ 的标准波动模型通常需要初位形和初速度；标准热方程的 $u_t$ 只需一个初值。
+step: 没有时间变量的稳定场通常使用边界条件。若为 $\Delta u=F$，按内部是否有源区分 Laplace 与 Poisson。
+step: 独立记下方程是否齐次、边界是否齐次。再按域的形状选择分离变量、变换或其他方法。
+formula: \begin{array}{c|c} u_{tt}-c^2u_{xx}=F & u(x,0),\,u_t(x,0)\\ u_t-\kappa u_{xx}=F & u(x,0)\\ \Delta u=F & \text{boundary data} \end{array}
+problem: $u_t=u_{xx}$，两端温度一个为 0、一个恒为 1，给初温 $f(x)$。是什么类型？
+answer: 热传导，方程齐次，Dirichlet 边界非齐次。先减一条连接两端温度的直线，再展开剩余初温。
+trap: 非零初温不使热方程本身变成非齐次方程；看右端是否有独立源项。
+note: ../n1-01.html
+:: pde-discriminant | methods | classification | na | na | 二阶 PDE 分类：用判别式和特征方向
+tags: 双曲 抛物 椭圆 判别式 特征方程 二阶主部 变量代换
+match: 给出含混合项 $u_{xy}$ 的两变量二阶线性 PDE，要判类型或找特征方向。
+setup: 主部统一写作 $Au_{xx}+2Bu_{xy}+Cu_{yy}$，且该点至少有一个主部系数非零。
+step: 在指定点取 $A,B,C$。若题面写 $Du_{xy}$，先换成 $B=D/2$。
+step: 算 $B^2-AC$。大于零为双曲型，等于零为抛物型，小于零为椭圆型。
+step: 需要实特征曲线时，用 $A(dy)^2-2B\,dx\,dy+C(dx)^2=0$。若能除以 $(dx)^2$，再求斜率并积分。
+formula: D_{\mathrm{class}}=B^2-AC,\qquad A\left(\frac{dy}{dx}\right)^2-2B\frac{dy}{dx}+C=0
+problem: $u_{xx}+4u_{xy}+u_{yy}=0$ 是什么类型？特征斜率是多少？
+answer: $A=C=1,B=2$，判别式为 3，双曲型；$dy/dx=2\pm\sqrt3$。
+trap: 混合项系数直接当作 $B$ 常导致误判；变系数方程需逐点分区。
+note: ../n1-03.html
+:: heat-neumann | heat | neumann | zero | zero | 绝热端热传导：余弦模态与零模态
+tags: Neumann 绝热 齐次导数边界 余弦展开 平均值 守恒 零模态
+match: 两端 $u_x=0$，不是 $u=0$；无热源时总热量不由边界流失。
+setup: 解 $-X''=\lambda X$ 且 $X'(0)=X'(L)=0$。基是常数与 $\cos(n\pi x/L)$。
+step: 初温分解成平均温度 $\bar f$ 加余弦模态。常数本征值为零。
+step: 非零阶各乘 $e^{-\kappa(n\pi/L)^2t}$；零阶保持 $\bar f$。
+step: 验绝热边界和整体平均温度不变。若外加源，平均值按空间平均源项演化。
+formula: u(x,t)=\bar f+\sum_{n\ge1}a_n e^{-\kappa(n\pi/L)^2t}\cos(n\pi x/L),\quad \bar f=\frac1L\int_0^L f(x)\,dx
+problem: $0<x<\pi$，无源、两端绝热，初温 $3+\cos2x$。求解。
+answer: $u=3+e^{-4\kappa t}\cos2x$，长期温度趋于 3。
+trap: 绝热不是零温；漏掉常数零模态会改变总热量和长期解。
+note: ../n1-02.html
+:: laplace-disk | stable | bounded | nonzero | zero | 圆内稳定场：把边值展开成角向傅里叶级数
+tags: 圆盘 拉普拉斯 极坐标 周期性 r幂 圆域 分离变量
+match: 圆盘 $0\le r<R$ 内调和，圆周上给出 $h(\theta)$，且解在圆心有界。
+setup: 极坐标下取角向基 $1,\cos n\theta,\sin n\theta$，边界函数用同组基展开。
+step: 对 $n\ge1$，径向解为 $r^n,r^{-n}$；在圆心有界只选 $r^n$。
+step: 对 $n=0$，常数和 $\ln r$ 只保留常数。用 $r=R$ 的边值固定每阶系数。
+step: 圆内每个非零角向模态将边界系数乘 $(r/R)^n$，代回圆周与圆心检查。
+formula: u(r,\theta)=a_0+\sum_{n\ge1}(r/R)^n\big(a_n\cos n\theta+b_n\sin n\theta\big)
+problem: 半径 $R=2$ 的圆盘上，边值为 $3+4\cos2\theta$。求圆内解。
+answer: $u=3+4(r/2)^2\cos2\theta=3+r^2\cos2\theta$。
+trap: 圆环不包含圆心，通常不能凭“有界”直接删去 $r^{-n}$ 或 $\ln r$。
+note: ../n1-05.html
+:: spherical-axisymmetric | methods | geometry | na | na | 球内轴对称 Laplace：挑出允许的径向幂
+tags: 球坐标 轴对称 球谐 勒让德 球内 外部 r幂 边值
+match: 球面边界值只依赖极角 $\theta$，内部无源，且要求在球心有界。
+setup: 令 $x=\cos\theta$ 处理角向，选择在两极有限的 $P_\ell(x)$。每阶径向解是 $r^\ell$ 或 $r^{-\ell-1}$。
+step: 球内保留有界的 $r^\ell$。球外若要求衰减，则另选 $r^{-\ell-1}$，不要混用。
+step: 将球面边值按 $P_\ell(\cos\theta)$ 展开，若边界已给成低阶多项式，直接识别各项。
+step: 球内把每阶边值系数乘 $(r/R)^\ell$，验球面边值和球心有限。
+formula: u_{\mathrm{in}}(r,\theta)=\sum_{\ell=0}^{\infty}a_\ell(r/R)^\ell P_\ell(\cos\theta)
+problem: 球面 $r=R$ 上给 $u=2+5\cos\theta$，求球内解。
+answer: 常数是 $\ell=0$，$\cos\theta$ 是 $P_1$，所以 $u=2+5(r/R)\cos\theta$。
+trap: 如果边值还随方位角 $\phi$ 变化，不能只留普通勒让德多项式。
+note: ../n1-06.html
+:: cylindrical-helmholtz | methods | geometry | na | na | 圆柱 Helmholtz：轴向、角向再到径向 Bessel
+tags: 圆柱 柱坐标 Helmholtz Bessel 贝塞尔 角向周期 径向本征值
+match: 圆柱区域中解 $(\Delta+k^2)u=0$，区域含轴线，侧壁为零值边界。
+setup: 先试 $u=R(r)e^{im\phi}Z(z)$。角向周期要求 $m$ 取整数，轴向边界确定其分离常数。
+step: 设 $Z''+\gamma^2Z=0$，径向参数 $\nu^2=k^2-\gamma^2$，先判断其符号。
+step: 当 $\nu^2>0$ 时径向解为 $J_{|m|}(\nu r),Y_{|m|}(\nu r)$，含轴线且有界时只保留 $J_{|m|}$。
+step: 侧壁 $r=a$ 的零值给 $J_{|m|}(\nu a)=0$。若 $\nu^2<0$，要改写成修正 Bessel 方程。
+formula: r^2R''+rR'+(\nu^2r^2-m^2)R=0,\qquad \nu^2=k^2-\gamma^2
+problem: 若模式轴对称、与 $z$ 无关且侧壁 $r=a$ 为零，非平凡径向模式满足什么条件？
+answer: $m=\gamma=0$，含轴线选 $R=J_0(kr)$，因此 $J_0(ka)=0$。
+trap: 圆环柱不含轴线时不能直接丢弃 $Y_{|m|}$；轴向分离常数符号必须从所用约定导出。
+note: ../n1-06.html
+:: heat-fourier-source | heat | whole | none | source | 全直线热方程：用热核累积非齐次源
+tags: 无界 非齐次 热源 傅里叶变换 Duhamel 卷积 高斯
+match: 无界域 $x\in\mathbb R$，给初温 $f$ 和随时间变化的源 $F$，没有两端条件。
+setup: 对空间做傅里叶变换，得到 $\hat u_t+\kappa\xi^2\hat u=\hat F$。
+step: 写出积分因子，源项在时刻 $s$ 加入，之后以 $t-s$ 的热传播算子演化。
+step: 对 $\xi$ 逆变换，得到一个初值卷积和一段时间积分。
+step: 有源项时用 $t=0$ 和 $u_t-\kappa u_{xx}=F$ 复核。若 $F$ 为分布，按相应弱解意义解释。
+formula: u(\cdot,t)=G_t*f+\int_0^t G_{t-s}*F(\cdot,s)\,ds
+problem: 初温 0，热源为在整个空间均匀的 $F(x,t)=A$，有界经典解是什么？
+answer: 热核积分为 1，因此 $G_{t-s}*A=A$，得到 $u=At$，也可直接代回验证。
+trap: 源贡献的热核时间应是 $t-s$，不是统一用 $t$。
+note: ../n1-04.html
