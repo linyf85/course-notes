@@ -1,0 +1,180 @@
+:: heat-zero | heat | finite | zero | zero | 有限区间热方程：齐次边界、无源项
+tags: 一维热传导 零边界 正弦级数 分离变量 齐次
+match: 两端温度为零；方程右端也为零。初温可以不是零。
+setup: 令 $u_t-\kappa u_{xx}=0$，$0<x<L$，$u(0,t)=u(L,t)=0$，$u(x,0)=f(x)$。
+step: 解空间本征问题 $-X''=\lambda X$，零值边界给出 $X_n=\sin(n\pi x/L)$、$\lambda_n=(n\pi/L)^2$。
+step: 用正弦级数展开初温，$a_n=\frac{2}{L}\int_0^L f(x)\sin(n\pi x/L)\,dx$。
+step: 每项乘热模态衰减因子，再求和。先验边界，再验初温。
+formula: u(x,t)=\sum_{n=1}^{\infty}a_n e^{-\kappa\lambda_n t}X_n(x)
+problem: $0<x<\pi$，两端为零，初温 $\sin 2x$。写出 $u(x,t)$。
+answer: 只激发第 2 模态，$u=e^{-4\kappa t}\sin 2x$。
+trap: 热方程时间为一阶，只需一条初始条件；指数里的衰减率是 $\kappa(n\pi/L)^2$。
+note: ../n1-02.html
+:: heat-source | heat | finite | zero | source | 有限区间热方程：零边界、有热源
+tags: 热传导 方程非齐次 热源 Duhamel 杜阿梅尔 模态法
+match: 两端温度都为零，但 $u_t-\kappa u_{xx}=F(x,t)$ 右侧非零。
+setup: 边界已齐次，不用先减稳态；初温与热源分别展开成同一组正弦基。
+step: 令 $u=\sum u_n(t)X_n(x)$，分别投影初温与源项，得到 $a_n$ 和 $F_n(t)$。
+step: 每阶解 $u_n'+\kappa\lambda_nu_n=F_n(t)$，用积分因子。
+step: 合并自由衰减与热源积累项，最后检查 $t=0$ 时积分是否消失。
+formula: u_n(t)=a_ne^{-\kappa\lambda_n t}+\int_0^t e^{-\kappa\lambda_n(t-s)}F_n(s)\,ds
+problem: $0<x<\pi$，$u_t-u_{xx}=\sin x$，端点和初值均为零。求解。
+answer: $u_1'+u_1=1$，$u_1(0)=0$，所以 $u=(1-e^{-t})\sin x$。
+trap: 即便初温为零，有热源时解也通常不是零。
+note: ../n1-05.html
+:: heat-boundary | heat | finite | nonzero | zero | 有限区间热方程：端点给非零温度
+tags: 边界非齐次 非零边界 提升函数 边界齐次化 稳态
+match: 方程内没有热源，题目却给出非零的端点温度 $g_0(t),g_L(t)$。
+setup: 用连接两个端点的函数 $\ell(x,t)=(1-x/L)g_0(t)+(x/L)g_L(t)$，写 $u=v+\ell$。
+step: 先验 $\ell(0,t)=g_0(t)$、$\ell(L,t)=g_L(t)$，于是 $v$ 两端为零。
+step: 把提升函数一起代回方程。若端点温度随时间变化，$-\ell_t$ 会产生新源项。
+step: 用 $v(x,0)=f(x)-\ell(x,0)$ 作初温，求到 $v$ 后加回 $\ell$。
+formula: v_t-\kappa v_{xx}=-\ell_t,\qquad v(x,0)=f(x)-\ell(x,0)
+problem: $0<x<1$，两端温度固定为 0 和 1，初温为 $x+\sin(\pi x)$。求解。
+answer: 取 $\ell=x$，$v$ 无源，故 $u=x+e^{-\kappa\pi^2t}\sin(\pi x)$。
+trap: 非零但恒定的端点可减掉对应该边值的稳态；端点随时间变时不能忘掉 $-\ell_t$。
+note: ../n1-05.html
+:: heat-both | heat | finite | nonzero | source | 有限区间热方程：端点非零，方程也有热源
+tags: 双非齐次 热源 边界温度 随时间变化 分离变量
+match: $u_t-\kappa u_{xx}=F$ 有源，同时一端或两端温度非零。
+setup: 先用线性提升 $\ell$ 满足两端条件，再解 $v=u-\ell$；本题型不适合直接把原解展开作零端点正弦级数。
+step: 把新源项写在一行，避免把原来的 $F$ 漏掉。
+step: 投影 $v$ 的修正初温和新源项，用一阶积分因子求各阶。
+step: 加回 $\ell$，对原方程和原边界验算。
+formula: v_t-\kappa v_{xx}=F-\ell_t,\qquad \ell_{xx}=0
+problem: $0<x<1$，右端温度为 $t$、左端为 0，初温为 0，$F=x+\sin(\pi x)$。求解。
+answer: $\ell=xt$，所以新源项是 $\sin(\pi x)$。结果为 $u=xt+\frac{1-e^{-\kappa\pi^2t}}{\kappa\pi^2}\sin(\pi x)$。
+trap: 边界齐次化改的是方程和初值，不只是把边界上的非零数字抹掉。
+note: ../n1-05.html
+:: wave-zero | wave | finite | zero | zero | 有限区间波动方程：两端固定、无外力
+tags: 弦振动 齐次波动方程 两端固定 正弦级数 分离变量 初速度
+match: 弦两端固定且无外力，给出了初位形和初速度。
+setup: $u_{tt}-c^2u_{xx}=0$，$0<x<L$，$u(0,t)=u(L,t)=0$；$u(x,0)=f(x)$，$u_t(x,0)=g(x)$。
+step: 先从边界写下 $X_n=\sin(n\pi x/L)$ 与 $\omega_n=cn\pi/L$。
+step: 将 $f,g$ 的正弦系数分别记为 $a_n,b_n$。按时间二阶常微分方程解每个模态。
+step: 在 $t=0$ 分别代回 $u$ 和 $u_t$，一次核对两条初值。
+formula: u(x,t)=\sum_{n=1}^{\infty}\left(a_n\cos\omega_nt+\frac{b_n}{\omega_n}\sin\omega_nt\right)X_n(x)
+problem: $0<x<\pi$，两端固定，$f(x)=\sin 2x$、$g=0$。写出解。
+answer: 只剩第 2 阶，$u=\cos(2ct)\sin 2x$。
+trap: 正弦时间项系数是初速度系数除以 $\omega_n$，不是直接写 $b_n$。
+note: ../n1-02.html
+:: wave-source | wave | finite | zero | source | 有限区间波动方程：固定端、有外力
+tags: 波动方程非齐次 受迫振动 外力 Duhamel 模态法 共振
+match: 端点固定，$u_{tt}-c^2u_{xx}=F$ 的右端不为零。
+setup: 在零端点正弦基下，把初位形、初速度与外力分别展开；第 $n$ 阶频率 $\omega_n=cn\pi/L$。
+step: 投影得 $u_n''+\omega_n^2u_n=F_n(t)$。
+step: 自由解由初位形和初速度决定；受迫项用正弦卷积，或对单一模态直接解常微分方程。
+step: 检查受迫项在 $t=0$ 的值和一阶导数都为零。
+formula: u_n(t)=a_n\cos\omega_nt+\frac{b_n}{\omega_n}\sin\omega_nt+\int_0^t\frac{\sin\omega_n(t-s)}{\omega_n}F_n(s)\,ds
+problem: $0<x<\pi$，$u_{tt}-u_{xx}=\sin x$，端点和两条初值都为零。求解。
+answer: 只有第 1 阶，$u_1''+u_1=1$，解为 $u=(1-\cos t)\sin x$。
+trap: 外力频率等于本征频率时，不要直接套含 $\omega_n^2-\omega^2$ 作分母的特解。
+note: ../n1-05.html
+:: wave-boundary | wave | finite | nonzero | zero | 有限区间波动方程：非零端点位移
+tags: 边界非齐次 边界激励 端点位移 齐次化 平移
+match: 弦的两个端点不是同时固定在零位移，例如一端被拉到指定位置。
+setup: 取 $\ell(x,t)=(1-x/L)g_0(t)+(x/L)g_L(t)$ 满足原端点位移，让 $v=u-\ell$ 是固定端问题。
+step: 代回方程，线性 $\ell$ 对空间的二阶导数为零，时间二阶导数未必为零。
+step: 同时修正初位形和初速度：$f-\ell(x,0)$ 与 $g-\ell_t(x,0)$。
+step: 以固定端基求解 $v$，再加回 $\ell$。
+formula: v_{tt}-c^2v_{xx}=-\ell_{tt}
+problem: $0<x<1$，两端位置固定为 0 和 1，初位形 $x+\sin(\pi x)$，初速度 0。
+answer: $\ell=x$，所以 $u=x+\cos(c\pi t)\sin(\pi x)$。
+trap: 波动方程要改两条初值，不只减去初始位移。
+note: ../n1-05.html
+:: wave-both | wave | finite | nonzero | source | 有限区间波动方程：非零端点和外力同时出现
+tags: 双非齐次 波动 边界运动 外力 受迫模态
+match: 端点在运动，方程内还有分布外力。
+setup: 先选提升函数 $\ell$，再将两个非齐次来源合成一个新的模态右端。
+step: 令 $v=u-\ell$，改成零端点，修正两条初值。
+step: 对 $F-\ell_{tt}$ 展开取系数。每阶可用受迫振动公式求解。
+step: 加回提升函数。若端点数据与初值在角点冲突，不能声称得到经典解。
+formula: v_{tt}-c^2v_{xx}=F-\ell_{tt},\quad v(\cdot,0)=f-\ell(\cdot,0),\quad v_t(\cdot,0)=g-\ell_t(\cdot,0)
+problem: $0<x<1$，右端位移 $t^2$、左端为 0，两条初值为 0，$F=2x+\sin(\pi x)$。求解。
+answer: $\ell=xt^2$，新源项为 $\sin(\pi x)$。所以 $u=xt^2+\frac{1-\cos(c\pi t)}{c^2\pi^2}\sin(\pi x)$。
+trap: 弦问题中的新源项减的是 $\ell_{tt}$；热传导问题减的是 $\ell_t$。
+note: ../n1-05.html
+:: laplace-rectangle | stable | bounded | nonzero | zero | 稳定场：矩形上的 Laplace 方程
+tags: 拉普拉斯 lplace 拉普拉斯方程 无源稳定场 矩形 Dirichlet 分离变量
+match: 已达到稳态且区域内部无源；给出矩形边界上的值，没有时间初值。
+setup: 在 $0<x<L,\ 0<y<H$ 中解 $\Delta u=0$。若底边、左右边为零而顶边是 $h(x)$，先沿 $x$ 取正弦基。
+step: 写 $u=\sum X_n(x)Y_n(y)$，其中 $\lambda_n=(n\pi/L)^2$，因此 $Y_n''-\lambda_nY_n=0$。
+step: 用底边零值选 $\sinh(\sqrt{\lambda_n}y)$，用顶边把系数归一并和 $h(x)$ 的系数匹配。
+step: 若多条边非零，可将各边数据分别求解再线性叠加；角点处检查数据相容性。
+formula: u(x,y)=\sum_{n=1}^{\infty}h_n\sin(n\pi x/L)\frac{\sinh(n\pi y/L)}{\sinh(n\pi H/L)}
+problem: 矩形 $0<x<\pi,\ 0<y<1$，顶边为 $\sin x$，其余边为 0。求稳定场。
+answer: $u(x,y)=\sin x\,\sinh y/\sinh1$。
+trap: 沿另一坐标解出来是双曲函数而非时间指数；稳态题不需要初值。
+note: ../n1-05.html
+:: poisson-rectangle | stable | bounded | zero | source | 稳定场：矩形上的 Poisson 方程
+tags: 泊松方程 poisson 源项 温度稳定场 正弦正交
+match: 稳态区域里仍存在源项，方程为 $\Delta u=f$，常见边界是 Dirichlet 条件。
+setup: 先约定正负号。对零 Dirichlet 边值，用 $-\Delta\phi_{mn}=\lambda_{mn}\phi_{mn}$ 的正特征值约定。
+step: 在矩形上取双重正弦基，$\lambda_{mn}=(m\pi/L)^2+(n\pi/H)^2$。
+step: 把 $f$ 展开成同一组基，直接做系数匹配；不是求含时间的模态方程。
+step: 对非零边界，可先减去满足边值的函数 $w$，新源是 $f-\Delta w$。
+formula: \Delta u=f\quad\Longrightarrow\quad u_{mn}=-\frac{f_{mn}}{\lambda_{mn}}
+problem: $0<x,y<\pi$，$\Delta u=-2\sin x\sin y$，四边为零。求解。
+answer: $\lambda_{11}=2$，所以 $u=\sin x\sin y$。
+trap: 若题目写的是 $-\Delta u=f$，系数关系为正。纯 Neumann 边值需要相容条件，且解通常只确定到一个常数，不直接套双重正弦基。
+note: ../n1-05.html
+:: heat-fourier | heat | whole | none | zero | 全直线热方程：傅里叶变换与热核
+tags: 无界区间 全空间 傅里叶变换 热传导 热核 高斯 卷积
+match: 定义域是整个实轴，没有两端边界，给定初温分布。
+setup: 取 $\hat f(\xi)=\int_{\mathbb R}f(x)e^{-i\xi x}\,dx$，只对空间变换，$\widehat{u_{xx}}=-\xi^2\hat u$。
+step: 变换成 $\partial_t\hat u+\kappa\xi^2\hat u=0$，解得 $\hat u=e^{-\kappa\xi^2t}\hat f$。
+step: 识别乘积对应卷积，将 $e^{-\kappa\xi^2t}$ 逆变换为热核。
+step: 有源时在变换后的常微分方程右侧加 $\hat F(\xi,t)$，用积分因子再逆变换。
+formula: u=G_t*f,\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/(4\kappa t)},\quad t>0
+problem: 初温是单位点源 $\delta(x-a)$，求 $t>0$ 时的解。
+answer: 与平移的 $\delta$ 卷积得 $u(x,t)=G_t(x-a)$，初值按分布意义理解。
+trap: 整个实轴对空间是连续频率；半直线仍有边界，不是同一个问题。
+note: ../n1-04.html
+:: wave-fourier | wave | whole | none | zero | 全直线波动方程：傅里叶变换与达朗贝尔公式
+tags: 无界弦 波动方程 傅里叶变换 达朗贝尔 d'Alembert 初位形 初速度
+match: $x\in\mathbb R$，没有固定端点，给定初位形 $f$ 和初速度 $g$。
+setup: 对空间做傅里叶变换，得 $\partial_{tt}\hat u+c^2\xi^2\hat u=0$。
+step: 时间解的两项是 $\hat f\cos(c\xi t)$ 与 $\hat g\sin(c\xi t)/(c\xi)$，在 $\xi=0$ 时后者的乘子取极限 $t$。
+step: 用平移和积分核的变换性质逆变换；如果题目可用达朗贝尔公式，可直接验两条初值。
+step: 有外力时另外加受迫卷积项，不能把受迫问题当成自由传播。
+formula: u(x,t)=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds
+problem: $g(x)=0$，$f$ 是局域脉冲。随时间如何演化？
+answer: 分成向左右以速度 $c$ 走的两个脉冲，每个振幅是原来的一半，$u=[f(x-ct)+f(x+ct)]/2$。
+trap: 区分初位形的两次平移和初速度的区间积分；分母中的 $c$ 不能漏。
+note: ../n1-04.html
+:: legendre-series | series | ode | none | na | 幂级数法：勒让德方程的递推
+tags: 级数解 勒让德 Legendre 常点 幂级数 递推关系 勒让德多项式
+match: 方程为 $(1-x^2)y''-2xy'+\ell(\ell+1)y=0$；在 $x=0$ 展开（这里是常点）。
+setup: 设 $y=\sum_{n=0}^\infty a_nx^n$，分别求一阶、二阶导数并统一幂次。
+step: 把 $y''$ 的系数改写为 $(n+2)(n+1)a_{n+2}$，其余项的 $x^n$ 系数单独归并。
+step: 比较同次幂，取 $a_0$、$a_1$ 独立得到偶、奇两支。
+step: 若 $\ell$ 是非负整数，与 $\ell$ 同奇偶的一支在 $n=\ell$ 处截断；用 $P_\ell(1)=1$ 归一。
+formula: a_{n+2}=\frac{n(n+1)-\ell(\ell+1)}{(n+2)(n+1)}a_n
+problem: 求 $\ell=2$ 时归一化的多项式解。
+answer: 选偶支，$a_2=-3a_0$，$a_4=0$；按 $P_2(1)=1$ 得 $P_2=(3x^2-1)/2$。
+trap: $x=\pm1$ 不是常点；不要把以 $0$ 展开的两支都当成截断的多项式。
+note: ../n1-07.html
+:: test-mean | stats | sample | none | na | 零假设检验：单样本均值 t 检验
+tags: 假设检验 原假设 零假设 H0 t检验 P值 显著性 均值
+match: 一组独立样本，比较总体均值与指定值，且总体方差未知；小样本时需正态总体假设。
+setup: 双侧例：$H_0:\mu=\mu_0$，$H_1:\mu\ne\mu_0$；选给定显著性水平 $\alpha$。
+step: 写出统计量与零假设下的参考分布，$T\sim t_{n-1}$。
+step: 由双侧尾概率 $p=2P(t_{n-1}\ge|t_{\rm obs}|)$ 或双侧临界值作决策。
+step: 用题目语言写结论：证据是否足以表明均值偏离目标。
+formula: T=\frac{\bar X-\mu_0}{S/\sqrt n}
+problem: $n=16,\bar x=52,s=4,\mu_0=50,\alpha=0.05$，做双侧检验。
+answer: $T=2$，自由度 15。双侧临界值约 2.131，所以不拒绝 $H_0$。
+trap: 不拒绝零假设不等于证明它为真。单侧还是双侧由题意预先决定。
+note: ../n5-02.html
+:: two-way-anova | stats | sample | none | na | 双因素方差分析：先看能否检验交互作用
+tags: 双因素方差分析 多因素分析 双因素 方差分析 ANOVA 主效应 交互作用 重复观测 F 检验
+match: 因变量是连续量，自变量有两个分类因素。先确认每个因素水平组合有无独立重复。
+setup: 下面的公式适用于平衡两因素固定效应设计，每格 $r\ge2$ 个独立重复；经典模型要求误差独立、近似正态且方差齐性。
+step: 写模型并区分 A 主效应、B 主效应与 $A\times B$ 交互作用。误差自由度为 $ab(r-1)$。
+step: 对有重复设计先看交互检验。交互明显时优先解释简单效应或分组均值，而不是单独强调总体主效应。
+step: 每格只有 1 次时，交互与误差无法分开估计；若课程采用无重复加性模型，应明确不单独检验交互。
+formula: F_A=\frac{MS_A}{MS_E},\qquad F_B=\frac{MS_B}{MS_E},\qquad F_{AB}=\frac{MS_{AB}}{MS_E}
+problem: 因素 A 有 2 个水平、B 有 3 个水平，每格 4 个独立重复。交互与误差自由度是多少？
+answer: 交互自由度 $(2-1)(3-1)=2$，误差自由度 $2\cdot3(4-1)=18$，所以交互的 $F$ 检验使用 $(2,18)$。
+trap: “多因素分析”不总等于双因素方差分析；连续协变量、重复测量或不平衡设计时，先确认课程指定模型。
+note: ../n5-02.html
