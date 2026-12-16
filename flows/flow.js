@@ -1,12 +1,10 @@
 "use strict";
-const cards=JSON.parse(document.getElementById("flow-data").textContent);
-const lookup=Object.fromEntries(cards.map(c=>[c.id,c]));
-const q=document.getElementById("q"), ids=["equation","domain","boundary","source"];
-const fields=ids.map(x=>document.getElementById(x));
-const select=document.getElementById("card-select"), count=document.getElementById("count");
-const empty=document.getElementById("empty"), slot=document.getElementById("card-slot");
-const articles=[...document.querySelectorAll(".flow-card")],rows=[...document.querySelectorAll("[data-result]")];
-const filters=["type","area","bc","src"];
+const cards=JSON.parse(document.getElementById("flow-data").textContent), byId=new Map(cards.map(c=>[c.id,c]));
+const get=id=>document.getElementById(id), q=get("q"), fields=["equation","domain","boundary","source"].map(get);
+const search=get("search-dialog"), compare=get("compare-dialog"), list=get("result-list");
+const articles=[...document.querySelectorAll(".flow-card")], items=[...document.querySelectorAll(".tree-item")];
+const heading=get("crumb-current"), reading=get("reading"), home=get("library-home");
+const keyFields=["type","area","bc","src"];
 const canonical=s=>s.toLowerCase().replace(/[，。；、,;：:？?()（）]/g," ")
  .replace(/lplace|laplace/g,"laplace").replace(/无界(?:情况)?(?:下)?(?:的)?|全空间|整条实轴/g,"全直线")
  .replace(/热(?:传导)?方程/g,"热传导").replace(/波动方程/g,"波动")
@@ -15,40 +13,72 @@ const canonical=s=>s.toLowerCase().replace(/[，。；、,;：:？?()（）]/g,"
  .replace(/(?:没有|无)(?:热源|外力|源项)|源项为零/g,"无源项")
  .replace(/有(?:热源|外力|源项)|方程非齐次/g,"有源项")
  .replace(/显著性检验/g,"假设检验").replace(/\s+/g," ").trim();
-const ctext=c=>canonical(c.search+" "+(c.bc==="nonzero"?"边界非零":c.bc==="zero"?"边界零":""));
-let current=null;
+const exact={"边界非零":["bc","nonzero"],"边界零":["bc","zero"],"有源项":["src","source"],"无源项":["src","zero"]};
+const indexed=cards.map(c=>({...c,norm:canonical(c.search+" "+c.short+" "+c.subject+" "+(c.bc==="nonzero"?"边界非零":c.bc==="zero"?"边界零":""))}));
+const queryWords=()=>canonical(q.value).replace(/(有限区间|全直线|有界区域|热传导|波动|边界非零|边界零|有源项|无源项|laplace|poisson)/g," $1 ").split(/\s+/).filter(Boolean);
 function results(){
- const words=canonical(q.value).replace(/(有限区间|全直线|有界区域|热传导|波动|边界非零|边界零|有源项|无源项|laplace|poisson)/g," $1 ").split(/\s+/).filter(Boolean);
- const exact={"边界非零":["bc","nonzero"],"边界零":["bc","zero"],"有源项":["src","source"],"无源项":["src","zero"]};
- return cards.filter(c=>fields.every((f,i)=>!f.value||c[filters[i]]===f.value)&&words.every(word=>exact[word]?c[exact[word][0]]===exact[word][1]:ctext(c).includes(word)));
+ const words=queryWords();
+ const matches=indexed.filter(c=>fields.every((f,i)=>!f.value||c[keyFields[i]]===f.value)&&words.every(w=>exact[w]?c[exact[w][0]]===exact[w][1]:c.norm.includes(w)));
+ list.replaceChildren();
+ for(const c of matches){
+   const li=document.createElement("li"), a=document.createElement("a"), title=document.createElement("span"), sub=document.createElement("small");
+   title.className="item-title";title.textContent=c.short;sub.textContent=c.subject;
+   a.href="#"+c.id;a.dataset.card=c.id;a.append(title,sub);li.append(a);list.append(li);
+ }
+ get("count").textContent=matches.length+" 个题型";
+ if(!matches.length){
+   const li=document.createElement("li");li.className="search-empty";li.textContent="没有符合这些条件的题型。试试减少筛选条件，或从目录选科目。";list.append(li);
+ }
 }
-function show(active,matching,updateHash=true){
- current=active||null;
- const good=new Set(matching.map(c=>c.id));
- count.textContent=matching.length+" 个题型";
- articles.forEach(x=>{x.hidden=x.dataset.id!==current;});
- rows.forEach(x=>{x.hidden=!good.has(x.dataset.result);const a=x.querySelector("a");if(x.dataset.result===current)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});
- empty.hidden=!!current;select.replaceChildren();select.disabled=!matching.length;
- for(const c of matching){const o=document.createElement("option");o.value=c.id;o.textContent=c.title;select.append(o);}
- if(current)select.value=current;
- const next=current?"#"+current:location.pathname+location.search;
- if(updateHash&&location.hash!==(current?"#"+current:""))history.replaceState(null,"",next);
+function render(scroll=false){
+ const current=byId.get(location.hash.slice(1));
+ document.body.dataset.view=current?"reading":"directory";
+ home.hidden=!!current;reading.hidden=!current;heading.hidden=!current;
+ heading.textContent=current?"／ "+current.short:"";
+ for(const article of articles)article.hidden=article.dataset.id!==current?.id;
+ for(const a of items){
+   if(a.dataset.card===current?.id){a.setAttribute("aria-current","page");a.closest("details").open=true;}
+   else a.removeAttribute("aria-current");
+ }
+ document.title=current?current.title+" · 解题流程库":"解题流程库 · 课程笔记";
+ if(scroll){
+   window.scrollTo({top:0,behavior:"auto"});
+   if(current){
+     const h=get(current.id+"-title");h.tabIndex=-1;h.focus({preventScroll:true});
+   }else{
+     const dir=get("directory");dir.tabIndex=-1;dir.focus({preventScroll:true});
+   }
+ }
 }
-function update(){const matching=results();show(matching.some(x=>x.id===current)?current:matching[0]?.id,matching);}
-function clear(updateNow=true){q.value="";fields.forEach(f=>f.value="");if(updateNow)update();}
-function jump(id,scroll=false,push=false){
- if(!lookup[id])return;
- let matching=results();
- if(!matching.some(c=>c.id===id)){clear(false);matching=results();}
- if(push&&location.hash!=="#"+id)history.pushState(null,"","#"+id);
- show(id,matching,!push);
- if(scroll)slot.scrollIntoView({block:"start",behavior:"auto"});
+let lastOpener;
+function openDialog(el,from){
+ lastOpener=from||document.activeElement;
+ if(!el.open)el.showModal();
+ if(el===search){results();q.focus();}
 }
-for(const f of fields)f.addEventListener("change",update);
-q.addEventListener("input",update);q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(current)jump(current,true);}});
-for(const id of ["reset","empty-reset"])document.getElementById(id).addEventListener("click",()=>{clear();q.focus();});
-select.addEventListener("change",()=>jump(select.value,false,true));
-document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");const id=a?.getAttribute("href").slice(1);if(!id||!lookup[id]||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();jump(id,true,true);});
-window.addEventListener("hashchange",()=>{if(lookup[location.hash.slice(1)])jump(location.hash.slice(1));else update();});
-window.addEventListener("popstate",()=>{if(lookup[location.hash.slice(1)])jump(location.hash.slice(1));});
-if(lookup[location.hash.slice(1)])jump(location.hash.slice(1),true);else{show(cards[0].id,cards,false);}
+for(const d of [search,compare])d.addEventListener("close",()=>{if(lastOpener?.isConnected&&lastOpener.getClientRects().length)lastOpener.focus();});
+function route(id){
+ if(search.open)search.close();if(compare.open)compare.close();
+ const h=id?"#"+id:"";
+ if(location.hash!==h)history.pushState(null,"",h||location.pathname+location.search);
+ render(true);
+}
+document.addEventListener("click",e=>{
+ const close=e.target.closest("[data-close]");if(close){get(close.dataset.close).close();return;}
+ const searchBtn=e.target.closest("[data-search]");if(searchBtn){openDialog(search,searchBtn);return;}
+ const compareBtn=e.target.closest("[data-compare]");if(compareBtn){openDialog(compare,compareBtn);return;}
+ const link=e.target.closest("a[href^='#'],button[data-directory]");
+ if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ if(link.hasAttribute("data-directory")){e.preventDefault();route(null);return;}
+ const id=link.getAttribute("href")?.slice(1);
+ if(!id||!byId.has(id))return;
+ e.preventDefault();route(id);
+});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(compare.open)compare.close();openDialog(search);}});
+q.addEventListener("input",results);
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const first=list.querySelector("a");if(first)route(first.dataset.card);}});
+for(const f of fields)f.addEventListener("change",results);
+get("reset").addEventListener("click",()=>{q.value="";fields.forEach(f=>f.value="");results();q.focus();});
+window.addEventListener("hashchange",()=>render());
+window.addEventListener("popstate",()=>render(true));
+render();
