@@ -37,7 +37,7 @@ function render(scroll=false){
  heading.textContent=current?"／ "+current.short:"";
  for(const article of articles)article.hidden=article.dataset.id!==current?.id;
  for(const a of items){
-   if(a.dataset.card===current?.id){a.setAttribute("aria-current","page");a.closest("details").open=true;}
+   if(a.dataset.card===current?.id){a.setAttribute("aria-current","page");for(let group=a.closest("details");group;group=group.parentElement.closest("details"))group.open=true;}
    else a.removeAttribute("aria-current");
  }
  document.title=current?current.title+" · 解题流程库":"解题流程库 · 课程笔记";
