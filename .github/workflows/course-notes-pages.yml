@@ -6,6 +6,7 @@ on:
       - course-notes.zip
       - .github/workflows/course-notes-pages.yml
       - 'publishing/**'
+      - 'flows/**'
       - 'updates/*.json'
   workflow_dispatch:
 permissions:
@@ -31,13 +32,18 @@ jobs:
           test -s _site/reader.js
           test -s _site/reader.css
           test -s _site/equations.css
-      - name: Render additional notes
+      - name: Render additional notes and study workflows
         run: |
-          if compgen -G 'updates/*.json' > /dev/null; then
+          if compgen -G 'updates/*.json' > /dev/null || test -f flows/build.cjs; then
             npm ci --prefix publishing --ignore-scripts --no-audit --no-fund
+          fi
+          if compgen -G 'updates/*.json' > /dev/null; then
             node publishing/render.cjs _site updates
           else
             echo 'No additional notes; preserving the baseline.'
+          fi
+          if test -f flows/build.cjs; then
+            NODE_PATH="$PWD/publishing/node_modules" node flows/build.cjs _site
           fi
       - uses: actions/upload-pages-artifact@v3
         with:
