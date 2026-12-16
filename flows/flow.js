@@ -10,16 +10,17 @@ const filters=["type","area","bc","src"];
 const canonical=s=>s.toLowerCase().replace(/[，。；、,;：:？?()（）]/g," ")
  .replace(/lplace|laplace/g,"laplace").replace(/无界(?:情况)?(?:下)?(?:的)?|全空间|整条实轴/g,"全直线")
  .replace(/热(?:传导)?方程/g,"热传导").replace(/波动方程/g,"波动")
- .replace(/边界非齐次|非齐次边界|非零边界|两端非零|端点非零/g,"边界非零")
+ .replace(/边界非齐次|非齐次边界|非零值?边界|两端非零|端点非零|端点不为零/g,"边界非零")
  .replace(/齐次边界|边界齐次|两端为零|端点为零|零值边界/g,"边界零")
+ .replace(/(?:没有|无)(?:热源|外力|源项)|源项为零/g,"无源项")
  .replace(/有(?:热源|外力|源项)|方程非齐次/g,"有源项")
- .replace(/无(?:热源|外力|源项)|源项为零/g,"无源项")
  .replace(/显著性检验/g,"假设检验").replace(/\s+/g," ").trim();
 const ctext=c=>canonical(c.search+" "+(c.bc==="nonzero"?"边界非零":c.bc==="zero"?"边界零":""));
 let current=null;
 function results(){
- const words=canonical(q.value).split(" ").filter(Boolean);
- return cards.filter(c=>fields.every((f,i)=>!f.value||c[filters[i]]===f.value)&&words.every(word=>ctext(c).includes(word)));
+ const words=canonical(q.value).replace(/(有限区间|全直线|有界区域|热传导|波动|边界非零|边界零|有源项|无源项|laplace|poisson)/g," $1 ").split(/\s+/).filter(Boolean);
+ const exact={"边界非零":["bc","nonzero"],"边界零":["bc","zero"],"有源项":["src","source"],"无源项":["src","zero"]};
+ return cards.filter(c=>fields.every((f,i)=>!f.value||c[filters[i]]===f.value)&&words.every(word=>exact[word]?c[exact[word][0]]===exact[word][1]:ctext(c).includes(word)));
 }
 function show(active,matching,updateHash=true){
  current=active||null;
