@@ -43,12 +43,42 @@ const subject=c=>c.type==="stats"?subjects[1]:subjects[0];
 const book='<span class="nav-mark" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="12" height="14" rx="2"/><path d="M8 3v14m3-8h2.5m-2.5 3h2.5"/></svg></span>';
 const doc='<svg class="doc-icon" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h7l3 3v11H5zm7 0v4h3M8 10h4m-4 3h4"/></svg>';
 const searchIcon='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4 4"/></svg>';
-const group=s=>{const children=cards.filter(c=>subject(c)===s);return '<details class="subject" open><summary><span>'+esc(s)+'</span><span class="subject-count">'+children.length+'</span></summary><ul>'+children.map(c=>'<li><a class="tree-item" data-card="'+c.id+'" href="#'+c.id+'">'+doc+'<span>'+esc(short[c.id]||c.title)+'</span></a></li>').join("")+'</ul></details>';};
+const allById=new Map(cards.map(c=>[c.id,c]));
+const picked=new Set();
+const leaf=(id,label)=>{
+ const c=allById.get(id);if(!c||picked.has(id))throw Error("Invalid or duplicate directory leaf: "+id);
+ picked.add(id);
+ const accessible=label?(short[id]||c.title)+"，"+label:short[id]||c.title;
+ return '<li><a class="tree-item" data-card="'+id+'" href="#'+id+'" aria-label="'+esc(accessible)+'">'+doc+'<span>'+esc(label||short[id]||c.title)+'</span></a></li>';
+};
+const treeBranch=(title,children,{id="",open=false,subjectCount=""}={})=>
+ '<details class="tree-branch'+(subjectCount!==""?' subject':'')+'"'+(id?' data-branch="'+id+'"':'')+(open?' open':'')+'><summary><span>'+esc(title)+'</span>'+(subjectCount!==""?'<span class="subject-count">'+subjectCount+'</span>':'')+'</summary><div class="tree-children">'+children+'</div></details>';
+const leaves=(rows)=>'<ul class="tree-leaves">'+rows.map(([id,label])=>leaf(id,label)).join("")+'</ul>';
+const forms=(caseType)=>["heat","wave"].map(kind=>{
+ const ids=caseType==="homogeneous"?[kind+"-zero",kind+"-boundary"]:[kind+"-source",kind+"-both"];
+ const form=kind==="heat"?"热传导方程":"波动方程";
+ return treeBranch(form,leaves([[ids[0],"齐次边界（端点为零）"],[ids[1],"非齐次边界（端点非零）"]]),{id:caseType+"-"+kind});
+}).join("");
+const finite=treeBranch("有限区间初边值问题",
+ treeBranch("齐次方程（无源项）",forms("homogeneous"),{id:"homogeneous"})+
+ treeBranch("非齐次方程（有源项）",forms("inhomogeneous"),{id:"inhomogeneous"}),{id:"finite",open:true});
+const maths=treeBranch(subjects[0],
+ finite+
+ treeBranch("稳定场",leaves([["laplace-rectangle","Laplace 方程（无源）"],["poisson-rectangle","Poisson 方程（有源）"]]),{id:"steady"})+
+ treeBranch("全直线问题 · 傅里叶变换",leaves([["heat-fourier","热传导方程"],["wave-fourier","波动方程"]]),{id:"fourier"})+
+ treeBranch("常微分方程 · 级数法",leaves([["legendre-series","勒让德方程的递推"]]),{id:"series"}),
+ {id:"math",open:true,subjectCount:cards.filter(c=>subject(c)===subjects[0]).length});
+const stats=treeBranch(subjects[1],
+ treeBranch("零假设检验",leaves([["test-mean","单样本均值 t 检验"]]),{id:"hypothesis"})+
+ treeBranch("方差分析",leaves([["two-way-anova","双因素方差分析 · 交互作用"]]),{id:"anova"}),
+ {id:"stats",open:true,subjectCount:cards.filter(c=>subject(c)===subjects[1]).length});
+const navigation=maths+stats;
+if(picked.size!==cards.length)throw Error("Every card must appear once in the directory");
 const html='<!doctype html>'+
 '<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>解题流程库 · 课程笔记</title><meta name="description" content="按学科浏览题型解题步骤、例题、易错点，也可按条件搜索。"><link rel="stylesheet" href="../equations.css"><link rel="stylesheet" href="flow.css"><script src="flow.js" defer></script></head><body data-view="directory">'+
-'<a class="skip" href="#content">跳到主要内容</a><aside id="directory" class="directory" aria-label="按学科浏览"><a class="directory-brand" href="#directory" data-directory>'+book+'解题流程库</a><button type="button" class="directory-tool" data-search>'+searchIcon+'搜索题型<kbd>Ctrl / ⌘ K</kbd></button><a class="directory-tool back-notes" href="../">返回课程笔记库</a><div class="section-label">科目与题型</div><nav aria-label="科目与题型">'+subjects.map(group).join("")+'</nav></aside>'+
+'<a class="skip" href="#content">跳到主要内容</a><aside id="directory" class="directory" aria-label="按学科浏览"><a class="directory-brand" href="#directory" data-directory>'+book+'解题流程库</a><button type="button" class="directory-tool" data-search>'+searchIcon+'搜索题型<kbd>Ctrl / ⌘ K</kbd></button><a class="directory-tool back-notes" href="../">返回课程笔记库</a><div class="section-label">科目与题型</div><nav aria-label="科目与题型">'+navigation+'</nav></aside>'+
 '<header class="top"><div class="top-inner"><nav aria-label="主导航"><a href="../">课程笔记库</a><span aria-hidden="true">/</span><a href="#directory" data-directory>解题流程库</a><span class="crumb-current" id="crumb-current" hidden></span></nav><button type="button" class="text-button top-search" data-search aria-label="搜索题型">'+searchIcon+'<span>搜索</span></button></div></header>'+
-'<main id="content" class="wrap"><header id="library-home" class="library-home"><p class="eyebrow">课程笔记 · 解题流程</p><h1>解题流程库</h1><p>按科目选一个题型。每张卡把题目的识别条件、解题步骤和一道小例题放在同一页。</p><div class="summary-tags"><span>2 个科目</span><span>'+cards.length+' 种题型</span></div><div class="study-tip"><strong>从「边界」和「源项」分开判断</strong><p>如果你正在复习有限区间的波动和热传导，可以先看四种情况的并排对照。</p><button type="button" class="text-button" data-compare>打开有限区间对照表</button></div></header>'+
+'<main id="content" class="wrap"><header id="library-home" class="library-home"><p class="eyebrow">课程笔记 · 解题流程</p><h1>解题流程库</h1><p>先选科目，再按条件逐层打开。只有选中具体题型后，才显示对应的解法和例题。</p><div class="summary-tags"><span>2 个科目</span><span>'+cards.length+' 种题型</span></div><div class="study-tip"><strong>从「边界」和「源项」分开判断</strong><p>如果你正在复习有限区间的波动和热传导，可以先看四种情况的并排对照。</p><button type="button" class="text-button" data-compare>打开有限区间对照表</button></div></header>'+
 '<div id="reading" class="reading" hidden><nav class="read-tools" aria-label="题型操作"><button type="button" class="text-button" data-directory>返回题型目录</button><button type="button" class="text-button" data-compare>有限区间对照</button></nav><div id="card-slot">'+cards.map(card).join("")+'</div></div>'+
 '<footer class="foot"><span>题型与例题为复习示范，不是考试范围承诺。</span><a href="../">回课程笔记库</a></footer></main>'+
 '<dialog id="search-dialog" aria-label="搜索题型"><div class="dialog-head"><h2>搜索题型</h2><button type="button" class="text-button" data-close="search-dialog">关闭</button></div><div class="lookup"><div class="search-row"><label for="q">用题目条件搜索</label><input type="search" id="q" autocomplete="off" placeholder="例：热方程 两端非零 有热源"><button type="button" id="reset" class="secondary">清空</button></div><details class="more-filters"><summary>按方程和条件筛选</summary><div class="filters"><label>题型<select id="equation"><option value="">全部题型</option>'+options(eq)+'</select></label><label>定义域<select id="domain"><option value="">不限制</option>'+options(areas)+'</select></label><label>边界<select id="boundary"><option value="">不限制</option>'+options(borders)+'</select></label><label>方程右端<select id="source"><option value="">不限制</option>'+options(sources)+'</select></label></div></details></div><div class="results"><div class="results-head"><strong>搜索结果</strong><span id="count" role="status" aria-live="polite"></span></div><ul id="result-list"></ul></div></dialog>'+
