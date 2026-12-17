@@ -1,0 +1,41 @@
+{
+  "archiveBytes": 35985010,
+  "sha256": "a3b8889ee448e4a0b88c7c85a4b35329d25eafd5f4f97c41e6fa1e45fb40acdd",
+  "decks": {
+    "optics-diffraction": {
+      "pages": 34,
+      "width": 1920,
+      "height": 1080
+    },
+    "optics-fresnel": {
+      "pages": 18,
+      "width": 1920,
+      "height": 1440
+    },
+    "optics-geometry-1": {
+      "pages": 52,
+      "width": 1920,
+      "height": 1080
+    },
+    "optics-geometry-3": {
+      "pages": 58,
+      "width": 1920,
+      "height": 1440
+    },
+    "optics-interface": {
+      "pages": 55,
+      "width": 1920,
+      "height": 1080
+    },
+    "optics-interference": {
+      "pages": 101,
+      "width": 1920,
+      "height": 1080
+    },
+    "optics-superposition": {
+      "pages": 43,
+      "width": 1920,
+      "height": 1080
+    }
+  }
+}
