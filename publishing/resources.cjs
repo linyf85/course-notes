@@ -36,7 +36,7 @@ function makeReader(o){
    if(!Number.isInteger(p)||p<from||p>to)throw Error("Bad chapter anchor "+slug);
    return `<a href="#p-${p-from+1}">${esc(name)}</a>`;
  }).join("");
- const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css?v=library"><script src="slide-reader.js?v=library" defer></script></head>
+ const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css?v=library"><script src="slide-reader.js?v=library-end" defer></script></head>
 <body><main class="reader" data-slide-reader>
 <header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回课件目录</a><a href="${note}.html">阅读对应笔记</a></nav></header>
 ${shortcuts?'<details class="reading-index"><summary>本课件内容速跳</summary><nav aria-label="课件内容">'+shortcuts+'</nav></details>':""}

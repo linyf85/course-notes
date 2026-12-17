@@ -17,6 +17,8 @@
   if(pending)return;
   pending=true;requestAnimationFrame(()=>{
    pending=false;
+   const remaining=document.documentElement.scrollHeight-(window.scrollY+window.innerHeight);
+   if(window.scrollY>0&&remaining<3){counter.textContent="第 "+pages.length+" / "+pages.length+" 页";return;}
    const at=Math.max(15,bar.getBoundingClientRect().bottom+7);
    let lo=0,hi=pages.length-1;
    while(lo<hi){const mid=(lo+hi)>>1;if(pages[mid].getBoundingClientRect().bottom<at)lo=mid+1;else hi=mid;}
