@@ -45,6 +45,9 @@ jobs:
           if test -f flows/build.cjs; then
             NODE_PATH="$PWD/publishing/node_modules" node flows/build.cjs _site
           fi
+      - name: Build the enhanced reading edition
+        if: ${{ hashFiles('publishing/study/*.json') != '' }}
+        run: node publishing/enrich.cjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
