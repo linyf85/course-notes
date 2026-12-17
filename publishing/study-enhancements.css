@@ -20,3 +20,12 @@
 .study-resource-actions a{display:inline-block;white-space:nowrap;text-underline-offset:.2em}
 .study-resources-entry{padding:.65rem .85rem;background:#f5faf7;border-radius:6px}
 @media(max-width:600px){.study-resource-row{align-items:flex-start;flex-direction:column}.study-resource-actions a{padding:.28rem 0}}
+.materials-summary{color:#465c53;font-weight:700;margin:.4rem 0 .7rem}
+.materials-jump{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 1rem}
+.materials-jump a{padding:.35rem .66rem;border:1px solid #d9e8e1;border-radius:99px;color:#175742;text-decoration:none;background:#f5faf7}
+.material-course,.material-course .study-resource-row{scroll-margin-top:4.8rem}
+.material-subgroup{margin:.65rem 0 1rem}
+.material-subgroup h3{font-size:1rem;color:#35554a;margin:0 0 .25rem}
+.material-title{font-weight:680;color:#175742;text-underline-offset:.18em}
+.material-extra-note{font-size:.8rem;white-space:normal!important}
+@media(max-width:600px){.materials-jump{gap:.32rem}.materials-jump a{padding:.32rem .5rem}.material-subgroup{margin:.55rem 0 .7rem}.material-subgroup .study-resource-row{gap:.25rem}}

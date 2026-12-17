@@ -31,3 +31,6 @@ input{width:3.65rem;padding:.2rem .35rem}
 .slide-dialog img{display:block;width:max(100%,1040px);max-width:none;height:auto}
 @media(max-width:600px){.reader{padding:.55rem .3rem 1.2rem}.slide-head{padding:0 .22rem}.slide-pages{gap:.45rem}.slide-canvas{border-radius:3px}.toolbar{margin:.45rem 0;padding:.24rem .4rem}.page-caption{padding:.08rem .36rem}.page-caption button{min-height:36px}}
 @media print{.toolbar,.slide-head,.page-caption,.reader-note{display:none}.reader{max-width:none;padding:0}.slide-pages{display:block}.slide-canvas{border:0;break-after:page}}
+.reading-index{margin:.6rem 0;padding:.35rem .5rem;border:1px solid var(--border);border-radius:.45rem;background:#fff}
+.reading-index summary{cursor:pointer;color:var(--accent)}
+.reading-index nav{display:flex;flex-wrap:wrap;gap:.35rem .8rem;padding:.35rem .2rem}

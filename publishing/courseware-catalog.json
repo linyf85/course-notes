@@ -1,0 +1,530 @@
+[
+  {
+    "id": "optics",
+    "title": "光学",
+    "groups": [
+      {
+        "title": "介质界面、光的叠加与干涉",
+        "items": [
+          {
+            "slug": "optics-interface",
+            "title": "介质界面的传播",
+            "note": "n2-01"
+          },
+          {
+            "slug": "optics-superposition",
+            "title": "光的叠加",
+            "note": "n2-02"
+          },
+          {
+            "slug": "optics-interference",
+            "title": "干涉与相干性",
+            "note": "n2-03"
+          }
+        ]
+      },
+      {
+        "title": "几何光学",
+        "items": [
+          {
+            "slug": "optics-geometry-1",
+            "title": "第 1 讲：几何光学与成像",
+            "note": "n2-04"
+          },
+          {
+            "slug": "optics-geometry-2",
+            "title": "第 2 讲：光学矩阵与成像",
+            "note": "n2-04"
+          },
+          {
+            "slug": "optics-geometry-3",
+            "title": "第 3 份：几何光学与像差",
+            "note": "n2-04"
+          }
+        ]
+      },
+      {
+        "title": "衍射",
+        "items": [
+          {
+            "slug": "optics-diffraction",
+            "title": "光的衍射",
+            "note": "n2-05"
+          },
+          {
+            "slug": "optics-fresnel",
+            "title": "费涅耳圆孔衍射和圆屏衍射",
+            "note": "n2-05"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "methods",
+    "title": "数学物理方法",
+    "groups": [
+      {
+        "title": "从物理模型到方程",
+        "items": [
+          {
+            "slug": "methods-classification",
+            "title": "数学物理方程的分类与导出",
+            "note": "n1-03",
+            "more": [
+              "n1-01"
+            ],
+            "jump": [
+              [
+                6,
+                "方程分类"
+              ],
+              [
+                26,
+                "波动方程"
+              ],
+              [
+                48,
+                "边界条件"
+              ],
+              [
+                70,
+                "热传导方程"
+              ],
+              [
+                100,
+                "稳定场"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "方程的求解方法",
+        "items": [
+          {
+            "slug": "methods-separation",
+            "title": "分离变量法（一、二）",
+            "note": "n1-02",
+            "more": [
+              "n1-01"
+            ],
+            "jump": [
+              [
+                5,
+                "分离变量"
+              ],
+              [
+                12,
+                "本征函数"
+              ],
+              [
+                24,
+                "初值与通解"
+              ],
+              [
+                50,
+                "混合边界"
+              ],
+              [
+                61,
+                "热传导"
+              ]
+            ]
+          },
+          {
+            "slug": "methods-forced",
+            "title": "分离变量法（三）：非齐次与稳定场",
+            "note": "n1-05",
+            "more": [
+              "n1-01"
+            ],
+            "jump": [
+              [
+                8,
+                "边界齐次化"
+              ],
+              [
+                25,
+                "拆分法"
+              ],
+              [
+                44,
+                "本征函数展开"
+              ],
+              [
+                75,
+                "圆域稳定场"
+              ],
+              [
+                103,
+                "泊松方程"
+              ]
+            ]
+          },
+          {
+            "slug": "methods-fourier",
+            "title": "傅里叶变换及应用",
+            "note": "n1-04",
+            "more": [
+              "n1-01"
+            ],
+            "jump": [
+              [
+                20,
+                "傅里叶变换"
+              ],
+              [
+                39,
+                "全直线波动"
+              ],
+              [
+                64,
+                "无源热传导"
+              ],
+              [
+                79,
+                "有源热传导"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "坐标系与特殊函数",
+        "items": [
+          {
+            "title": "正交曲线坐标系",
+            "note": "n1-06",
+            "missing": "未找到对应的原课件"
+          },
+          {
+            "slug": "methods-series",
+            "title": "常微分方程的级数解",
+            "note": "n1-07",
+            "jump": [
+              [
+                14,
+                "勒让德递推"
+              ],
+              [
+                20,
+                "轴对称 Laplace"
+              ],
+              [
+                50,
+                "正交展开"
+              ],
+              [
+                79,
+                "球内温度"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atomic",
+    "title": "原子物理",
+    "groups": [
+      {
+        "title": "原子结构与角动量",
+        "items": [
+          {
+            "slug": "atomic-alkali",
+            "title": "第 4 章：碱金属原子与电子自旋",
+            "note": "n3-01"
+          },
+          {
+            "slug": "atomic-multi",
+            "title": "第 5 章：多电子原子",
+            "note": "n3-02"
+          }
+        ]
+      },
+      {
+        "title": "原子在磁场中",
+        "items": [
+          {
+            "slug": "atomic-magnetic-1",
+            "title": "第 6 章：磁场中的原子（上）",
+            "note": "n3-03"
+          },
+          {
+            "slug": "atomic-magnetic-2",
+            "title": "第 6 章：磁场中的原子（下）",
+            "note": "n3-03"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "complex",
+    "title": "复变函数",
+    "groups": [
+      {
+        "title": "基础与积分",
+        "items": [
+          {
+            "slug": "complex-ch01",
+            "asset": "complex-combined",
+            "from": 1,
+            "to": 65,
+            "title": "第 1 章：复数与解析函数",
+            "note": "n4-01"
+          },
+          {
+            "slug": "complex-ch02",
+            "asset": "complex-combined",
+            "from": 66,
+            "to": 110,
+            "title": "第 2 章：复变函数的积分",
+            "note": "n4-02"
+          }
+        ]
+      },
+      {
+        "title": "级数与留数（保持原课件顺序）",
+        "items": [
+          {
+            "slug": "complex-ch03-a",
+            "asset": "complex-combined",
+            "from": 111,
+            "to": 141,
+            "title": "第 3 章：级数",
+            "note": "n4-02"
+          },
+          {
+            "slug": "complex-ch04-a",
+            "asset": "complex-combined",
+            "from": 142,
+            "to": 163,
+            "title": "第 4 章：留数定理",
+            "note": "n4-02"
+          },
+          {
+            "slug": "complex-ch03-b",
+            "asset": "complex-combined",
+            "from": 164,
+            "to": 177,
+            "title": "第 3 章：级数补充",
+            "note": "n4-02"
+          },
+          {
+            "slug": "complex-ch04-b",
+            "asset": "complex-combined",
+            "from": 178,
+            "to": 234,
+            "title": "第 4 章：留数定理续讲与应用",
+            "note": "n4-02"
+          },
+          {
+            "slug": "complex-review",
+            "asset": "complex-combined",
+            "from": 235,
+            "to": 255,
+            "title": "全课程要点回顾",
+            "note": "n4-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "人工智能导论",
+    "groups": [
+      {
+        "title": "课程与基础（第 1–3 章）",
+        "items": [
+          {
+            "slug": "ai-intro",
+            "asset": "ai-combined",
+            "from": 1,
+            "to": 5,
+            "title": "课程介绍",
+            "note": "n6-01"
+          },
+          {
+            "slug": "ai-ch01",
+            "asset": "ai-combined",
+            "from": 6,
+            "to": 98,
+            "title": "第 1 章：初识人工智能",
+            "note": "n6-01"
+          },
+          {
+            "slug": "ai-ch02",
+            "asset": "ai-combined",
+            "from": 99,
+            "to": 144,
+            "title": "第 2 章：人工智能的系统数据基础",
+            "note": "n6-01"
+          },
+          {
+            "slug": "ai-ch03",
+            "asset": "ai-combined",
+            "from": 145,
+            "to": 294,
+            "title": "第 3 章：人工智能的应用开发基础",
+            "note": "n6-01"
+          }
+        ]
+      },
+      {
+        "title": "机器学习（第 4–6 章）",
+        "items": [
+          {
+            "slug": "ai-ch04",
+            "asset": "ai-combined",
+            "from": 295,
+            "to": 326,
+            "title": "第 4 章：从问题求解到机器学习",
+            "note": "n6-02"
+          },
+          {
+            "slug": "ai-ch05",
+            "asset": "ai-combined",
+            "from": 327,
+            "to": 378,
+            "title": "第 5 章：回归与分类模型",
+            "note": "n6-02"
+          },
+          {
+            "slug": "ai-ch06",
+            "asset": "ai-combined",
+            "from": 379,
+            "to": 434,
+            "title": "第 6 章：数据的聚类和降维技术",
+            "note": "n6-02"
+          }
+        ]
+      },
+      {
+        "title": "深度学习与应用（第 7–10 章）",
+        "items": [
+          {
+            "slug": "ai-ch07",
+            "asset": "ai-combined",
+            "from": 435,
+            "to": 514,
+            "title": "第 7 章：深度网络基础组件",
+            "note": "n6-03"
+          },
+          {
+            "slug": "ai-ch08",
+            "asset": "ai-combined",
+            "from": 515,
+            "to": 592,
+            "title": "第 8 章：卷积神经网络",
+            "note": "n6-03"
+          },
+          {
+            "slug": "ai-ch09",
+            "asset": "ai-combined",
+            "from": 593,
+            "to": 635,
+            "title": "第 9 章：循环神经网络",
+            "note": "n6-03"
+          },
+          {
+            "slug": "ai-ch10",
+            "asset": "ai-combined",
+            "from": 636,
+            "to": 662,
+            "title": "第 10 章：人工智能应用开发方法",
+            "note": "n6-03"
+          }
+        ]
+      },
+      {
+        "title": "自然语言与生成式 AI（第 11–13 章）",
+        "items": [
+          {
+            "slug": "ai-ch11",
+            "asset": "ai-combined",
+            "from": 663,
+            "to": 718,
+            "title": "第 11 章：自然语言处理建模",
+            "note": "n6-04"
+          },
+          {
+            "slug": "ai-ch12",
+            "asset": "ai-combined",
+            "from": 719,
+            "to": 766,
+            "title": "第 12 章：大语言模型与生成式人工智能",
+            "note": "n6-04"
+          },
+          {
+            "title": "第 13 章及考试专题",
+            "note": "n6-04",
+            "more": [
+              "n6-05"
+            ],
+            "missing": "该合并课件止于第 12 章；考试专题没有单独原课件"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stats",
+    "title": "概率论与数理统计",
+    "groups": [
+      {
+        "title": "当前可用资料",
+        "items": [
+          {
+            "title": "概率论、数理统计与随机过程",
+            "note": "n5-01",
+            "more": [
+              "n5-02",
+              "n5-03",
+              "n5-04"
+            ],
+            "missing": "核到的是教材，不作为原课件公开"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linear",
+    "title": "线性代数",
+    "groups": [
+      {
+        "title": "当前可用资料",
+        "items": [
+          {
+            "title": "方程组、向量空间与矩阵",
+            "note": "n7-01",
+            "more": [
+              "n7-02"
+            ],
+            "missing": "保留课程笔记，未找到对应的教师课件"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heat",
+    "title": "热学",
+    "groups": [
+      {
+        "title": "当前可用资料",
+        "items": [
+          {
+            "title": "热学期末复习",
+            "note": "n8-01",
+            "missing": "保留复习讲稿；手写笔记、导图和后来制作的辅导 PPT 不作教师原课件上架"
+          }
+        ]
+      }
+    ]
+  }
+]

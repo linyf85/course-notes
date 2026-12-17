@@ -51,6 +51,8 @@ jobs:
       - name: Verify and extract course slide images
         if: ${{ hashFiles('publishing/slide-viewer-data.json') != '' }}
         run: python3 publishing/prepare-slide-assets.py _site
+      - name: Verify and extract expanded courseware
+        run: python3 publishing/prepare-expanded-slides.py _site
       - name: Build the independent course-materials directory
         run: node publishing/resources.cjs _site
       - uses: actions/upload-pages-artifact@v3
