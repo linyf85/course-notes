@@ -48,6 +48,8 @@ jobs:
       - name: Build the enhanced reading edition
         if: ${{ hashFiles('publishing/study/*.json') != '' }}
         run: node publishing/enrich.cjs _site
+      - name: Build the independent course-materials directory
+        run: node publishing/resources.cjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

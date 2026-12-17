@@ -13,3 +13,10 @@
 .study-home p{margin:.25rem 0 0}
 @media(max-width:600px){.study-panel{padding:.75rem .76rem;margin:1rem 0 1.12rem}}
 .study-panel[data-study-section=correction]{background:#fff5ec;border-color:#efd2b9;border-left-color:#a9501c}
+.study-resource-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem .12rem;border-bottom:1px solid #e6ece8;scroll-margin-top:5rem}
+.study-resource-row:last-child{border-bottom:0}
+.study-resource-meta{display:block;color:#525d58;font-size:.88rem;margin-top:.2rem}
+.study-resource-actions{display:flex;flex-wrap:wrap;gap:.45rem .8rem}
+.study-resource-actions a{display:inline-block;white-space:nowrap;text-underline-offset:.2em}
+.study-resources-entry{padding:.65rem .85rem;background:#f5faf7;border-radius:6px}
+@media(max-width:600px){.study-resource-row{align-items:flex-start;flex-direction:column}.study-resource-actions a{padding:.28rem 0}}
