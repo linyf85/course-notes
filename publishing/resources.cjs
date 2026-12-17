@@ -31,13 +31,13 @@ $(".sidebar .entry[aria-current='page']").removeAttr("aria-current");
 $(".study-materials-link").attr("aria-current","page");
 $("title").text("课件资料 · 课程笔记库");
 $(".crumb").html('<a href="index.html">课程笔记</a><span aria-hidden="true">/</span><span>课件资料</span>');
-$(".page-header").html('<h1>课件资料</h1><p class="intro">课件与笔记分开放。课件可直接在网页翻页阅读；复习时仍可按原来的课程目录打开笔记。</p>');
-const body=$(".article-body").empty().append('<div class="study-panel" data-study-section="overview"><h2 class="study-panel-title">光学 · 7 份原课件</h2><p>'+(viewer?"这 7 份课件已转为静态幻灯片。可直接翻页、跳页和放大；动画和内嵌视频不会播放。":"这批课件正在转为站内阅读版，不提供原 PPT 下载。")+'光学第二讲的 PDF 不在这批公开资料内。</p></div>');
+$(".page-header").html('<h1>课件资料</h1><p class="intro">课件与笔记分开放。每份课件都可在同一个网页上下滚动阅读；复习时仍可按原来的课程目录打开笔记。</p>');
+const body=$(".article-body").empty().append('<div class="study-panel" data-study-section="overview"><h2 class="study-panel-title">光学 · 7 份原课件</h2><p>'+(viewer?"这 7 份课件已转为静态幻灯片。连续排列在长页里，可上下滚动，也可以跳到指定页或放大一张；动画和内嵌视频不会播放。":"这批课件正在转为站内阅读版，不提供原 PPT 下载。")+'光学第二讲的 PDF 不在这批公开资料内。</p></div>');
 const list=$('<section class="home-card" id="optics"><h2></h2></section>');list.find("h2").text(viewer?"按对应章节阅读":"已整理的原课件");
 for(const [slug,name,title,pages] of schema){
  const stem=name.slice(0,-5);
  const row=$('<div class="study-resource-row"></div>').attr("id",stem);
- const main=$('<div></div>').append($('<strong></strong>').text(title)).append($('<span class="study-resource-meta"></span>').text(pages+" 页 · "+(viewer?"可在线翻页":"阅读版待上线")));
+ const main=$('<div></div>').append($('<strong></strong>').text(title)).append($('<span class="study-resource-meta"></span>').text(pages+" 页 · "+(viewer?"可连续阅读":"阅读版待上线")));
  const links=$('<div class="study-resource-actions"></div>');
  if(viewer){
   if(!(viewer[stem]?.pages===pages)||!fs.existsSync(path.join(site,"slide-assets",stem,"001.webp")))throw Error("Missing verified slides: "+stem);
@@ -70,18 +70,20 @@ const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 if(viewer){
  for(const [note,name,title,pages] of schema){
   const stem=name.slice(0,-5), data=viewer[stem], label=escape(title);
-  const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css"><script src="slide-reader.js" defer></script></head>
-<body><main class="reader" data-slide-reader data-pages="${pages}" data-deck="${stem}" data-title="${label}">
-<header class="slide-head"><div><h1>${label}</h1><p>光学 · 站内课件阅读</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${stem}">返回课件资料</a><a href="${note}.html">阅读对应笔记</a></nav></header>
-<div class="toolbar" aria-label="课件翻页">
-<div class="controls"><button type="button" data-prev disabled>上一页</button><button type="button" data-next>下一页</button></div>
-<div class="read-controls"><span data-counter role="status" aria-live="polite">第 1 / ${pages} 页</span><button type="button" data-zoom aria-pressed="false">放大阅读</button></div>
-<form class="jump-form"><label for="page">跳至</label><input id="page" type="number" min="1" max="${pages}" step="1" value="1" inputmode="numeric" aria-label="输入页码"><button type="submit">跳页</button></form>
+  const slideList=Array.from({length:pages},(_,i)=>{
+   const n=i+1, img=String(n).padStart(3,"0");
+   return `<figure class="slide-canvas" id="p-${n}" data-slide-page="${n}"><img class="slide-picture" src="slide-assets/${stem}/${img}.webp" width="${data.width}" height="${data.height}" loading="${n===1?"eager":"lazy"}" decoding="async" alt="${label}，第 ${n} 页幻灯片"><figcaption class="page-caption"><span>第 ${n} 页</span><button type="button" data-enlarge="${n}" aria-label="放大第 ${n} 页" hidden>放大</button></figcaption></figure>`;
+  }).join("\n");
+  const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css?v=continuous"><script src="slide-reader.js?v=continuous" defer></script></head>
+<body><main class="reader" data-slide-reader>
+<header class="slide-head"><div><h1>${label}</h1><p>光学 · 共 ${pages} 页 · 向下滚动连续阅读</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${stem}">返回课件资料</a><a href="${note}.html">阅读对应笔记</a></nav></header>
+<div class="toolbar" aria-label="阅读位置">
+<span data-counter>第 1 / ${pages} 页</span>
+<form class="jump-form"><label for="page">页码</label><input id="page" type="number" min="1" max="${pages}" step="1" inputmode="numeric" placeholder="1" aria-label="输入页码" required><button type="submit">跳到</button></form>
 </div>
-<p data-slide-error role="alert" hidden>本页画面没有加载成功，可以刷新页面重试。</p>
-<figure class="slide-canvas" tabindex="0" aria-label="课件画面，放大后可滚动"><img class="slide-picture" src="slide-assets/${stem}/001.webp" width="${data.width}" height="${data.height}" alt="${label}，第 1 页幻灯片"></figure>
-<noscript><p>开启浏览器的 JavaScript 即可翻页或跳页。</p></noscript>
-<p class="reader-note">这是课件的静态阅读版。原有公式、图表保留在画面中；动画、视频及原 PPT 下载不在此页提供。电脑也可用左右方向键翻页。</p>
+<section class="slide-pages" aria-label="全部幻灯片">${slideList}</section>
+<dialog class="slide-dialog" aria-label="放大幻灯片"><header><strong data-dialog-title></strong><form method="dialog"><button type="submit">关闭</button></form></header><div class="dialog-canvas" tabindex="0" aria-label="放大的幻灯片，可横向和纵向滚动"><img alt=""></div></dialog>
+<p class="reader-note">已到课件末尾 · 共 ${pages} 页。此阅读版保留静态画面，不播放原动画与视频。</p>
 </main></body></html>`;
   fs.writeFileSync(path.join(site,"slides-"+stem+".html"),html);
  }

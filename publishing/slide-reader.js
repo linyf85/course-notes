@@ -2,40 +2,48 @@
 (() => {
  const root=document.querySelector("[data-slide-reader]");
  if(!root)return;
- const img=root.querySelector(".slide-picture"),wrap=root.querySelector(".slide-canvas"),form=root.querySelector("form"),field=form.querySelector("input"),counter=root.querySelector("[data-counter]"),error=root.querySelector("[data-slide-error]");
- const previous=root.querySelector("[data-prev]"),next=root.querySelector("[data-next]"),zoom=root.querySelector("[data-zoom]");
- const count=Number(root.dataset.pages), deck=root.dataset.deck, title=root.dataset.title;
- let total=Number.isInteger(count)&&count>0&&count<400?count:1;
- const path=n=>"slide-assets/"+deck+"/"+String(n).padStart(3,"0")+".webp";
- const bounded=n=>Number.isFinite(n)?Math.max(1,Math.min(total,Math.trunc(n))):1;
- const fromHash=()=>{const m=location.hash.match(/^#p=(\d{1,3})$/);return m?bounded(Number(m[1])):1};
- let current=fromHash(),large=false;
- function zoomTo(value){
-  large=value;wrap.classList.toggle("is-zoomed",large);zoom.setAttribute("aria-pressed",String(large));
-  zoom.textContent=large?"恢复大小":"放大阅读";if(!large)wrap.scrollLeft=wrap.scrollTop=0;
+ const pages=Array.from(root.querySelectorAll("[data-slide-page]"));
+ if(!pages.length)return;
+ const bar=root.querySelector(".toolbar"),form=bar.querySelector("form"),field=form.querySelector("input"),counter=bar.querySelector("[data-counter]");
+ const dialog=root.querySelector("dialog"),large=dialog.querySelector("img"),caption=dialog.querySelector("[data-dialog-title]");
+ function jump(n){
+  if(!Number.isInteger(n)||n<1||n>pages.length)return;
+  history.replaceState(null,"","#p-"+n);
+  pages[n-1].scrollIntoView({block:"start"});
+  updateSoon();
  }
- function show(request,keepHash=false){
-  current=bounded(request);const src=path(current);
-  if(img.getAttribute("src")!==src){error.hidden=true;img.setAttribute("src",src);}
-  img.alt=title+"，第 "+current+" 页幻灯片";
-  field.value=String(current);counter.textContent="第 "+current+" / "+total+" 页";
-  previous.disabled=current===1;next.disabled=current===total;
-  if(!keepHash)history.replaceState(null,"","#p="+current);
-  if(large)wrap.scrollLeft=wrap.scrollTop=0;
-  if(current<total)new Image().src=path(current+1);
+ let pending=false;
+ function updateSoon(){
+  if(pending)return;
+  pending=true;requestAnimationFrame(()=>{
+   pending=false;
+   const at=Math.max(15,bar.getBoundingClientRect().bottom+7);
+   let lo=0,hi=pages.length-1;
+   while(lo<hi){const mid=(lo+hi)>>1;if(pages[mid].getBoundingClientRect().bottom<at)lo=mid+1;else hi=mid;}
+   counter.textContent="第 "+(lo+1)+" / "+pages.length+" 页";
+  });
  }
- img.addEventListener("error",()=>{error.hidden=false});
- img.addEventListener("load",()=>{error.hidden=true});
- previous.addEventListener("click",()=>show(current-1));
- next.addEventListener("click",()=>show(current+1));
- form.addEventListener("submit",e=>{e.preventDefault();if(field.value)show(Number(field.value));else field.value=String(current)});
- zoom.addEventListener("click",()=>zoomTo(!large));
- window.addEventListener("hashchange",()=>show(fromHash(),true));
- document.addEventListener("keydown",e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target?.closest?.("input,select,textarea,[contenteditable]"))return;
-  if(e.key==="ArrowLeft"){e.preventDefault();show(current-1);}
-  if(e.key==="ArrowRight"){e.preventDefault();show(current+1);}
-  if(e.key==="Escape")zoomTo(false);
- });
- show(current,true);
+ form.addEventListener("submit",e=>{e.preventDefault();if(field.value!=="")jump(Number(field.value));});
+ window.addEventListener("scroll",updateSoon,{passive:true});
+ window.addEventListener("resize",updateSoon);
+ window.addEventListener("hashchange",legacy);
+ function legacy(){
+  const match=location.hash.match(/^#p=(\d{1,3})$/);
+  if(match)requestAnimationFrame(()=>jump(Number(match[1])));
+  else updateSoon();
+ }
+ if(typeof dialog.showModal==="function"){
+  root.querySelectorAll("[data-enlarge]").forEach(b=>b.hidden=false);
+  root.addEventListener("click",e=>{
+   const b=e.target.closest?.("[data-enlarge]");
+   if(!b)return;
+   const p=pages[Number(b.dataset.enlarge)-1],original=p?.querySelector("img");
+   if(!original)return;
+   caption.textContent="第 "+b.dataset.enlarge+" / "+pages.length+" 页";
+   large.alt=original.alt;large.src=original.getAttribute("src");
+   dialog.showModal();
+  });
+  dialog.addEventListener("close",()=>large.removeAttribute("src"));
+ }
+ legacy();
 })();
