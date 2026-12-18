@@ -2,6 +2,7 @@
 const fs=require("node:fs"),path=require("node:path");
 const {load}=require("cheerio");
 const MarkdownIt=require("markdown-it"),katex=require("katex");
+const registerDisplayMath=require("./math-blocks.cjs");
 const site=path.resolve(process.argv[2]||"_site"),from=__dirname;
 const index=path.join(site,"search.json");
 const records=JSON.parse(fs.readFileSync(index,"utf8"));
@@ -32,21 +33,8 @@ md.inline.ruler.before("escape","study_inline",(s,silent)=>{
  if(!silent)s.push("study_inline","",0).content=src.slice(p+1,i);
  s.pos=i+1;return true;
 });
-md.block.ruler.before("fence","study_display",(s,start,end,silent)=>{
- const line=n=>s.src.slice(s.bMarks[n]+s.tShift[n],s.eMarks[n]).trim();
- const first=line(start);
- let last=start+1,tex="";
- if(first==="$$"){
-  for(;last<end&&line(last)!=="$$";last++);
-  if(last>=end)throw Error(activeSlug+": display-math delimiter is not closed");
-  tex=s.getLines(start+1,last,s.blkIndent,false).trim();last++;
- }else if(first.startsWith("$$")&&first.endsWith("$$")&&first.length>4){tex=first.slice(2,-2).trim();}
- else return false;
- if(!silent){const token=s.push("study_display","",0);token.block=true;token.content=tex;s.line=last;}
- return true;
-},{alt:["paragraph","reference","blockquote","list"]});
+registerDisplayMath(md,"study_display",()=>activeSlug,math);
 md.renderer.rules.study_inline=(t,i)=>math(t[i].content,false);
-md.renderer.rules.study_display=(t,i)=>'<div class="math-block" role="region" aria-label="公式，可横向滚动" tabindex="0">'+math(t[i].content,true)+'</div>\n';
 md.renderer.rules.table_open=()=>'<div class="table-wrap" role="region" aria-label="学习对照表" tabindex="0"><table>';
 md.renderer.rules.table_close=()=>'</table></div>';
 md.validateLink=()=>false; // Study additions are self-contained; do not publish unreviewed source URLs.

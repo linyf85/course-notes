@@ -3,6 +3,7 @@ const fs=require("node:fs"), path=require("node:path");
 const {load}=require("cheerio");
 const MarkdownIt=require("markdown-it");
 const katex=require("katex");
+const registerDisplayMath=require("./math-blocks.cjs");
 const site=path.resolve(process.argv[2]||"_site");
 const drafts=path.resolve(process.argv[3]||"updates");
 const slugs=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -40,22 +41,8 @@ function renderer(slug){
    if(!silent){const t=state.push("course_math_inline","",0);t.content=s.slice(p+1,i);}
    state.pos=i+1;return true;
  });
- md.block.ruler.before("fence","course_math_block",(state,start,end,silent)=>{
-   const line=(n)=>state.src.slice(state.bMarks[n]+state.tShift[n],state.eMarks[n]).trim();
-   const first=line(start);
-   if(!first.startsWith("$$"))return false;
-   let i=start+1, str="";
-   if(first.length>4&&first.endsWith("$$"))str=first.slice(2,-2);
-   else if(first==="$$"){
-     for(;i<end&&line(i)!=="$$";i++);
-     if(i>=end)throw new Error("Unclosed display formula in "+slug);
-     str=state.getLines(start+1,i,state.blkIndent,false);i++;
-   } else return false;
-   if(silent)return true;
-   state.line=i;const t=state.push("course_math_block","",0);t.block=true;t.content=str.trim();return true;
- },{alt:["paragraph","reference","blockquote","list"]});
+ registerDisplayMath(md,"course_math_block",()=>slug,renderMath);
  md.renderer.rules.course_math_inline=(t,i)=>renderMath(t[i].content,false);
- md.renderer.rules.course_math_block=(t,i)=>'<div class="math-block" role="region" aria-label="公式" tabindex="0">'+renderMath(t[i].content,true)+'</div>\n';
  md.renderer.rules.image=(tokens,i)=>{
    const t=tokens[i];
    const src=localImage(t.attrGet("src"),slug);
