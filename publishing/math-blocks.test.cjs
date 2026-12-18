@@ -27,7 +27,7 @@ test("all fence forms preserve the same exact TeX", () => {
 });
 
 test("standalone, nested list and quoted math are separate blocks", () => {
-  for (const input of ["$$x+y$$", "- 项目\n  $$x+\n  y$$", "> $$x+\n> y$$", "- 项目\n$$x+y$$"]) {
+  for (const input of ["$$x+y$$", "- 项目\n  $$x+\n  y$$", "> $$x+\n> y$$", "- 项目\n$$x+y$$", "- 项目\n$$\nx+\ny\n$$\n后文"]) {
     assert.equal(parser().parse(input, {}).filter(t => t.type === "formula").length, 1);
   }
 });

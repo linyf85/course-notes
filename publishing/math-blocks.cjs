@@ -16,7 +16,7 @@ module.exports = function registerDisplayMath(md, rule, label, render) {
     let last = start;
     const parts = [];
     for (; last < end; last++) {
-      if (last > start && state.sCount[last] < state.blkIndent && !state.isEmpty(last)) break;
+      if (!silent && last > start && state.sCount[last] < state.blkIndent && !state.isEmpty(last)) break;
       const value = last === start ? first.slice(2) : line(last);
       const close = closing(value);
       if (close >= 0) {

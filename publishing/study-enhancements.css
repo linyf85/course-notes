@@ -29,3 +29,15 @@
 .material-title{font-weight:680;color:#175742;text-underline-offset:.18em}
 .material-extra-note{font-size:.8rem;white-space:normal!important}
 @media(max-width:600px){.materials-jump{gap:.32rem}.materials-jump a{padding:.32rem .5rem}.material-subgroup{margin:.55rem 0 .7rem}.material-subgroup .study-resource-row{gap:.25rem}}
+
+/* Keep KaTeX's absolutely positioned accessibility markup inside the
+   scrollable container; otherwise it can expand the whole page. */
+.reading .article-body .math-block,.reading .article-body .table-wrap{position:relative}
+
+/* A very long inline formula scrolls independently instead of widening
+   the reading column. Display math already has its own scrollable block. */
+.reading .article-body .katex:not(.katex-display .katex){
+ display:inline-block;position:relative;max-inline-size:100%;overflow:auto hidden;
+ vertical-align:-.22em;padding-block:.14em;padding-inline:.02em;
+ overscroll-behavior-inline:contain;
+}
