@@ -132,3 +132,6 @@ fs.writeFileSync(path.join(site,"index.html"),home.html());
 fs.writeFileSync(index,JSON.stringify(records));
 fs.copyFileSync(path.join(from,"study-enhancements.css"),path.join(site,"study-enhancements.css"));
 console.log("Enhanced "+notes+" notes with "+blocks+" in-context explanations; original body round-trips exactly.");
+
+// Apply the follow-up review within the original reading edition.
+require("./integrate-revisions.cjs")(site);
