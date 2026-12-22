@@ -57,6 +57,53 @@
             "note": "n2-05"
           }
         ]
+      },
+      {
+        "title": "偏振态",
+        "items": [
+          {
+            "slug": "optics-polarization-1",
+            "title": "偏振与检偏",
+            "note": "optics-polarization",
+            "jump": [
+              [
+                2,
+                "偏振状态与 Jones 向量"
+              ],
+              [
+                14,
+                "双折射"
+              ],
+              [
+                20,
+                "检偏器与器件"
+              ]
+            ]
+          },
+          {
+            "slug": "optics-polarization-2",
+            "title": "偏振态的操控",
+            "note": "optics-polarization",
+            "jump": [
+              [
+                3,
+                "波片"
+              ],
+              [
+                13,
+                "Lyot 滤光片"
+              ],
+              [
+                16,
+                "全反射"
+              ],
+              [
+                26,
+                "偶极散射与天空偏振"
+              ]
+            ]
+          }
+        ]
       }
     ]
   },

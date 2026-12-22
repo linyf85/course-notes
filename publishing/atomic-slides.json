@@ -844,6 +844,284 @@
           "sha256": "b4f44af057b0a366fddaf4c4b3352949e3aae2be37d8bbe786bcd47cdce5bca8"
         }
       }
+    },
+    "optics-polarization-1": {
+      "pages": 32,
+      "width": 1440,
+      "height": 810,
+      "files": {
+        "001.webp": {
+          "bytes": 30812,
+          "sha256": "24a2978df3d5ca266a5d83c05a1ba3fbd6c734c36c9e3a0170d30420b41c7ebf"
+        },
+        "002.webp": {
+          "bytes": 50142,
+          "sha256": "dcba39d174965b5537ce75c1ddd3e3e28a89fa98a5d27ec93849d81d8381cbef"
+        },
+        "003.webp": {
+          "bytes": 59134,
+          "sha256": "acb2ab9b6ce2992a807b91e6a79e31224db5f33de5d294545db497f779f78c6d"
+        },
+        "004.webp": {
+          "bytes": 57420,
+          "sha256": "11c1557d98e0e8e0e00e09e2e846597fae56a6093cf525db74b44ff496a504f5"
+        },
+        "005.webp": {
+          "bytes": 66832,
+          "sha256": "b14f3beadb2dded958439102c58bc26e899cfdbeaf1138dcd7423d0295136c2e"
+        },
+        "006.webp": {
+          "bytes": 69112,
+          "sha256": "c21907457a807ed3fcbcee551c9de14a3d23c7271a226856ffbb3a410c3f43c3"
+        },
+        "007.webp": {
+          "bytes": 59188,
+          "sha256": "7ec7659a93835f0b702c5b1e1c1b9c20b7f19cb9bb0e8c404af55242efbb075c"
+        },
+        "008.webp": {
+          "bytes": 63814,
+          "sha256": "926b7b9cd6c0977e16f3bad5c0729648fb01d42ea3cafc9325d872a05c2fc20d"
+        },
+        "009.webp": {
+          "bytes": 54168,
+          "sha256": "dee53492d66c4fe195db8e97ad09223ae3283a83d2889dc52e6a00ebbfc677ad"
+        },
+        "010.webp": {
+          "bytes": 56122,
+          "sha256": "46f7577f725447625c6bcdac20219b3d8c780fdf1be5077f1220229170012e5e"
+        },
+        "011.webp": {
+          "bytes": 50206,
+          "sha256": "35a7625dff285f89ecda3e81da3e183f0cb9c5550130a0e71c83af485f9e737d"
+        },
+        "012.webp": {
+          "bytes": 47564,
+          "sha256": "520e95f4c41e0e84f892b3303cbf536fdd2b36009a525c296ebeece8c0997c43"
+        },
+        "013.webp": {
+          "bytes": 45110,
+          "sha256": "9d9d44b5e9457a47b4671b9089ef3a556b31d20d62024b1b5d1f54ac85d5f3d3"
+        },
+        "014.webp": {
+          "bytes": 54524,
+          "sha256": "232e0b424c4875fa1ba864a0522e1f857cb89c7aa7c8255720fcb39c96e10e5b"
+        },
+        "015.webp": {
+          "bytes": 41378,
+          "sha256": "0412db3345d4f8a99a53e809002dc185dd61fcb44f0caa6a41fdf1c59ecbb1be"
+        },
+        "016.webp": {
+          "bytes": 67896,
+          "sha256": "2e35736adfeea930ee038bc788b16c0886c61fcf236a702222c734de4625c234"
+        },
+        "017.webp": {
+          "bytes": 43192,
+          "sha256": "1336a975285557cd91c89c6feb2b7160311d1934a8e44d7ec06a0fb38f28ec82"
+        },
+        "018.webp": {
+          "bytes": 71640,
+          "sha256": "2474d55cc9caab09c7058b81e74ec1f352762caac5ee280a3d57413862cb9ed0"
+        },
+        "019.webp": {
+          "bytes": 67824,
+          "sha256": "986572fd8f367ca95967454d697c50315246c5a7bd91a997daee0ad4c4d101ef"
+        },
+        "020.webp": {
+          "bytes": 60408,
+          "sha256": "1761ca8eef706fb91cd65bef8c0ecf09d1f202dfdbc268a2c747bd63d1328f19"
+        },
+        "021.webp": {
+          "bytes": 47264,
+          "sha256": "232bfd0de5021402a22b3a29ba5ec9b7bd4ed6d19157e70049609dd44f06de32"
+        },
+        "022.webp": {
+          "bytes": 69010,
+          "sha256": "20f7f247ca18b1549d8e530fdd9e8ace4a866ab7956189fa1e8486b4cf09ab60"
+        },
+        "023.webp": {
+          "bytes": 53744,
+          "sha256": "ff41260b2f4ec5315186e0c97a1ed2000e4a7bad12b66a24b82e1e26ff881e42"
+        },
+        "024.webp": {
+          "bytes": 94804,
+          "sha256": "26001888519e630c577559440ab263e51a74e53e1b6d37a296e8b7fd4f79adf4"
+        },
+        "025.webp": {
+          "bytes": 55192,
+          "sha256": "d09d6915d87627081e17dd54764dce88ee6ef0387b4a7ef1b851f4b8f86872de"
+        },
+        "026.webp": {
+          "bytes": 71698,
+          "sha256": "b439d0db0db0a6744c41db19ce682e86e7a9d45f1b28e659393c2ce669449c0f"
+        },
+        "027.webp": {
+          "bytes": 68296,
+          "sha256": "d3ce7fbde457505fd643812c10859a3ff640c3863b255b5c231703c70c03f24b"
+        },
+        "028.webp": {
+          "bytes": 72398,
+          "sha256": "cf335a98fb26197e9f9c869a57ce1188d949a981278f1384ad253dba13e59b8f"
+        },
+        "029.webp": {
+          "bytes": 63484,
+          "sha256": "88fe157a8e1ff5819e38bc67a73c20ae2a7b59ee7f11538e9d97dfe19ab99c09"
+        },
+        "030.webp": {
+          "bytes": 36342,
+          "sha256": "ac363baf86740d88cf274082e53c1e9fbf645adb0db10680773c397f4d998af4"
+        },
+        "031.webp": {
+          "bytes": 65106,
+          "sha256": "424373afaa557c932594ae63de5ff8703ebc6221646e3316413cf2b33eef3ae0"
+        },
+        "032.webp": {
+          "bytes": 65794,
+          "sha256": "cc5ab30ffc50e5972c1a0cb69db8401ed99698aa8dbc376e9211d8651162bcb5"
+        }
+      }
+    },
+    "optics-polarization-2": {
+      "pages": 34,
+      "width": 1440,
+      "height": 810,
+      "files": {
+        "001.webp": {
+          "bytes": 33390,
+          "sha256": "258b53170d5d4db438edfb4681710d46f5cb394b74f59132b9b8fa752863dd57"
+        },
+        "002.webp": {
+          "bytes": 26212,
+          "sha256": "dc430a5952b17a72009631e87343b24375e50647b240be79743b6a2c62813f55"
+        },
+        "003.webp": {
+          "bytes": 58584,
+          "sha256": "cabc3ee58d78f62395a14b8c2856c0a28c75a4dba6a834e154b0b69eb573952e"
+        },
+        "004.webp": {
+          "bytes": 64366,
+          "sha256": "ab70d38aa1a2bf7030bc0f11db2ef37b200af5469c06269e47ef75259a021f3e"
+        },
+        "005.webp": {
+          "bytes": 67504,
+          "sha256": "90db0f3fd187728897420e4b9d21490af1844ba4f333bc3e52afb1cafac71dc1"
+        },
+        "006.webp": {
+          "bytes": 53384,
+          "sha256": "4444bccad53f3f27db0ac859459b8473570815c7355387870c6fc90ff5c69c21"
+        },
+        "007.webp": {
+          "bytes": 39992,
+          "sha256": "33e85dc75695b655257a927724d78c203f5a9456c96bb72cdc8499a47decced5"
+        },
+        "008.webp": {
+          "bytes": 49638,
+          "sha256": "cac2c4df14880d3e26cc2e4510f098dff9154cbe35fb0fd4049a04e0ba699138"
+        },
+        "009.webp": {
+          "bytes": 57964,
+          "sha256": "188e13b588078328766026f816b5fe3aaf14417e0fb4273e60a7d90ec3b326ec"
+        },
+        "010.webp": {
+          "bytes": 59462,
+          "sha256": "89344294ff193a5f81ebc880b26e0efc1d2a7bba44490a49040bc9ff03b429f8"
+        },
+        "011.webp": {
+          "bytes": 56906,
+          "sha256": "a881ec04b0e10becc2fd1e3a8d6bdc94837a9e379a058c6b25ea273e5535ffd1"
+        },
+        "012.webp": {
+          "bytes": 81338,
+          "sha256": "5da93f5c63bec3730119604fca5986d1e3e5a2a489b9ae3d548ac2782b984288"
+        },
+        "013.webp": {
+          "bytes": 68550,
+          "sha256": "7d9bbc960ed440b203c11a1510d4115b269fa18c5b3c64fa499b73e93c2eca80"
+        },
+        "014.webp": {
+          "bytes": 60308,
+          "sha256": "a6d25ee9e2e568b590a71d6605f979c9ed015b6ba26f024b935ec284a17217e5"
+        },
+        "015.webp": {
+          "bytes": 75612,
+          "sha256": "e81d5a6f86d7dcbe9ff08fbd9b56718290a6a1f2c39eb08f00ffef4a2edfbb04"
+        },
+        "016.webp": {
+          "bytes": 51548,
+          "sha256": "758ea8ab71b89e54e75a8aaeefe5fa0690464e747911748b1c1997ccc07c2d62"
+        },
+        "017.webp": {
+          "bytes": 56298,
+          "sha256": "a8e127cb0b26b7473cc784d000c3bdf717ef0e2951bd4ae1920cc79955b59e8a"
+        },
+        "018.webp": {
+          "bytes": 57042,
+          "sha256": "39bc7c5bd5aa23a62092fbcf29a94a16bff69db5b5b3a92854b2be9eba811d70"
+        },
+        "019.webp": {
+          "bytes": 56130,
+          "sha256": "a6823ceaf1ba386422911e660dd8220af2b61a0c93ed5728bb442d457830bcd8"
+        },
+        "020.webp": {
+          "bytes": 73470,
+          "sha256": "d8e0bce070ed5efd432a1cfd05613c96d0c379072723506bc67f388537320ab4"
+        },
+        "021.webp": {
+          "bytes": 82726,
+          "sha256": "4eaba8f8d566b03a873be1a501aa9897b456833529c92ca5cce83c2aa99f323b"
+        },
+        "022.webp": {
+          "bytes": 118092,
+          "sha256": "a3ffdc3c622fe960a85bad54a5afd67a336ce33bf978f21233c3d199e7a66679"
+        },
+        "023.webp": {
+          "bytes": 59756,
+          "sha256": "8dcc031076593a85ce5b03e7ef8ad1bb4af9f7fde559cdde868b8c83ba6dfbee"
+        },
+        "024.webp": {
+          "bytes": 44758,
+          "sha256": "11e313b0b9ad67394238c93e6e39dba68c41274a45fe0eae351f9e9d88c4f385"
+        },
+        "025.webp": {
+          "bytes": 73240,
+          "sha256": "01a13dc7d37348e83f8b49fc0bcabe6240446d07064b76df2a2bf69e09525c15"
+        },
+        "026.webp": {
+          "bytes": 91496,
+          "sha256": "3a99ded1662a2cc3087b63fc677e95ba209d33a6a86db2cac58cd8ad1ad0a129"
+        },
+        "027.webp": {
+          "bytes": 67036,
+          "sha256": "51f3154b04c565434bc8d9571ed6442a200dfda070de3c75eaa3995d9abff093"
+        },
+        "028.webp": {
+          "bytes": 53218,
+          "sha256": "2462cd3942b2e827d44c8a5f9c629f49ebda0fe1f7ef7f936850b2e1d192274c"
+        },
+        "029.webp": {
+          "bytes": 57378,
+          "sha256": "d758efd631443d87fe77fa40e0eaa91ec57f0b707931c55d7208aab07f91ccba"
+        },
+        "030.webp": {
+          "bytes": 58294,
+          "sha256": "56365f87b652be776cbbc3103673a5aefff37e2a8a2bd2505d8e9a3fa17ec4e8"
+        },
+        "031.webp": {
+          "bytes": 84330,
+          "sha256": "687993a9811df9d2f737ba63ed010a79d56b587bea9721d92c030287483e7122"
+        },
+        "032.webp": {
+          "bytes": 82416,
+          "sha256": "9ebe4f1af51b355a6ee313bc0dec726638fcb28dfa74da632da046fbc62da9c7"
+        },
+        "033.webp": {
+          "bytes": 69502,
+          "sha256": "ea6a1fd706f39dc6acebff393833f634dff6a4fde4e606ac4d857594f8db8698"
+        },
+        "034.webp": {
+          "bytes": 69876,
+          "sha256": "aeeb7caec948b6d6653e8d3287c9bbd134782ce3cbe00107bdf1151aedf116f2"
+        }
+      }
     }
   },
   "archives": [
@@ -856,6 +1134,16 @@
         "atomic-xray-1",
         "atomic-xray-3",
         "atomic-nucleus-1"
+      ]
+    },
+    {
+      "name": "optics-polarization-1222.zip",
+      "url": "https://github.com/linyf85/course-notes/releases/download/courseware-atomic-2026-12-22/optics-polarization-1222.zip",
+      "bytes": 4050148,
+      "sha256": "452561b3c41b08c783c7a0651a252991c861186e5cbdd325c380c3a617e63afb",
+      "decks": [
+        "optics-polarization-1",
+        "optics-polarization-2"
       ]
     }
   ],
@@ -875,6 +1163,16 @@
     "atomic-nucleus-nucleus-1-050.webp": "slide-assets/atomic-nucleus-1/050.webp",
     "atomic-nucleus-nucleus-1-065.webp": "slide-assets/atomic-nucleus-1/065.webp",
     "atomic-nucleus-nucleus-1-071.webp": "slide-assets/atomic-nucleus-1/071.webp",
-    "atomic-nucleus-nucleus-1-088.webp": "slide-assets/atomic-nucleus-1/088.webp"
+    "atomic-nucleus-nucleus-1-088.webp": "slide-assets/atomic-nucleus-1/088.webp",
+    "optics-polarization-1-002.webp": "slide-assets/optics-polarization-1/002.webp",
+    "optics-polarization-1-007.webp": "slide-assets/optics-polarization-1/007.webp",
+    "optics-polarization-1-020.webp": "slide-assets/optics-polarization-1/020.webp",
+    "optics-polarization-1-023.webp": "slide-assets/optics-polarization-1/023.webp",
+    "optics-polarization-2-004.webp": "slide-assets/optics-polarization-2/004.webp",
+    "optics-polarization-2-006.webp": "slide-assets/optics-polarization-2/006.webp",
+    "optics-polarization-2-010.webp": "slide-assets/optics-polarization-2/010.webp",
+    "optics-polarization-2-013.webp": "slide-assets/optics-polarization-2/013.webp",
+    "optics-polarization-2-019.webp": "slide-assets/optics-polarization-2/019.webp",
+    "optics-polarization-2-027.webp": "slide-assets/optics-polarization-2/027.webp"
   }
 }
