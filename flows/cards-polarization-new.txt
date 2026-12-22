@@ -1,0 +1,155 @@
+:: pol-jones-ratio | optics | polarization | na | na | 由复振幅判偏振态与旋向
+tags: Jones向量,相对相位,旋向
+match: 题给两条随时间振动的分量或一个复列向量，问线、圆还是椭圆（A2–A9）。
+setup: 固定一个空间点，确认用 $e^{i(kz-\omega t)}$；课件约定 $-i$ 右旋、$+i$ 左旋。
+step: 若一个分量为零，直接判为沿另一轴的线偏振；否则算 $\rho=C_y/C_x$。
+step: 若 $\rho$ 是实数，输出线偏振；若 $|\rho|=1$ 且相位差为正负四分之一周期，输出圆偏振；其余为椭圆。
+step: 须判旋向时，用同一约定比较 $t=0,T/4$ 两个方向；若换观察方向，同一旋转看上去反向。
+formula: \rho=C_y/C_x,\quad\delta=\arg\rho,\quad\tan\alpha=\rho\ \ (\rho\in\mathbb R)
+problem: 辅助例：$\mathbf J=(2,-2i)^{\mathsf T}$ 和 $(2,-i)^{\mathsf T}$ 的区别是什么？
+answer: 第一个两分量等幅，按本讲约定为右圆；第二个相差同样的四分之一周期但不等幅，轨迹为绕行方向相同的椭圆。
+trap: 纯虚比值只保证相差四分之一周期，不能保证为圆；公共相位不改变偏振。
+note: ../optics-polarization.html
+
+:: pol-ellipse | optics | polarization | na | na | 消去时间，找偏振椭圆长轴
+tags: 椭圆方程,方位角,偏心率
+match: 由给定振幅和相位差求轨迹、倾斜方向或椭圆率（A7、A9）。
+setup: 令 $E_x=A\cos u$、$E_y=B\cos(u+\delta)$，先排除 $A=0$ 或 $B=0$。
+step: 展开第二个余弦，用第一式代入 $\cos u$；平方后以 $1-\cos^2u$ 代替 $\sin^2u$。
+step: 若 $\sin\delta=0$，两式直接给一条直线。若 $\cos\delta=0$，轴对齐，半轴长就是两个分量振幅的大小。
+step: 一般情形用 $\operatorname{atan2}$ 选长轴象限；若两半轴相等，长轴方位无定义。
+formula: (E_x/A)^2+(E_y/B)^2-2(E_x/A)(E_y/B)\cos\delta=\sin^2\delta,\quad 2\psi=\operatorname{atan2}(2AB\cos\delta,A^2-B^2)
+problem: 辅助例：$E_x=2\cos u$、$E_y=\sin u$ 的长轴与偏心率是什么？
+answer: $E_x^2/4+E_y^2=1$，长轴为 $x$ 轴，长、短半轴分别为 2、1，偏心率 $\sqrt3/2$。
+trap: 几何轨迹相同不代表旋向相同；椭圆率 $b/a$ 与偏心率 $\sqrt{1-b^2/a^2}$ 不同。
+note: ../optics-polarization.html
+
+:: pol-crystal | optics | polarization | na | na | 识别晶体本征轴与快慢轴
+tags: 单轴晶体,双折射,有效折射率
+match: 给晶体的 $n_o,n_e$ 和传播方向，要求分类、判断快慢或解释分束（A14–A20）。
+setup: 先区分晶体的光轴方向、波矢方向、实际电场方向，标出波矢与光轴夹角 $\theta$。
+step: 无损介质中相速度为 $c/n$，较小的折射率对应较快的相速度；正负单轴由 $n_e-n_o$ 符号确定。
+step: 若波矢垂直光轴，e 支取 $n_e$；若沿光轴，e 与 o 的相折射率退化相等。一般斜向应算有效折射率。
+step: 在两本征偏振上分解入射场，分别跟踪折射和相位；非常光须区分能流与波矢。
+formula: \frac1{n_{\rm eff}^2}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2},\quad v_{\rm ph}=c/n
+problem: 课件 A19：方解石 $n_o=1.6584,n_e=1.4864$，波矢垂直光轴，哪支快？
+answer: $\Delta n=-0.1720$，属负单轴；e 支折射率较低，故 e 支相速度较大。改为沿光轴传播则不能继续沿用该差值。
+trap: e/非常并不等于慢；“沿光轴振动”和“沿光轴传播”是两件事。
+note: ../optics-polarization.html
+
+:: pol-analyzer | optics | polarization | na | na | 检偏曲线、消光比与圆光鉴别
+tags: 马吕斯定律,非偏振,消光比,圆偏振
+match: 旋转偏振片测强度，问偏振状态、消光比或怎样判别圆光和非偏振光（A10、A31、B14）。
+setup: 扣除背景，记下最大、最小强度；明确给定的 $I_0$ 是第一片前还是第一片后。
+step: 线偏振投影到与其成 $\alpha$ 的透射轴上；场乘 $\cos\alpha$，强度乘 $\cos^2\alpha$。
+step: 比较平行、交叉读数得到消光比。非理想两片测的是系统实际对比，不自动等于单个器件参数。
+step: 若单片转一圈读数恒定，在其前加入 QWP 再转检偏器：理想圆偏振变线可消光，理想完全非偏振仍恒定。
+formula: I=I_0\cos^2\alpha,\qquad {\rm ER}=I_{\max}/I_{\min}
+problem: 辅助例：理想非偏振光强 $I_0$，依次过两片透射轴成 $60^\circ$ 的理想偏振片。
+answer: 第一片后 $I_0/2$；第二片后 $(I_0/2)\cos^260^\circ=I_0/8$。
+trap: 交叉仍亮可能来自漏光、噪声、不同偏振混合或确定的相位延迟，不能单凭一次读数断言退偏。
+note: ../optics-polarization.html
+
+:: pol-hwp | optics | polarization | na | na | 半波片转向与装调角
+tags: 半波片,快轴,旋转角
+match: 给输入线偏振和目标线偏振，要找 HWP 的放置方向（B3–B7）。
+setup: 一律从同一实验室轴量角；设输入 $\alpha$，选定本征轴 $\beta$。
+step: 转入轴系，分量为 $(\cos(\alpha-\beta),\sin(\alpha-\beta))$。
+step: 半波延迟令第二分量反号，轴系内方向成为 $-(\alpha-\beta)$。
+step: 转回实验室，输出为 $2\beta-\alpha$；反问题取两偏振线夹角平分线，再核对角度周期。
+formula: \alpha_{\rm out}=2\beta-\alpha\pmod{\pi}
+problem: 辅助例：水平线偏振要转为 $60^\circ$ 线偏振，半波片一条本征轴如何摆？
+answer: $\beta=30^\circ$（模 $90^\circ$）；输出 $\alpha_{\rm out}=2\times30^\circ-0^\circ=60^\circ$。
+trap: 半波片不是无条件把偏振转 $90^\circ$；仅当输入与轴成 $45^\circ$ 才是这种情况。
+note: ../optics-polarization.html
+
+:: pol-qwp | optics | polarization | na | na | 四分之一波片生成与分析圆偏振
+tags: QWP,左右旋,等幅条件
+match: 确定 QWP 后的偏振，或判断“先检偏还是先过波片”（B3、B4、B6、B14–15）。
+setup: 在快慢轴系分解，正的 $\Gamma=\pi/2$ 在本卡表示 $y$ 相对于 $x$ 的传播相位增量。
+step: 对两个复分量分别乘 1 与 $e^{i\Gamma}$，相对相位增量与原相位差相加。
+step: 检查是否等幅；只有等幅且总相差 $\pm\pi/2$ 才是圆。单一本征轴输入不会变圆。
+step: 产生圆光先线起偏再 QWP；分析圆光先 QWP 再投影取强度。
+formula: \rho_{\rm out}=\rho_{\rm in}e^{i\Gamma},\quad \Gamma=\pi/2
+problem: 课件 B14 的 $+45^\circ$ 起偏器后，连续放两块相同取向的 QWP，再放 $+45^\circ$ 检偏器，理想输出是什么？
+answer: 第一个 QWP 得圆；第二个再加 $\pi/2$，合计 $\pi$，变 $-45^\circ$ 线偏振；末片与其正交，理想输出为零。
+trap: QWP 的轴旋转 $90^\circ$ 会交换延迟轴，不能两种器件顺序、两种轴向混用同一结论。
+note: ../optics-polarization.html
+
+:: pol-thickness | optics | polarization | na | na | 波片厚度、级数与灵敏度
+tags: 零级波片,多级波片,量纲
+match: 给真空波长、双折射和目标延迟，求厚度或比较波长和温度敏感度（B8–B10）。
+setup: 明确 $\lambda_0,\Delta n$ 以及希望的是四分之一波还是半波；计算厚度取绝对双折射。
+step: 目标净相位加上 $2m\pi$，转换为光程差 $(m+f)\lambda_0$，QWP 取 $f=1/4$、HWP 取 $f=1/2$。
+step: 光程差除以 $|\Delta n|$ 得几何厚度，算完用 $|\Delta n|d/\lambda_0$ 回代。
+step: 若问敏感度，用实际总厚度而非约化后的相位；若为交轴同材复合板，用厚度差算净延迟。
+formula: d_m=\frac{(m+f)\lambda_0}{|\Delta n|},\qquad \Gamma_{\rm pair}=\frac{2\pi\Delta n(d_1-d_2)}{\lambda_0}
+problem: 取课件 $500\,\mathrm{nm}$、$\Delta n=0.0091$，比较零级、20级四分之一波片。
+answer: $d_0\simeq13.7\,\mu\mathrm m$，$d_{20}=81d_0\simeq1.11\,\mathrm{mm}$；同条件下后者绝对相位偏差约放大 81 倍。
+trap: 微米与毫米差一千倍；给定中心波长的同输出不代表宽带性能一致。
+note: ../optics-polarization.html
+
+:: pol-compensate | optics | polarization | na | na | 楔形补偿器与长距离相位累计
+tags: 巴比内补偿器,光程差,光纤,相位与群时延
+match: 题目涉及交轴双楔相位补偿、微小双折射经长距离造成偏振改变（B10–B12）。
+setup: 分段写每段的有符号相位差；本征轴若已交换，后一段正负也应交换。
+step: 把所有相位差相加；两块同材且轴互换的楔块只留下厚度差项。
+step: 对“恢复原偏振”设净相位为 $2m\pi$；对两轴等幅线偏振“变到正交方向”设净相位为 $(2m+1)\pi$。
+step: 检查题目问单色偏振态还是群时延展宽。后者需要群折射率差，不能把相位延迟直接写成时间宽度。
+formula: \Gamma=\frac{2\pi}{\lambda_0}\sum_j\Delta n_jd_j,\qquad |\Delta n|_{\min}=\frac{\lambda_0}{2L}\ \ \text{(半波延迟)}
+problem: B12 量纲核对：取 $L=1000\,\mathrm{km}$ 和 $\lambda_0=1.5\,\mu\mathrm m$，最小半波延迟需多大双折射？
+answer: $|\Delta n|=7.5\times10^{-13}$。若波长真是 $1.5\,\mathrm{mm}$，结果变 $7.5\times10^{-10}$，说明波长单位必须核对。
+trap: 相对相位多 $90^\circ$ 与线偏振方向转 $90^\circ$ 不同；对等幅输入，前者得到圆，后者需要半波相位延迟。
+note: ../optics-polarization.html
+
+:: pol-lyot | optics | polarization | na | na | Lyot 滤光片的通带与暗带
+tags: Lyot,投影,滤光片,级联
+match: 两偏振片之间有波片，要求不同波长的透射、级联后通带的变化（B13）。
+setup: 波片轴与两平行偏振片成 $45^\circ$；以第一偏振片后的强度为 1。
+step: 初始场在两轴等分，出片后为 $(1,e^{i\Gamma})/\sqrt2$。
+step: 向平行或正交检偏方向作相干振幅投影，再取模平方。
+step: 对每个波长算 $\Gamma(\lambda)$；各级强度透射函数相乘，判断共有通带，其宽度小于单级。
+formula: T_{\parallel}=\cos^2(\Gamma/2),\qquad T_\perp=\sin^2(\Gamma/2),\qquad T_{\rm net}=\prod_j T_j
+problem: 辅助例：波片在某波长下恰为半波片，平行起偏与检偏下此波长是明还是暗？
+answer: $\Gamma=(2m+1)\pi$，平行输出为零，垂直输出理想为 1（均相对第一片后）。
+trap: 不能先把两路强度相加再检偏；到达同一输出方向的两分量保留相位关系。
+note: ../optics-polarization.html
+
+:: pol-rhomb | optics | polarization | na | na | 全反射相移与菱体
+tags: 菲涅耳菱体,全内反射,相对相移
+match: 两次等角全反射后怎样得到圆偏振，或为何宽带响应与普通波片不同（B16–B17）。
+setup: 单色偏振光用反射面内 p 和垂面的 s 作基，先确认每次都超过临界角。
+step: 对每次反射分别取两个复振幅系数的辐角，求同一基约定下的相对相位差。
+step: 累加两次延迟。理想全反射两分量模长不变；若入射等幅且总相差达到奇数倍四分之一周期，则出射为圆。
+step: 比较色散时检查折射率的波长依赖；没有传播波片的显式 $d/\lambda$ 因子，不等于完全没有色散。
+formula: |r_s|=|r_p|=1,\qquad \Gamma_{\rm tot}=\sum_j[\arg r_{p,j}-\arg r_{s,j}]
+problem: 在同一反射基约定下，每次相对相移为 $\pi/4$，入射为 $45^\circ$ 线偏振。一次、两次后的状态各是什么？
+answer: 两分量始终等幅，一次后相差 $\pi/4$，为椭圆；两次后相差 $\pi/2$，为圆。
+trap: 全反射指功率全反射，不代表反射系数是实数 1，也不保证偏振不变。
+note: ../optics-polarization.html
+
+:: pol-glare | optics | polarization | na | na | 反光抑制与片堆起偏
+tags: 摄影,片堆,布儒斯特,偏振轴
+match: 问水面眩光如何消除、多片玻璃后剩余哪些分量，或单界面是否真的退偏（A21–A26、B18–B25、B34）。
+setup: 用光线和法线画入射面，将电场分成 p、s。单一布儒斯特角的求法也见原有「布儒斯特角与反射偏振」卡。
+step: 将反射场分别乘 $r_p,r_s$；在理想布氏角，p 反射为零而 s 仍存在。
+step: 要抑制水平光滑水面的反光，让镜片透射轴尽量与其主要 s 偏振正交；要收集透射 p，采用片堆逐级削弱 s。
+step: 若由同一确定界面变换单束完全偏振光，通常只是改变偏振态；多路径的统计平均才可能真退偏。
+formula: \left(C_p',C_s'\right)=\left(r_p C_p,r_s C_s\right),\quad I_{s,N}\simeq I_{s,0}(1-R_s)^N
+problem: 辅助例：每片按简化模型衰减 10% 的 s 分量，10 片后还有多少？理想布氏反射是什么偏振？
+answer: 还剩 $0.9^{10}\simeq34.9\%$ 的原 s 强度；理想布氏反射为 s 线偏振，不能说任何入射都全透。
+trap: s/p 相对入射面，并非永远相对地面；波浪上的面元方向不同，剩余亮斑不一定是器件坏了。
+note: ../optics-polarization.html
+
+:: pol-scatter | optics | polarization | na | na | 偶极散射、天空偏振与观测角
+tags: 瑞利散射,偶极辐射,散射面,天空偏振
+match: 给观察方向求散射强弱、自然光侧散射的偏振，或解释广角天空暗斑（B26–B33）。
+setup: 标清入射与观察方向夹角 $\Theta$，另标偶极轴与观察方向夹角 $\theta$；两角不要混用。
+step: 先对一根确定偶极取与观察方向垂直的投影，场大小随 $\sin\theta$，强度随 $\sin^2\theta$。
+step: 自然光分成散射面内、垂面的两路非相干等强输入；分别投影后比较两路强度，而不是相干地相加振幅。
+step: 在 $90^\circ$ 侧向，面内电场分量不能向观察者辐射，只剩垂直散射面的线偏振。其他一般方向为部分偏振。
+formula: I_\perp:I_\parallel=1:\cos^2\Theta,\qquad P_L=\frac{1-\cos^2\Theta}{1+\cos^2\Theta}
+problem: 辅助例：自然光在理想单次瑞利散射下，$\Theta=60^\circ$ 时线偏振度多少？$\Theta=90^\circ$ 呢？
+answer: 前者为 $(1-1/4)/(1+1/4)=0.60$；后者为 1。真实云层多次散射通常使观测偏振度降低。
+trap: “偶极轴上无散射”不是“入射传播方向上无散射”；不要把整片天空都称为相同方位的线偏振。
+note: ../optics-polarization.html

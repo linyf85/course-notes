@@ -8,7 +8,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const math=(x,d=false)=>katex.renderToString(x,{displayMode:d,throwOnError:true,strict:"ignore",trust:false,output:"htmlAndMathml",maxExpand:1300,maxSize:45});
 const inline=s=>s.split(/(\$[^$\n]+\$)/).map(x=>x.startsWith("$")&&x.endsWith("$")?math(x.slice(1,-1)):esc(x)).join("");
 const eq={heat:"热传导方程",wave:"波动方程",stable:"稳定场",series:"级数解法",methods:"数学物理方法",optics:"光学",atomic:"原子物理",complex:"复变函数",stats:"概率统计",ai:"人工智能",linear:"线性代数",thermo:"热学"};
-const areas={finite:"有限区间",whole:"全直线",bounded:"有界区域",ode:"常微分方程",sample:"统计模型",classification:"方程分类与定解",neumann:"导数型边界",geometry:"曲线坐标与分离变量",interface:"介质界面",superposition:"光的叠加",interference:"干涉与相干性",imaging:"几何成像",diffraction:"衍射",alkali:"碱金属与电子自旋","multi-electron":"多电子原子",magnetic:"磁场与塞曼效应",analytic:"解析与初等函数",integrals:"复积分",series:"级数展开",residues:"留数与奇点",systems:"线性方程组",determinants:"行列式","vector-spaces":"向量组与基",matrices:"矩阵运算",diagonalization:"特征值与相似",quadratic:"二次型","first-law":"第一定律与过程",cycles:"热机循环",entropy:"熵变与平衡",statistics:"分子统计",probability:"概率模型",random:"随机变量与分布",inference:"估计与置信区间",tests:"零假设检验",anova:"方差分析",simulation:"统计计算与随机过程",search:"人工智能基础与搜索",ml:"机器学习",deep:"深度学习",nlp:"NLP 与大模型",evaluate:"评估指标与考试案例",regression:"回归",process:"随机过程",data:"数据表示"};
+const areas={finite:"有限区间",whole:"全直线",bounded:"有界区域",ode:"常微分方程",sample:"统计模型",classification:"方程分类与定解",neumann:"导数型边界",geometry:"曲线坐标与分离变量",interface:"介质界面",superposition:"光的叠加",interference:"干涉与相干性",imaging:"几何成像",diffraction:"衍射",polarization:"偏振态",alkali:"碱金属与电子自旋","multi-electron":"多电子原子",magnetic:"磁场与塞曼效应",xray:"第 8 章 · X 射线",nucleus:"第 10 章 · 原子核",analytic:"解析与初等函数",integrals:"复积分",series:"级数展开",residues:"留数与奇点",systems:"线性方程组",determinants:"行列式","vector-spaces":"向量组与基",matrices:"矩阵运算",diagonalization:"特征值与相似",quadratic:"二次型","first-law":"第一定律与过程",cycles:"热机循环",entropy:"熵变与平衡",statistics:"分子统计",probability:"概率模型",random:"随机变量与分布",inference:"估计与置信区间",tests:"零假设检验",anova:"方差分析",simulation:"统计计算与随机过程",search:"人工智能基础与搜索",ml:"机器学习",deep:"深度学习",nlp:"NLP 与大模型",evaluate:"评估指标与考试案例",regression:"回归",process:"随机过程",data:"数据表示"};
 const order=["数学物理方法","光学","原子物理","复变函数","概率论与数理统计","人工智能导论","线性代数","热学"];
 const subjectsFor={heat:order[0],wave:order[0],stable:order[0],series:order[0],methods:order[0],optics:order[1],atomic:order[2],complex:order[3],stats:order[4],ai:order[5],linear:order[6],thermo:order[7]};
 const subject=c=>subjectsFor[c.type];
@@ -26,7 +26,7 @@ for(const line of files.map(f=>fs.readFileSync(path.join(__dirname,f),"utf8")).j
 if(!cards.length)throw Error("No exam workflows found");
 for(const c of cards){
  for(const key of ["match","setup","formula","problem","answer","trap","note","tags"])if(!c[key])throw Error("Missing "+key+" for "+c.id);
- if(c.step.length<3||!c.note.match(/^\.\.\/n[1-8]-\d\d\.html$/)||!fs.existsSync(path.join(target,c.note.slice(3))))throw Error("Missing learning source or steps: "+c.id);
+ if(c.step.length<3||!c.note.match(/^\.\.\/(?:n[1-8]-\d\d|atomic-xray|atomic-nucleus|optics-polarization)\.html$/)||!fs.existsSync(path.join(target,c.note.slice(3))))throw Error("Missing learning source or steps: "+c.id);
 }
 function card(c,i){
  const label=c.area==="finite"||c.area==="bounded"?[eq[c.type],areaLabel(c),borders[c.bc],sources[c.src]]:[subject(c),areaLabel(c)];
@@ -85,7 +85,7 @@ for(const c of cards.filter(c=>subject(c)===order[0]&&!picked.has(c.id))){
 const maths=treeBranch(order[0],fixedMath+[...extraMath].map(([k,r])=>treeBranch(areas[k]||k,leaves(r),{id:"more-"+k})).join(""),
  {id:"math",open:true,subjectCount:cards.filter(c=>subject(c)===order[0]).length});
 const keys=["math","optics","atomic","complex","stats","ai","linear","thermo"];
-const topicOrder={optics:["interface","superposition","interference","imaging","diffraction"],atomic:["alkali","multi-electron","magnetic"],complex:["analytic","integrals","series","residues"],stats:["probability","random","inference","tests","anova","regression","simulation","process"],ai:["data","search","ml","evaluate","deep","nlp"],linear:["systems","determinants","vector-spaces","matrices","diagonalization","quadratic"],thermo:["first-law","cycles","entropy","statistics"]};
+const topicOrder={optics:["interface","superposition","interference","imaging","diffraction","polarization"],atomic:["alkali","multi-electron","magnetic","xray","nucleus"],complex:["analytic","integrals","series","residues"],stats:["probability","random","inference","tests","anova","regression","simulation","process"],ai:["data","search","ml","evaluate","deep","nlp"],linear:["systems","determinants","vector-spaces","matrices","diagonalization","quadratic"],thermo:["first-law","cycles","entropy","statistics"]};
 const other=order.slice(1).map((name,i)=>{
  const byTopic=new Map();
  for(const c of cards.filter(x=>subject(x)===name)){

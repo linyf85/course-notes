@@ -1,0 +1,272 @@
+:: xray-cutoff | atomic | xray | na | na | 连续谱短波限
+tags: 轫致辐射 管电压 能量守恒 截止波长
+match: 给 X 射线管电压，求最短波长或最大光子能量；也可反求电压。
+setup: A24–26；电子初动能与靶反冲可忽略，求单个光子的极限。
+step: 电压乘元电荷得入射电子动能 $eU$。
+step: 极限取单个光子得到全部动能，$hc/\lambda_{\min}=eU$。
+step: 统一单位并检查：电压越高，短波限越短，换靶不改此限。
+formula: \lambda_{\min}[\mathrm{nm}]=1.240/U[\mathrm{kV}]
+problem: 电子经过 40 kV 加速，管谱能否含 0.025 nm 光子？
+answer: 短波限约 0.0310 nm，0.025 nm 需要更大的光子能量，不能出现。
+trap: 这只是连续谱截止条件，不能用来确定某个元素的 Kα 峰位。
+note: ../atomic-xray.html
+
+:: xray-moseley | atomic | xray | na | na | 用特征线辨元素
+tags: 莫塞莱定律 Kα 波数 指纹
+match: 给同系列谱线的波长，比较或估算原子序数。
+setup: A29–37、B08–14；采用题目给定的屏蔽常数，Kα 常取 $b\simeq1$。
+step: 识别 $K_\alpha$ 是 $2\to1$，波数括号为 $1-1/4=3/4$。
+step: 以 $1/\lambda$ 而非 $\lambda$ 与有效核电荷的平方比较。
+step: 解正平方根并检查单位；同系列原子序数越大，波长越短。
+formula: Z\simeq1+\sqrt{121.6\,\mathrm{nm}/\lambda_{K_\alpha}}
+problem: A37 给两条 Kα 线 1.79 Å、1.66 Å，估计对应元素。
+answer: 换成 0.179、0.166 nm，分别得 $Z\approx27.1$、$28.1$，对应 Co、Ni。
+trap: 不要把 Å 数直接代入以 nm 约定的常数；也不要把此近似精确套在不同系列。
+note: ../atomic-xray.html
+
+:: xray-hole | atomic | xray | na | na | 空穴能级与允许特征线
+tags: K阈能 双线 选择定则 空穴能量
+match: 给壳层结合能或镉能级图，辨阈能、谱线允许性、发射能量。
+setup: B16–18、B35–37；结合能取正值，讨论电偶极跃迁。
+step: 先辨箭头：空穴从 K 移到 L，电子就从 L 降到 K。
+step: 检查电子态的 $\Delta l=\pm1$、$\Delta j=0,\pm1$ 及终态是否有空位。
+step: 线能取两个正结合能之差；电离阈能取内层结合能本身。
+formula: E_{K\alpha1}=B_K-B_{L_\mathrm{III}}<B_K
+problem: 自拟：$B_K=9.0$ keV、$B_{L_\mathrm{III}}=1.0$ keV，8.5 keV 入射电子能否从满 K 壳激发此线？
+answer: 线能是 8.0 keV，但造 K 空穴至少需 9.0 keV，因此不能。
+trap: 发得出的光子能量小，不等于相同能量就能激发这条线；空穴态能级图的方向与单电子相反。
+note: ../atomic-xray.html
+
+:: xray-attenuation | atomic | xray | na | na | 衰减、混合物与半值层
+tags: 朗伯比耳 质量厚度 平均自由程 透射率
+match: 给吸收材料厚度、密度、质量系数，求透射率、厚度或混合物系数。
+setup: B20–31；单能准直窄束，比较未散射原束，材料均匀。
+step: 将给定量记为线性系数 $\mu$ 或质量系数 $\kappa$；混合物先按质量分数算 $\sum w_i\kappa_i$。
+step: 写 $t=\rho x$，用 $I/I_0=e^{-\kappa t}$；多层按传播顺序将各层的指数相加。
+step: 反求厚度时取对数，并按 $I/I_0$ 在 0 与 1 间查正负号。
+formula: x=-\ln(I/I_0)/\mu,\quad x_{1/2}=\ln2/\mu
+problem: 自拟：混合物中两组分各占质量一半，同一线能下质量衰减系数为 4、2 cm²/g，质量厚度为 0.20 g/cm²。
+answer: 混合系数为 3 cm²/g，透射率 $e^{-0.6}\simeq0.549$。
+trap: 不把原子分数当质量分数；$1/\mu$ 是降至约 37% 的厚度，不是射程终点。
+note: ../atomic-xray.html
+
+:: xray-edge-filter | atomic | xray | na | na | 利用吸收边选滤片
+tags: K吸收边 Ni滤片 铜锌Kα 比强度
+match: 两线难按峰位分开，找到边夹在中间的滤片，求过滤后的比例。
+setup: B32–39；对每条线使用滤片在该光子能量下的质量系数。
+step: 把两条线和边按波长排序；比边波长短者能打开该壳层吸收通道。
+step: 分别计算 $I_1=I_{10}e^{-\kappa_1t}$、$I_2=I_{20}e^{-\kappa_2t}$。
+step: 相除再取对数可反求目标比所需质量厚度，最后可用密度换算长度。
+formula: I_1/I_2=(I_{10}/I_{20})\exp[(\kappa_2-\kappa_1)t]
+problem: B38–39 的黄铜样品：镍片对铜、锌线的质量系数分别为 48、325 cm²/g；初始比 1，要提高到约 10。
+answer: $t=\ln10/(325-48)=0.00831$ g/cm²；取课件的 8.33 mg/cm² 得约 10.05∶1，厚约 9.4 μm。
+trap: 镍片使两种线都变弱；比值变大不是铜线本身得到放大。
+note: ../atomic-xray.html
+
+:: xray-compton | atomic | xray | na | na | 康普顿位移与反冲动能
+tags: 康普顿波长 光子散射角 反冲电子 能量守恒
+match: 给初始光子能量或波长及散射角，求移位、出射能量和反冲动能。
+setup: B48–55；近自由、初始静止电子。先把散射角标在入射光子与散射光子之间。
+step: 求波长时用 $\lambda'=\lambda+\lambda_C(1-\cos\theta)$，$\lambda_C=2.426$ pm。
+step: 求能量时直接用倒数式，统一 $\varepsilon$、$\varepsilon'$、$m_ec^2$ 的单位。
+step: 用能量差求反冲动能，再查 $0\le\Delta\lambda\le 2\lambda_C$ 与能量平衡。
+formula: \varepsilon'=\frac{\varepsilon}{1+\frac{\varepsilon}{m_ec^2}(1-\cos\theta)},\quad T_e=\varepsilon-\varepsilon'
+problem: B55：10 keV 的光子在 $90^\circ$ 散射，求散射光子能量、电子动能和波长改变量。
+answer: $m_ec^2=511$ keV，出射光子约 9.81 keV，反冲电子约 0.192 keV；位移为 2.426 pm。
+trap: 固定角度时绝对波长位移与入射波长无关，但能量损失与相对波长位移都不是常量。
+note: ../atomic-xray.html
+
+:: xray-scattering-peaks | atomic | xray | na | na | 从双峰图区分相干与非相干
+tags: P峰 M峰 康普顿实验 峰宽
+match: 实测谱同时有未移位与移位峰，要求判断峰的来源和变化趋势。
+setup: B46–48、B56–58；比较相同入射谱条件下的散射谱，先找波长轴增大方向。
+step: 以原线位置定 P 峰；另一条向长波移动的是 M 峰。
+step: 以 P 为基准测峰间距，再和 $\lambda_C(1-\cos\theta)$ 比较。
+step: 区分相对强度、峰位与峰宽：电子初始动量分布会使 M 峰展宽。
+formula: \Delta\lambda_\mathrm{P}\simeq0,\qquad \Delta\lambda_\mathrm{M}=\lambda_C(1-\cos\theta)
+problem: 自拟：在固定入射波长下，光子从散射角 $90^\circ$ 改为 $180^\circ$，哪条峰更远离原线？
+answer: P 近原位；M 的理论位移从约 2.43 pm 变成约 4.85 pm。
+trap: 有 P 峰不意味着光子“没有改方向”；是能量和波长近似不变，而不是散射角为零。
+note: ../atomic-xray.html
+
+:: xray-bragg-angle | atomic | xray | na | na | 布拉格测波长与晶面距
+tags: 布拉格角 摄谱仪 衍射级次
+match: 给衍射峰角度、晶面距、波长或级次，求另一项及判断级次是否允许。
+setup: A12–16、C07–10；把掠射角、仪器偏转角、对称两峰的夹角区分开。
+step: 根据几何换成射线与晶面的 $\theta$；普通衍射仪往往给的是 $2\theta$。
+step: 写 $2d\sin\theta=n\lambda$，用同一长度单位，并检查 $n\lambda\le2d$。
+step: 反算角度/级次，核对是否落在题给的扫描范围；若已知波长，同式可测 $d$。
+formula: \lambda=\frac{2d\sin\theta}{n},\quad n_{\max}=\left\lfloor{2d/\lambda}\right\rfloor
+problem: 自拟：一级反射峰的仪器读数 $2\theta=60^\circ$，晶面距 0.20 nm，波长多少？
+answer: $\theta=30^\circ$，故 $\lambda=0.20$ nm。
+trap: 不要将 $60^\circ$ 直接代入正弦，也不要把某个晶面间距直接当晶格常数。
+note: ../atomic-xray.html
+
+:: xray-laue-debye | atomic | xray | na | na | 劳厄斑与德拜环识图
+tags: 单晶 粉末 晶面族 劳厄斑 德拜环
+match: 看到散点或同心圆弧，要求说明样品、成因及如何读出结构信息。
+setup: C04–12；先判断是取向固定单晶，还是随机取向的多晶粉末。
+step: 单晶中各适配晶面及波长给特定衍射方向，底片上留下分立斑点。
+step: 粉末中同族晶面的大量方向围绕入射束对称，满足同一布拉格角的衍射方向组成锥面。
+step: 由几何标定得到 $2\theta$，结合已知波长与级次求各族晶面距；要得到晶格常数还需晶体结构信息。
+formula: d=\frac{n\lambda}{2\sin\theta}
+problem: 自拟：底片上出现近连续圆环，而不是对称分立的亮斑，哪种方法更符合？
+answer: 随机取向多晶粉末的德拜法。环是固定衍射角的一组方向，不是晶粒本身围成圆形。
+trap: 成环不是因为有许多波长，单色光照随机取向粉末同样能成环。
+note: ../atomic-xray.html
+
+:: nuc-01-identify | atomic | nucleus | na | na | 核素辨认与核粒子计数
+tags: 质量数,核电荷数,同位素,同中子素,同量异位素,异能态
+match: 两个核素符号并列，要计算粒子数或命名二者关系（原课件 P18–21）。
+setup: 抄出每个核的 $A,Z$；有星号或 m 时再记核能态。
+step: 计算每个核的中子数 $N=A-Z$，质子数直接读 $Z$。
+step: 比较相同量：同 $Z$ 而异 $N$ 是同位素，同 $N$ 而异 $Z$ 是同中子素，同 $A$ 而异 $Z$ 是同量异位素。
+step: 若 $A,Z$ 均相同，才比较核能态，区分基态与较长寿命激发态。
+formula: N=A-Z,\qquad q_{\mathrm{nuc}}=+Ze
+problem: 课件 P21 的氘与氦-3 是否为同位素？
+answer: 氘 $Z=1,A=2$，氦-3 $Z=2,A=3$，各有一个中子。它们是同中子素，不是同位素。
+trap: 同位素须属于同一元素；离子比中性原子少了电子，不代表核素变了。
+note: ../atomic-nucleus.html
+
+:: nuc-02-density | atomic | nucleus | na | na | 半径、体积与密度标度
+tags: 核半径,质量数,密度,数量级
+match: 给两个质量数比较大小，或由经验式反推核物质密度（P22–23）。
+setup: 近似球核、$r_0=1.2\,\mathrm{fm}$、质量 $m\simeq Au$。
+step: 先对质量数取立方根，算半径或半径比。
+step: 代入球体积，化为 $V=(4\pi r_0^3/3)A$。
+step: 用 $Au/V$ 求密度，看 $A$ 是否消去；代 SI 前先把 fm 换成 m。
+formula: R=r_0 A^{1/3},\qquad \rho\simeq\frac{3u}{4\pi r_0^3}
+problem: 辅助例：两核质量数为 8 和 64；后者半径、体积和密度各是前者多少？
+answer: 半径比 $2$，体积比 $8$，平均密度约相同。
+trap: $r_0$ 是长度，立方后才可与质量构成密度；别把经验式的 $A^{1/3}$ 误写成 $A$。
+note: ../atomic-nucleus.html
+
+:: nuc-03-spin | atomic | nucleus | na | na | 核自旋与超精细能级计数
+tags: 核自旋,超精细结构,投影,磁矩
+match: 已知 $I,J$ 问 $F$ 与分裂层数，或给定 $m_I$ 问磁矩投影（P26–31）。
+setup: 区分核自旋 $I$、电子总角动量 $J$、原子合角动量 $F$。
+step: 写 $F_{\max}=I+J$、$F_{\min}=|I-J|$，在两端之间以 1 为步长列全。
+step: 用 $2\min(I,J)+1$ 交叉核验子能级个数。
+step: 若问磁矩则改用核磁子，投影是 $g_I m_I\mu_N$，不是 $\sqrt{I(I+1)}$ 乘以核磁子。
+formula: F=|I-J|,\ldots,I+J,\qquad \mu_z=g_I m_I\mu_N
+problem: 辅助例：$I=3/2,J=1/2$ 时有几个 $F$ 值？核自旋本身的投影共几种？
+answer: $F=1,2$，两种；核投影 $m_I=-3/2,-1/2,1/2,3/2$，有四种。
+trap: $2I+1$ 种核投影、$F$ 子能级数和允许谱线数是三个问题。
+note: ../atomic-nucleus.html
+
+:: nuc-04-binding | atomic | nucleus | na | na | 质量亏损与比结合能
+tags: 中性原子,裸核,比结合能,质量亏损
+match: 已知核或原子质量，问由自由核子结合后放能多少或每个核子平均结合能（P41–45）。
+setup: 第一行标出题目给裸核还是中性原子；以 $Z$、$A-Z$ 计核子。
+step: 裸核用质子和中子的质量和减裸核质量；给中性原子则用氢原子质量代替质子质量。
+step: 若质量差以 u 计，数值乘 931.5 得 MeV，正值表示束缚。
+step: 若问“平均每核子”，还要除 $A$；回看结果约是 MeV 而不是原子电子的 eV 尺度。
+formula: B=[Zm_p+(A-Z)m_n-m_\mathrm{nuc}]c^2,\qquad \bar B=B/A
+problem: P42 原例：质子、中子、氘核质量为 1.007277、1.008665、2.013552 u。求 $B$ 与 $B/A$。
+answer: $\Delta m=0.002390u$，$B\simeq2.226$ MeV；两个核子，平均约 1.113 MeV。
+trap: 用整原子质量却扣裸质子质量会漏算电子；不要把质量亏损用 $A-\text{实测原子量}$ 替代。
+note: ../atomic-nucleus.html
+
+:: nuc-05-exponential | atomic | nucleus | na | na | 半衰期、平均寿命与活度
+tags: 指数衰变,半对数图,半衰期,平均寿命,活度
+match: 单一核素无补给，给衰变常数、两个时刻的核数或活度之一，求时间参数（P62–66）。
+setup: 令 $\lambda$ 的时间单位与题中时间一致；活度和质量数勿共用同一记号。
+step: 若未给 $\lambda$，用两时刻数据，取比值再取对数求 $\lambda$。
+step: 由 $\tau=1/\lambda$、$T_{1/2}=\tau\ln2$ 计算；问活度则乘剩余核数。
+step: 还原时间单位，用 $\tau>T_{1/2}$ 和活度随时间下降检查方向。
+formula: \lambda=\frac{\ln[N(t_1)/N(t_2)]}{t_2-t_1},\qquad \mathcal A=\lambda N
+problem: P66 原例：氡-222 的 $\lambda=2.097\times10^{-6}\,\mathrm{s^{-1}}$，求半衰期和平均寿命。
+answer: $T_{1/2}\simeq3.31\times10^5$ s（3.83 天），$\tau\simeq4.77\times10^5$ s（5.52 天）。
+trap: 半衰期不是每个核的寿命；未经效率和本底修正的计数率不等于 Bq。
+note: ../atomic-nucleus.html
+
+:: nuc-06-dating | atomic | nucleus | na | na | 用碳同位素比值测年
+tags: 碳14,测年,活度比,对数
+match: 生物停止交换碳后，以碳-12 为稳定参照，由初始比和遗骸比求年代（P67–68）。
+setup: 记初、末碳-14 与碳-12 比值为 $\rho_0,\rho$；假设死亡后封闭且初值已知。
+step: 写碳-12 的量不变，碳-14 的量按指数衰减。
+step: 对两个比值相除，稳定参照消去，只余 $\rho/\rho_0=e^{-\lambda t}$。
+step: 取对数并代 $\lambda=\ln2/T_{1/2}$。若题给归一化活度比，可用同一变换。
+formula: t=T_{1/2}\frac{\ln(\rho_0/\rho)}{\ln2}
+problem: P68 原推导的自检：若 $\rho$ 降为 $\rho_0/4$，经过几个半衰期？
+answer: 两个，因为 $\ln4/\ln2=2$。这是一道对原式的辅助检验，不是课件另给的测年数据。
+trap: 不要把 $\rho_0/\rho$ 写反；污染或初始丰度变化影响结果。
+note: ../atomic-nucleus.html
+
+:: nuc-07-alpha | atomic | nucleus | na | na | α 衰变能与反冲分配
+tags: α衰变,两体,反冲,离散能谱
+match: 母核静止，给母子质量、子核激发能或 α 动能，讨论离散能谱（P70–71）。
+setup: 先写清两体末态是 α 与哪一个能级的子核；统一使用裸核或中性原子质量。
+step: 算初末静质量差并乘 $c^2$；若子核质量取基态，另减目标激发能。
+step: 用母核静止时的动量守恒写 $p_\alpha=p_Y$（大小相等）。
+step: 在非相对论近似把动能按质量反比分配，对每个允许分支分别重复。
+formula: K_\alpha=Q_\mathrm{kin}\frac{m_Y}{m_Y+m_\alpha},\qquad K_Y=Q_\mathrm{kin}-K_\alpha
+problem: 辅助例：若 $m_Y\simeq50m_\alpha$，该分支可分配动能为 5.1 MeV，α 是否拿走全部？
+answer: $K_\alpha=5.0$ MeV，子核反冲 0.1 MeV。各自能量不是连续随意分的。
+trap: 忽略较小的反冲是近似；给出了激发态质量时不能再减一次激发能。
+note: ../atomic-nucleus.html
+
+:: nuc-08-beta | atomic | nucleus | na | na | β⁻、β⁺ 与电子俘获判别
+tags: 电子俘获,中微子,原子质量,能量阈值
+match: 给同质量数的母子中性原子质量，问哪种弱衰变在能量上允许（P72–79）。
+setup: 记 $\Delta=(M_X-M_Y)c^2$。区分核电荷变化方向与给定末态。
+step: 子核 $Z+1$ 对应 β⁻；子核 $Z-1$ 对应 β⁺ 或电子俘获。标出正确的中微子或反中微子。
+step: 对中性原子质量，β⁻ 看 $\Delta$，β⁺ 看 $\Delta-2m_ec^2$，中性基态间俘获总能为 $\Delta$。
+step: 若指定激发态或特定电子壳层，从总能中扣要求的激发、空穴或反冲能，再判断是否为正。
+formula: Q_{\beta^-}=\Delta,\qquad Q_{\beta^+}=\Delta-2m_ec^2,\qquad Q_\mathrm{EC}=\Delta
+problem: 辅助例：$Z$ 降 1，中性原子质量差等效 0.80 MeV，子核基态，空穴能远小于它。哪些通道允许？
+answer: 不能 β⁺（不到 1.022 MeV）；电子俘获可行。俘获发射电子中微子。
+trap: β⁺ 的两份电子质量不意味着造出两个正电子；若用裸核质量须从头数电子。
+note: ../atomic-nucleus.html
+
+:: nuc-09-gamma | atomic | nucleus | na | na | γ 发射、反冲与共振吸收
+tags: 核能级,共振,反冲,穆斯堡尔效应
+match: 同种核有相同能级差，却难观察自由核共振，或要求解释晶格的作用（P80–83）。
+setup: 设两能级之差为 $\Delta E$，核初始静止且反冲非相对论。
+step: 由光子动量写出自由核反冲能，先看量纲是否为能量。
+step: 发射光子能量约 $\Delta E-E_R$；吸收光子至少约 $\Delta E+E_R$，比较两者与线宽。
+step: 对固体中的无声子事件，以晶体整体承担动量解释反冲能很小，再用受控多普勒位移扫描谱线。
+formula: E_R\simeq\frac{E_\gamma^2}{2Mc^2},\qquad E_\mathrm{abs}-E_\mathrm{em}\simeq2E_R
+problem: 辅助例：若一次自由核反冲约 0.02 eV，发射线与吸收线中心约相隔多少？
+answer: 约 0.04 eV，因为发射与吸收的反冲修正方向相反。
+trap: 无反冲不是不守恒动量，也不是每一次固体中的跃迁都无反冲。
+note: ../atomic-nucleus.html
+
+:: nuc-10-reaction | atomic | nucleus | na | na | 配平核反应并计算 Q 值
+tags: 核反应,质量数,电荷数,静质量差,Q值
+match: 见 $X(a,b)Y$、反应箭头或质量表，需要补产物并判断吸放能（P85–87）。
+setup: 把简式还原为靶＋入射→出射＋剩余核；所有质量单位与电子计数一致。
+step: 用上下标分别配平质量数与电荷数，先确定核素。
+step: 计算初始静质量和减末态静质量和，乘 $c^2$，保留符号。
+step: 用 $Q=K_\mathrm{末}-K_\mathrm{初}$ 解释正负，若有激发态再扣激发能。
+formula: Q=(m_a+m_X-m_b-m_Y)c^2
+problem: P85 原例：$^{14}\mathrm N(\alpha,p)Y$ 的 $Y$ 是什么？未给质量时能否仅凭上下标算出 Q？
+answer: $A_Y=14+4-1=17$，$Z_Y=7+2-1=8$，得到氧-17；核素标签足以配平，但不能代替精确质量算 Q。
+trap: 初末质量数相等不等于静质量相等；入射粒子不在简记括号外。
+note: ../atomic-nucleus.html
+
+:: nuc-11-angle | atomic | nucleus | na | na | 由出射角和粒子动能重建 Q
+tags: 静止靶,两体运动学,动量三角形,反冲
+match: 已知入射 $a$、出射 $b$ 的动能和二者夹角，未直接测到剩余核 $Y$（P88）。
+setup: 实验室靶初始静止，末态仅两体；低能可用 $p^2=2mK$。
+step: 画矢量三角形，写 $\mathbf p_Y=\mathbf p_a-\mathbf p_b$。
+step: 对矢量差取模平方，角度就是 $a,b$ 夹角，余弦项带负号。
+step: 得 $K_Y=p_Y^2/(2m_Y)$ 后代入 $Q=K_b+K_Y-K_a$；检查 $\theta=0$ 极限。
+formula: Q=K_b-K_a+\frac{p_a^2+p_b^2-2p_ap_b\cos\theta}{2m_Y}
+problem: 辅助检验：若测得正前方出射且 $p_a=p_b$，剩余核动能为多少？
+answer: 在该运动学条件下 $\mathbf p_Y=0$，故 $K_Y=0$，此时 $Q=K_b-K_a$。
+trap: 把反冲与出射夹角误当作题目夹角会改变余弦项；相对论能区不要用 $p^2=2mK$。
+note: ../atomic-nucleus.html
+
+:: nuc-12-threshold | atomic | nucleus | na | na | 吸能反应的实验室阈能
+tags: 质心,运动学阈能,静止靶,动量守恒
+match: 给负 Q 和入射粒子、静止靶的质量，求最小入射动能（P89）。
+setup: 实验室靶初始静止，非相对论近似；仅问运动学允许而非反应率。
+step: 比较 $Q$ 的符号，若为负先取正的能量亏空 $|Q|$。
+step: 只取入射动能中可用于相对运动的部分 $m_XK_a/(m_a+m_X)$。
+step: 令相对运动能等于 $|Q|$ 并解出 $K_a$，检查结果比 $|Q|$ 大。
+formula: K_{a,\mathrm{th}}\simeq\left(1+\frac{m_a}{m_X}\right)|Q|,\qquad Q<0
+problem: 辅助例：若 $Q=-2$ MeV，$m_X=4m_a$，静止靶的近似阈能是多少？
+answer: $(1+1/4)\times2=2.5$ MeV；超出 2 MeV 的部分反映整体运动的约束。
+trap: $Q>0$ 时运动学阈值可为零，不等于一定能越过势垒或有可观反应率。
+note: ../atomic-nucleus.html
