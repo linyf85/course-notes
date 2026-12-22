@@ -2,7 +2,7 @@
 const fs=require("node:fs"),path=require("node:path"),{load}=require("cheerio");
 const site=path.resolve(process.argv[2]||"_site");
 const read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8"));
-const old=read("slide-viewer-data.json").decks, add=read("expanded-slide-data.json").decks, decks={...old,...add};
+const old=read("slide-viewer-data.json").decks, add=read("expanded-slide-data.json").decks, decks={...old,...add,...(fs.existsSync(path.join(__dirname,"atomic-slides.json"))?read("atomic-slides.json").decks:{})};
 const groups=read("courseware-catalog.json");
 const open=f=>load(fs.readFileSync(path.join(site,f),"utf8"));
 const write=(f,$)=>fs.writeFileSync(path.join(site,f),$.html());
@@ -11,7 +11,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const digit=n=>String(n).padStart(3,"0");
 const linksByNote=new Map(), used=new Set(), slots=new Map(), publicItems=[];
 const noteRecords=JSON.parse(fs.readFileSync(path.join(site,"search.json"),"utf8"));
-const noteName=new Map(noteRecords.filter(r=>/^n[1-8]-\d\d\.html$/.test(r.path)).map(r=>[r.path.slice(0,-5),r.title]));
+const noteName=new Map(noteRecords.filter(r=>/^(?:n[1-8]-\d\d|atomic-xray|atomic-nucleus|optics-polarization)\.html$/.test(r.path)).map(r=>[r.path.slice(0,-5),r.title]));
 const subjectsWithMaterials=new Set();
 function navLink($){
  const a=$('<a class="entry study-materials-link" href="resources.html"></a>').text("课件资料");
@@ -115,7 +115,7 @@ for(const note of noteRecords){
  const link=linksByNote.get(note.path.slice(0,-5));
  if(link?.length){
   const where=link.length===1?link[0].slug:link[0].dept;
-  h(".study-version").append(h('<a>本章课件</a>').attr("href","resources.html#"+where));
+  const dest=h(".study-version").first(); const linkEl=h('<a>本章课件</a>').attr("href","resources.html#"+where); if(dest.length)dest.append(linkEl); else h(".page-header").first().append(h('<p class="study-version"></p>').append(linkEl));
  }
  write(note.path,h);
 }

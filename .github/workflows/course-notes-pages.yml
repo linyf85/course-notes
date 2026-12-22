@@ -32,6 +32,9 @@ jobs:
           test -s _site/reader.js
           test -s _site/reader.css
           test -s _site/equations.css
+      - name: Verify and extract additional atomic physics slides
+        if: ${{ hashFiles('publishing/atomic-slides.json') != '' }}
+        run: python3 publishing/prepare-atomic-slides.py _site
       - name: Render additional notes and study workflows
         run: |
           if compgen -G 'updates/*.json' > /dev/null || test -f flows/build.cjs; then
