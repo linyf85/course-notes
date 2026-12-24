@@ -58,6 +58,8 @@ jobs:
         run: python3 publishing/prepare-expanded-slides.py _site
       - name: Build the independent course-materials directory
         run: node publishing/resources.cjs _site
+      - name: Build classroom lecture notes section
+        run: node publishing/lectures.cjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
