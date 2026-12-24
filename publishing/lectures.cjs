@@ -27,7 +27,13 @@ function renderer(slug){
 }
 const seen=new Set(),baseIndex="lectures.html", allPages=JSON.parse(fs.readFileSync(path.join(site,"search.json"),"utf8"));
 const home=open("index.html"),templatePath=allPages.find(r=>/^n\d-\d\d\.html$/.test(r.path)).path;
+const summaryBySubject=new Map(allPages.filter(r=>/^summary-[a-z0-9-]+\.html$/.test(r.path)).map(r=>[r.subject,r.path]));
+function pinCourseOverview($){
+ for(const group of $(".nav-group").toArray()){const g=$(group),entry=g.children("a.entry").filter((_,a)=>/^summary-[a-z0-9-]+\.html$/.test($(a).attr("href")||"")).first();const head=g.children("summary").first();if(entry.length&&head.length)head.after(entry);}
+ for(const n of $(".home-card nav").toArray()){const nav=$(n),entry=nav.children("a").filter((_,a)=>/^summary-[a-z0-9-]+\.html$/.test($(a).attr("href")||"")).first();if(entry.length)nav.prepend(entry);}
+}
 function navigation($,active=false){
+ pinCourseOverview($);
  $(".lecture-notes-link").remove();
  const a=$('<a class="entry lecture-notes-link" href="lectures.html"></a>').text("课堂讲记");
  const resources=$(".study-materials-link").first();if(resources.length)resources.after(a);else $(".sidebar nav").first().prepend(a);
@@ -59,6 +65,7 @@ for(const item of data){
  page(".note-footer").html('<a href="lectures.html">返回课堂讲记目录</a> · <a href="index.html">课程笔记总览</a>');
  page("article").toggleClass("optics",subject==="光学");const file="lecture-"+slug+".html";
  const peers=allPages.filter(r=>r.subject===subject||(subject==="概率论与数理统计"&&r.subject==="概率统计"));
+ const overview=summaryBySubject.get(subject);if(overview)page(".page-header .study-version").append(page("<a></a>").attr("href",overview).text("全课程总结"));
  if(peers.length){const d=page("<details class='lecture-related'><summary>返回对应精讲笔记</summary></details>");for(const r of peers)d.append(page("<a></a>").attr("href",r.path).text(r.title)).append(" · ");page(".page-header .study-version").append(d);}
  write(file,page);
  summaries.push({subject,count,file,slug,heads:topics});
@@ -84,6 +91,8 @@ for(const p of ["resources.html",...allPages.flatMap(r=>[r.path,r.path.replace(/
   if(!row.length){row=$('<div class="study-version"></div>');$(".page-header").first().append(row);}
   row.append(link);
  }
+ const overview=record&&summaryBySubject.get(record.subject);
+ if(overview&&record.path!==overview){let row=$(".page-header .study-version").first();if(!row.length){row=$("<div class='study-version'></div>");$(".page-header").first().append(row);}$(".course-overview-link").remove();row.append($("<a class='course-overview-link'></a>").attr("href",overview).text("全课程总结"));}
  write(p,$);
 }
 console.log("Classroom note area: "+summaries.length+" courses, "+summaries.reduce((a,b)=>a+b.count,0)+" records. No raw transcripts.");
