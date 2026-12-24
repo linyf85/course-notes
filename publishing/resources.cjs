@@ -11,8 +11,27 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const digit=n=>String(n).padStart(3,"0");
 const linksByNote=new Map(), used=new Set(), slots=new Map(), publicItems=[];
 const noteRecords=JSON.parse(fs.readFileSync(path.join(site,"search.json"),"utf8"));
-const noteName=new Map(noteRecords.filter(r=>/^(?:n[1-8]-\d\d|atomic-xray|atomic-nucleus|optics-polarization)\.html$/.test(r.path)).map(r=>[r.path.slice(0,-5),r.title]));
+const noteName=new Map(noteRecords.filter(r=>/^(?:n[1-8]-\d\d|atomic-xray|atomic-nucleus|optics-polarization|atomic-basics|atomic-energy-radiation|atomic-quantum-basics|methods-series-2|optics-diffraction-advanced)\.html$/.test(r.path)).map(r=>[r.path.slice(0,-5),r.title]));
 const subjectsWithMaterials=new Set();
+const orderedSubjects=new Set(["原子物理","光学","数学物理方法"]);
+const recordsByPath=new Map(noteRecords.map(r=>[r.path,r]));
+const chapterRank=t=>{const m=String(t).match(/^(?:第\s*)?(\d{1,2})([A-Za-z]?)/);return m?Number(m[1])*100+(m[2]?m[2].toUpperCase().charCodeAt(0)-64:0):10000;};
+function orderChapterLinks($){
+ for(const group of $(".nav-group").toArray()){
+  const g=$(group);if(!orderedSubjects.has(g.children("summary").first().text().trim()))continue;
+  const links=g.children("a.entry").toArray().filter(a=>recordsByPath.has($(a).attr("href")));
+  links.sort((a,b)=>chapterRank(recordsByPath.get($(a).attr("href")).title)-chapterRank(recordsByPath.get($(b).attr("href")).title));
+  for(const a of links)g.append(a);
+ }
+ for(const card of $(".home-card").toArray()){
+  const g=$(card);if(!orderedSubjects.has(g.children("h2").first().text().trim()))continue;
+  for(const nav of g.children("nav").toArray()){
+   const n=$(nav);const links=n.children("a").toArray().filter(a=>recordsByPath.has($(a).attr("href")));
+   links.sort((a,b)=>chapterRank(recordsByPath.get($(a).attr("href")).title)-chapterRank(recordsByPath.get($(b).attr("href")).title));for(const a of links)n.append(a);
+  }
+ }
+}
+
 function navLink($){
  const a=$('<a class="entry study-materials-link" href="resources.html"></a>').text("课件资料");
  const anchor=$('.sidebar .nav-label').first();if(anchor.length)anchor.before(a);else $(".sidebar nav").first().prepend(a);
@@ -108,10 +127,10 @@ $(".outline").empty().append("<strong>学科目录</strong>").append(outline);
 $(".note-footer").html('<a href="index.html">返回课程笔记总览</a>');
 write("resources.html",$);
 navLink(home);home(".study-home").after('<p class="study-resources-entry"><a href="resources.html">打开课件资料 →</a> 按学科和章节直接阅读课件，不影响笔记阅读。</p>');
-write("index.html",home);
+orderChapterLinks(home);write("index.html",home);
 for(const note of noteRecords){
  if(!/^[a-z0-9-]+\.html$/.test(note.path))continue;
- const h=open(note.path);navLink(h);
+ const h=open(note.path);navLink(h);orderChapterLinks(h);
  const link=linksByNote.get(note.path.slice(0,-5));
  if(link?.length){
   const where=link.length===1?link[0].slug:link[0].dept;

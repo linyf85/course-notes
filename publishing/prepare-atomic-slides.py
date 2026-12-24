@@ -5,7 +5,7 @@ root=pathlib.Path(__file__).resolve().parent
 target=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else "_site")
 m=json.loads((root/"atomic-slides.json").read_text())
 decks=m["decks"]; archives=m["archives"]
-allowed={"atomic-xray-1":42,"atomic-xray-3":65,"atomic-nucleus-1":99,"optics-polarization-1":32,"optics-polarization-2":34}
+allowed={"atomic-xray-1":42,"atomic-xray-3":65,"atomic-nucleus-1":99,"optics-polarization-1":32,"optics-polarization-2":34,"optics-diffraction-2026-12":62,"methods-orthogonal":63,"methods-series-2":101,"atomic-basics":145,"atomic-energy-radiation":228,"atomic-quantum-basics":143}
 assert decks and all(k in allowed and d["pages"]==allowed[k] for k,d in decks.items())
 seen=set()
 for a in archives:
