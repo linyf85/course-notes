@@ -39,7 +39,7 @@ function toc($,heads){
 }
 const index=open("resources.html");navigation(index,true);index("title").text("课堂讲记 · 课程笔记库");
 index(".crumb").html('<a href="index.html">课程笔记</a><span aria-hidden="true">/</span><span>课堂讲记</span>');
-index(".page-header").html('<h1>课堂讲记</h1><p class="intro">按学科和课堂记录整理真实课程中的理解方法、讲解重点、典型思路与复习提示。它们不是逐字稿，也不是课件笔记的重复副本。原始文稿保留在私人资料库。</p>');
+index(".page-header").html('<h1>课堂讲记</h1><p class="intro">依据课堂讲解按学科知识体系归纳，串联概念、推导、例题与易错点。课堂内容与课件笔记互补；原始录音文稿仅在私人资料库保留。</p>');
 const holder=index(".article-body").empty();
 const summaries=[];
 const notePathMap=new Map();
@@ -47,12 +47,12 @@ for(const item of data){
  const {slug,subject,count,body}=item;
  if(!/^[a-z0-9-]+$/.test(slug)||seen.has(slug)||typeof subject!=="string"||!Number.isInteger(count)||count<1||typeof body!=="string"||body.length>50000||privateMatter.test(subject+"\n"+body))throw Error("Invalid public lecture note "+slug);
  seen.add(slug);const md=renderer(slug),tokens=md.parse(body.replace(/^# [^\n]*\n+/,""),{});
- const heads=[];for(let i=0;i<tokens.length;i++){const t=tokens[i];if(t.type!=="heading_open")continue;const id="lecture-"+(heads.length+1);t.attrSet("id",id);heads.push({id,title:tokens[i+1]?.content||"课堂记录"});}
- if(heads.length<count)throw Error("Lecture count mismatch "+slug);
+ const heads=[];for(let i=0;i<tokens.length;i++){const t=tokens[i];if(t.type!=="heading_open")continue;const id="lecture-"+(heads.length+1);t.attrSet("id",id);heads.push({id,title:tokens[i+1]?.content||"知识主题",level:Number(t.tag.slice(1))});}
+ const topics=heads.filter(h=>h.level===2);if(topics.length<1)throw Error("Missing knowledge sections "+slug);
  const page=load(fs.readFileSync(path.join(site,templatePath),"utf8"));navigation(page,true);
  page("title").text(subject+"｜课堂讲记 · 课程笔记库");
  page(".crumb").html('<a href="index.html">课程笔记</a><span aria-hidden="true">/</span><a href="lectures.html">课堂讲记</a><span aria-hidden="true">/</span><span>'+escape(subject)+'</span>');
- page(".page-header h1").text(subject+"｜课堂讲记");page(".page-header .pill").text(subject);page(".page-header .example-label").text(count+" 条课堂记录");
+ page(".page-header h1").text(subject+"｜课堂讲记");page(".page-header .pill").text(subject);page(".page-header .example-label").text("体系化知识笔记");
  page(".page-header .study-version").remove();page(".page-header").append(page('<p class="study-version"><a href="lectures.html">返回课堂讲记目录</a></p>'));
  const old=page(".article-body .mobile-toc").first();const keep=old.length?page.html(old):'<details class="mobile-toc mobile"><summary>本页目录</summary><nav aria-label="本页目录"></nav></details>';
  page(".article-body").html(keep+md.renderer.render(tokens,md.options,{}));toc(page,heads);
@@ -61,30 +61,25 @@ for(const item of data){
  const peers=allPages.filter(r=>r.subject===subject||(subject==="概率论与数理统计"&&r.subject==="概率统计"));
  if(peers.length){const d=page("<details class='lecture-related'><summary>返回对应精讲笔记</summary></details>");for(const r of peers)d.append(page("<a></a>").attr("href",r.path).text(r.title)).append(" · ");page(".page-header .study-version").append(d);}
  write(file,page);
- summaries.push({subject,count,file,slug,heads});
- notePathMap.set(subject,{file,heads});
- if(subject==="概率论与数理统计")notePathMap.set("概率统计",{file,heads});
+ summaries.push({subject,count,file,slug,heads:topics});
+ notePathMap.set(subject,{file,heads:topics});
+ if(subject==="概率论与数理统计")notePathMap.set("概率统计",{file,heads:topics});
 }
-holder.append(index('<p class="materials-summary"></p>').text(summaries.length+" 门课程 · "+summaries.reduce((a,b)=>a+b.count,0)+" 条课堂记录"));
+holder.append(index('<p class="materials-summary"></p>').text(summaries.length+" 门课程 · "+summaries.reduce((a,b)=>a+b.count,0)+" 份课堂材料融合整理"));
 for(const s of summaries){
- const card=index('<section class="home-card material-course"></section>').attr("id","course-"+s.slug);card.append(index("<h2></h2>").text(s.subject));const nav=index("<nav></nav>");nav.append(index("<a></a>").attr("href",s.file).text("阅读完整讲记（"+s.count+" 条）"));for(const h of s.heads)nav.append(index("<a></a>").attr("href",s.file+"#"+h.id).text(h.title));card.append(nav);holder.append(card);
+ const card=index('<section class="home-card material-course"></section>').attr("id","course-"+s.slug);card.append(index("<h2></h2>").text(s.subject));const nav=index("<nav></nav>");nav.append(index("<a></a>").attr("href",s.file).text("阅读完整知识笔记"));for(const h of s.heads)nav.append(index("<a></a>").attr("href",s.file+"#"+h.id).text(h.title));card.append(nav);holder.append(card);
 }
 index(".outline").empty().append("<strong>学科目录</strong>");const outNav=index("<nav></nav>");for(const s of summaries)outNav.append(index("<a></a>").attr("href","#course-"+s.slug).text(s.subject));index(".outline").append(outNav);
 index(".note-footer").html('<a href="index.html">返回课程笔记总览</a>');write(baseIndex,index);
-navigation(home);home(".lecture-home-entry").remove();const entry=home('<p class="study-resources-entry lecture-home-entry"><a href="lectures.html">打开课堂讲记 →</a> 按学科与课堂记录查阅老师讲解的知识点和方法。</p>');const after=home(".study-resources-entry").last();if(after.length)after.after(entry);else home(".article-body").prepend(entry);write("index.html",home);
-const anchors={
- "n1-01":1,"n1-02":4,"n1-03":1,"n1-05":5,"n1-06":7,"n1-07":7,
- "n2-01":9,"n2-02":8,"n2-03":13,"n2-04":2,"n2-05":17,"optics-diffraction-advanced":17,
- "atomic-basics":1,"atomic-energy-radiation":4,"atomic-quantum-basics":8,"n3-01":14,"n3-02":17,"n3-03":18,"atomic-xray":19,"atomic-nucleus":19,
- "n4-01":1,"n4-02":7,"n5-01":1,"n5-02":10,"n5-03":19,"n5-04":1,"n6-01":1,"n6-02":5,"n6-03":9
-};
+navigation(home);home(".lecture-home-entry").remove();const entry=home('<p class="study-resources-entry lecture-home-entry"><a href="lectures.html">打开课堂讲记 →</a> 按学科知识体系查阅课堂讲解、推导与解题方法。</p>');const after=home(".study-resources-entry").last();if(after.length)after.after(entry);else home(".article-body").prepend(entry);write("index.html",home);
+const anchors={"n1-01":1,"n1-02":3,"n1-03":1,"n1-05":4,"n1-06":5,"n1-07":5,"n2-01":3,"n2-02":4,"n2-03":5,"n2-04":2,"n2-05":6,"optics-diffraction-advanced":6,"atomic-basics":1,"atomic-energy-radiation":2,"atomic-quantum-basics":3,"n3-01":4,"n3-02":5,"n3-03":6,"atomic-xray":7,"atomic-nucleus":7,"n4-01":1,"n4-02":4,"n5-01":1,"n5-02":4,"n5-03":8,"n5-04":9,"n6-01":1,"n6-02":4,"n6-03":7};
 for(const p of ["resources.html",...allPages.flatMap(r=>[r.path,r.path.replace(/\.html$/,"-original.html")])]){
  if(!/^[a-z0-9-]+\.html$/.test(p)||!fs.existsSync(path.join(site,p)))continue;
  const $=open(p);navigation($);
  const record=allPages.find(r=>r.path===p||r.path===p.replace(/-original\.html$/,".html")),dest=record&&notePathMap.get(record.subject);
  if(dest){
   const slug=p.slice(0,-5).replace(/-original$/,""),idx=anchors[slug],h=idx?dest.heads[idx-1]:null;
-  const link=$("<a class='lecture-version-link'></a>").attr("href",dest.file+(h?"#"+h.id:"")).text(h?"课堂讲记":"课堂讲记（本课程）").attr("title",h?h.title:"查看该课程的课堂记录");
+  const link=$("<a class='lecture-version-link'></a>").attr("href",dest.file+(h?"#"+h.id:"")).text(h?"课堂讲记":"课堂讲记（本课程）").attr("title",h?h.title:"查看该课程的知识归纳");
   $(".lecture-version-link").remove();let row=$(".page-header .study-version").first();
   if(!row.length){row=$('<div class="study-version"></div>');$(".page-header").first().append(row);}
   row.append(link);
