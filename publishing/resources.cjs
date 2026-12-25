@@ -11,7 +11,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const digit=n=>String(n).padStart(3,"0");
 const linksByNote=new Map(), used=new Set(), slots=new Map(), publicItems=[];
 const noteRecords=JSON.parse(fs.readFileSync(path.join(site,"search.json"),"utf8"));
-const noteName=new Map(noteRecords.filter(r=>/^(?:n[1-8]-\d\d|atomic-xray|atomic-nucleus|optics-polarization|atomic-basics|atomic-energy-radiation|atomic-quantum-basics|methods-series-2|optics-diffraction-advanced)\.html$/.test(r.path)).map(r=>[r.path.slice(0,-5),r.title]));
+const noteName=new Map(noteRecords.filter(r=>/^[a-z][a-z0-9-]*\.html$/.test(r.path)).map(r=>[r.path.slice(0,-5),r.title]));
 const subjectsWithMaterials=new Set();
 const orderedSubjects=new Set(["原子物理","光学","数学物理方法"]);
 const recordsByPath=new Map(noteRecords.map(r=>[r.path,r]));
@@ -49,7 +49,7 @@ function makeReader(o){
    if(!Number.isInteger(w)||!Number.isInteger(h)||w<100||h<100)throw Error("Bad canvas "+key+"/"+img);
    const rel=`slide-assets/${key}/${img}.webp`;
    if(!fs.existsSync(path.join(site,rel)))throw Error("Missing "+rel);
-   return `<figure class="slide-canvas" id="p-${n}" data-slide-page="${n}"><img class="slide-picture" src="${rel}" width="${w}" height="${h}" loading="${n===1?"eager":"lazy"}" decoding="async" alt="${label}，第 ${n} 页幻灯片"><figcaption class="page-caption"><span>第 ${n} 页${multi?", 原件第 "+source+" 页":""}</span><button type="button" data-enlarge="${n}" aria-label="放大第 ${n} 页" hidden>放大</button></figcaption></figure>`;
+   return `<figure class="slide-canvas" id="p-${n}" data-slide-page="${n}"><img class="slide-picture" src="${rel}" width="${w}" height="${h}" loading="${n===1?"eager":"lazy"}" decoding="async" alt="${label}，第 ${n} 页资料"><figcaption class="page-caption"><span>第 ${n} 页${multi?", 原件第 "+source+" 页":""}</span><button type="button" data-enlarge="${n}" aria-label="放大第 ${n} 页" hidden>放大</button></figcaption></figure>`;
  }).join("\n");
  const shortcuts=(jump??[]).map(([p,name])=>{
    if(!Number.isInteger(p)||p<from||p>to)throw Error("Bad chapter anchor "+slug);
@@ -57,17 +57,17 @@ function makeReader(o){
  }).join("");
  const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css?v=library"><script src="slide-reader.js?v=library-end" defer></script></head>
 <body><main class="reader" data-slide-reader>
-<header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回课件目录</a><a href="${note}.html">阅读对应笔记</a></nav></header>
-${shortcuts?'<details class="reading-index"><summary>本课件内容速跳</summary><nav aria-label="课件内容">'+shortcuts+'</nav></details>':""}
+<header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回资料目录</a>${note?`<a href="${note}.html">阅读对应笔记</a>`:""}</nav></header>
+${shortcuts?'<details class="reading-index"><summary>本资料内容速跳</summary><nav aria-label="课件内容">'+shortcuts+'</nav></details>':""}
 <div class="toolbar" aria-label="阅读位置"><span data-counter>第 1 / ${count} 页</span><form class="jump-form"><label for="page">页码</label><input id="page" type="number" min="1" max="${count}" step="1" inputmode="numeric" placeholder="1" aria-label="输入页码" required><button type="submit">跳到</button></form></div>
-<section class="slide-pages" aria-label="全部幻灯片">${slides}</section>
-<dialog class="slide-dialog" aria-label="放大幻灯片"><header><strong data-dialog-title></strong><form method="dialog"><button type="submit">关闭</button></form></header><div class="dialog-canvas" tabindex="0" aria-label="放大的幻灯片，可横向和纵向滚动"><img alt=""></div></dialog>
-<p class="reader-note">已到课件末尾 · 共 ${count} 页。此阅读版保留静态画面，不播放原动画与视频。</p>
+<section class="slide-pages" aria-label="全部页面">${slides}</section>
+<dialog class="slide-dialog" aria-label="放大资料"><header><strong data-dialog-title></strong><form method="dialog"><button type="submit">关闭</button></form></header><div class="dialog-canvas" tabindex="0" aria-label="放大的幻灯片，可横向和纵向滚动"><img alt=""></div></dialog>
+<p class="reader-note">已到资料末尾 · 共 ${count} 页。此阅读版保留静态画面，不播放原动画与视频。</p>
 </main></body></html>`;
  fs.writeFileSync(path.join(site,"slides-"+slug+".html"),html);
 }
 function register(dept,item){
- for(const n of [item.note,...(item.more??[])]){
+ for(const n of [item.note,...(item.more??[])].filter(Boolean)){
   if(!noteName.has(n))throw Error("Unknown course note "+n);
   if(item.slug){
    const prev=linksByNote.get(n)??[];prev.push({dept:dept.id,slug:item.slug});linksByNote.set(n,prev);
@@ -80,7 +80,7 @@ function register(dept,item){
  const from=item.from??1,to=item.to??data.pages;
  if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to>data.pages||from>to)throw Error("Bad material page range "+slug);
  const marks=slots.get(key)??new Set();
- for(let i=from;i<=to;i++){if(marks.has(i))throw Error("Overlapping ranges in "+key+" page "+i);marks.add(i);}
+ if(!item.alias){for(let i=from;i<=to;i++){if(marks.has(i))throw Error("Overlapping ranges in "+key+" page "+i);marks.add(i);}}
  slots.set(key,marks);
  publicItems.push({...item,subject:dept.title,key,from,to,data});
  makeReader(publicItems.at(-1));
@@ -96,10 +96,10 @@ const home=open("index.html"),$=open("index.html");
 $("title").text("课件资料 · 课程笔记库");
 navLink($);$(".sidebar .entry[aria-current='page']").removeAttr("aria-current");$(".study-materials-link").attr("aria-current","page");
 $(".crumb").html('<a href="index.html">课程笔记</a><span aria-hidden="true">/</span><span>课件资料</span>');
-$(".page-header").html('<h1>课件资料</h1><p class="intro">按学科和章节找课件。每一份课件或章节都在一个网页中从头滚到尾，原笔记和解题流程不受影响。</p>');
+$(".page-header").html('<h1>课件资料</h1><p class="intro">按学科、章节与资料类型查找课件、作业、习题、参考答案和试卷。所有资料在网页中从头滚到尾连续阅读，原笔记和解题流程不受影响。</p>');
 const body=$(".article-body").empty(),jump=$('<nav class="materials-jump" aria-label="选择学科"></nav>');
 for(const dept of groups)jump.append($("<a></a>").attr("href","#"+dept.id).text(dept.title));
-body.append($('<p class="materials-summary"></p>').text(subjectsWithMaterials.size+" 门学科 · "+Object.keys(decks).length+" 份原课件 · "+total+" 页在线阅读")).append(jump);
+body.append($('<p class="materials-summary"></p>').text(subjectsWithMaterials.size+" 门学科 · "+Object.keys(decks).length+" 份原始资料 · "+total+" 页在线阅读")).append(jump);
 for(const dept of groups){
  const region=$('<section class="home-card material-course"></section>').attr("id",dept.id).append($("<h2></h2>").text(dept.title));
  for(const part of dept.groups){
@@ -113,7 +113,7 @@ for(const dept of groups){
    main.append(title).append($('<span class="study-resource-meta"></span>').text(d?
     (d.to-d.from+1)+" 页"+(d.from!==1||d.to!==d.data.pages?" · 原件第 "+d.from+"–"+d.to+" 页":"")+" · 连续阅读":
     item.missing));
-   actions.append(rowLink($,item.note));
+   if(item.note)actions.append(rowLink($,item.note));
    for(const n of item.more??[])actions.append(rowLink($,n,false).addClass("material-extra-note"));
    row.append(main,actions);sub.append(row);
   }
@@ -126,7 +126,7 @@ for(const g of groups)outline.append($("<a></a>").attr("href","#"+g.id).text(g.t
 $(".outline").empty().append("<strong>学科目录</strong>").append(outline);
 $(".note-footer").html('<a href="index.html">返回课程笔记总览</a>');
 write("resources.html",$);
-navLink(home);home(".study-home").after('<p class="study-resources-entry"><a href="resources.html">打开课件资料 →</a> 按学科和章节直接阅读课件，不影响笔记阅读。</p>');
+navLink(home);home(".study-home").after('<p class="study-resources-entry"><a href="resources.html">打开课件资料 →</a> 按学科和分类直接阅读课件、练习和试卷，不影响笔记阅读。</p>');
 orderChapterLinks(home);write("index.html",home);
 for(const note of noteRecords){
  if(!/^[a-z0-9-]+\.html$/.test(note.path))continue;

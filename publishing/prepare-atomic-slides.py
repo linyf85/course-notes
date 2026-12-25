@@ -5,7 +5,7 @@ root=pathlib.Path(__file__).resolve().parent
 target=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else "_site")
 m=json.loads((root/"atomic-slides.json").read_text())
 decks=m["decks"]; archives=m["archives"]
-allowed={"atomic-xray-1":42,"atomic-xray-3":65,"atomic-nucleus-1":99,"optics-polarization-1":32,"optics-polarization-2":34,"optics-diffraction-2026-12":62,"methods-orthogonal":63,"methods-series-2":101,"atomic-basics":145,"atomic-energy-radiation":228,"atomic-quantum-basics":143}
+allowed={"atomic-xray-1":42,"atomic-xray-3":65,"atomic-nucleus-1":99,"optics-polarization-1":32,"optics-polarization-2":34,"optics-diffraction-2026-12":62,"methods-orthogonal":63,"methods-series-2":101,"atomic-basics":145,"atomic-energy-radiation":228,"atomic-quantum-basics":143,"methods-green":74,"methods-review-problems":7,"methods-review-answers":16,"optics-homework-combined":31,"optics-homework-5":5,"optics-sample-paper":4,"optics-past-paper-a":6,"ai-homework-combined":37,"ai-final-project-guide":2,"lab-heat-capacity-template":7,"marx-reading-report":26}
 assert decks and all(k in allowed and d["pages"]==allowed[k] for k,d in decks.items())
 seen=set()
 for a in archives:

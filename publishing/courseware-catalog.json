@@ -142,6 +142,107 @@
             ]
           }
         ]
+      },
+      {
+        "title": "课程作业与参考答案",
+        "items": [
+          {
+            "slug": "optics-homework-combined",
+            "title": "光学作业合集（第 1、2、3、6 次及相关答案）",
+            "note": "optics-exam-review",
+            "jump": [
+              [
+                1,
+                "第1次题目"
+              ],
+              [
+                4,
+                "第1次答案"
+              ],
+              [
+                14,
+                "第2次答案（含题目）"
+              ],
+              [
+                25,
+                "第3次题目"
+              ],
+              [
+                27,
+                "第6次题目"
+              ]
+            ]
+          },
+          {
+            "slug": "optics-homework-1",
+            "title": "第 1 次作业：几何光学成像",
+            "note": "n2-04",
+            "asset": "optics-homework-combined",
+            "from": 1,
+            "to": 3,
+            "alias": true
+          },
+          {
+            "slug": "optics-homework-1-answers",
+            "title": "第 1 次作业参考答案",
+            "note": "n2-04",
+            "asset": "optics-homework-combined",
+            "from": 4,
+            "to": 13,
+            "alias": true
+          },
+          {
+            "slug": "optics-homework-2-answers",
+            "title": "第 2 次作业参考答案（含题目）",
+            "note": "n2-04",
+            "asset": "optics-homework-combined",
+            "from": 14,
+            "to": 24,
+            "alias": true
+          },
+          {
+            "slug": "optics-homework-3",
+            "title": "第 3 次作业：几何光学成像",
+            "note": "n2-04",
+            "asset": "optics-homework-combined",
+            "from": 25,
+            "to": 26,
+            "alias": true
+          },
+          {
+            "title": "第 4 次作业",
+            "missing": "资料空间中尚未找到原件"
+          },
+          {
+            "slug": "optics-homework-5",
+            "title": "第 5 次作业：光的电磁理论基础",
+            "note": "n2-01"
+          },
+          {
+            "slug": "optics-homework-6",
+            "title": "第 6 次作业：干涉及偏振",
+            "note": "optics-exam-review",
+            "asset": "optics-homework-combined",
+            "from": 27,
+            "to": 31,
+            "alias": true
+          }
+        ]
+      },
+      {
+        "title": "期末样卷与历年试卷",
+        "items": [
+          {
+            "slug": "optics-sample-paper",
+            "title": "2026 学年第 1 学期光学期末样卷（学生版）",
+            "note": "optics-exam-review"
+          },
+          {
+            "slug": "optics-past-paper-a",
+            "title": "2023 学年第 1 学期光学期末考试 A 卷",
+            "note": "optics-exam-review"
+          }
+        ]
       }
     ]
   },
@@ -361,6 +462,60 @@
                 "Bessel 方程"
               ]
             ]
+          }
+        ]
+      },
+      {
+        "title": "格林函数法",
+        "items": [
+          {
+            "slug": "methods-green",
+            "title": "格林函数（原课件 v3）",
+            "jump": [
+              [
+                3,
+                "基本概念"
+              ],
+              [
+                10,
+                "无界空间"
+              ],
+              [
+                19,
+                "有界区域"
+              ],
+              [
+                35,
+                "第一、第二类边值问题"
+              ],
+              [
+                43,
+                "镜像法"
+              ],
+              [
+                55,
+                "半空间"
+              ],
+              [
+                56,
+                "二维圆域"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "期末复习习题与参考答案",
+        "items": [
+          {
+            "slug": "methods-review-problems",
+            "title": "复习习题（题目版）",
+            "note": "summary-methods"
+          },
+          {
+            "slug": "methods-review-answers",
+            "title": "习题答案（原资料参考解答）",
+            "note": "summary-methods"
           }
         ]
       }
@@ -676,6 +831,101 @@
             "note": "n4-02"
           }
         ]
+      },
+      {
+        "title": "按周查阅原课件（与章节版共用页面，不重复存储）",
+        "items": [
+          {
+            "slug": "complex-week-01",
+            "title": "第一周课件",
+            "note": "n4-01",
+            "asset": "complex-combined",
+            "from": 1,
+            "to": 32,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-02",
+            "title": "第二周课件",
+            "note": "n4-01",
+            "asset": "complex-combined",
+            "from": 33,
+            "to": 65,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-03",
+            "title": "第三周课件",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 66,
+            "to": 95,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-04",
+            "title": "第四周课件",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 96,
+            "to": 110,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-05",
+            "title": "第五周课件",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 111,
+            "to": 141,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-06-residue",
+            "title": "第六周课件 · 留数",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 142,
+            "to": 163,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-06-series",
+            "title": "第六周课件 · 级数",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 164,
+            "to": 177,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-07",
+            "title": "第七周课件",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 178,
+            "to": 210,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-08-residue",
+            "title": "第八周课件 · 留数",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 211,
+            "to": 228,
+            "alias": true
+          },
+          {
+            "slug": "complex-week-08-argument",
+            "title": "第八周课件 · 辐角原理与鲁歇定理",
+            "note": "n4-02",
+            "asset": "complex-combined",
+            "from": 229,
+            "to": 234,
+            "alias": true
+          }
+        ]
       }
     ]
   },
@@ -814,6 +1064,55 @@
             "missing": "该合并课件止于第 12 章；考试专题没有单独原课件"
           }
         ]
+      },
+      {
+        "title": "各章原始作业与期末大作业要求",
+        "items": [
+          {
+            "slug": "ai-homework-combined",
+            "title": "人工智能导论作业合集（空白练习版）",
+            "note": "summary-ai",
+            "jump": [
+              [
+                1,
+                "第一章"
+              ],
+              [
+                6,
+                "第二章"
+              ],
+              [
+                10,
+                "第四章"
+              ],
+              [
+                15,
+                "第五章"
+              ],
+              [
+                18,
+                "第六章"
+              ],
+              [
+                23,
+                "第七章"
+              ],
+              [
+                29,
+                "第八章"
+              ],
+              [
+                34,
+                "第九章"
+              ]
+            ]
+          },
+          {
+            "slug": "ai-final-project-guide",
+            "title": "课程大作业指引",
+            "note": "summary-ai"
+          }
+        ]
       }
     ]
   },
@@ -868,6 +1167,37 @@
             "title": "热学期末复习",
             "note": "n8-01",
             "missing": "保留复习讲稿；手写笔记、导图和后来制作的辅导 PPT 不作教师原课件上架"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lab",
+    "title": "大学物理实验",
+    "groups": [
+      {
+        "title": "实验讲义与报告模板",
+        "items": [
+          {
+            "slug": "lab-heat-capacity-template",
+            "title": "实验 10：气体比热容比测量（空白报告模板）",
+            "note": "summary-lab"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marx",
+    "title": "马克思主义基本原理",
+    "groups": [
+      {
+        "title": "课程作业与写作要求",
+        "items": [
+          {
+            "slug": "marx-reading-report",
+            "title": "读书报告写作要点（教师课件）"
           }
         ]
       }
