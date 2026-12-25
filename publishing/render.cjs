@@ -62,6 +62,12 @@ function validate(file){
  if(![title,subject,body].every(x=>typeof x==="string"&&!!x.trim())||title.length>160||subject.length>48||body.length>800_000)throw new Error("Invalid note fields: "+slug);
  if([title,subject,body].some(x=>privateMatter.test(x)))throw new Error("Private reference detected in "+slug);
  if(duplicate(title,subject))throw new Error("Same title already exists in "+subject+": "+title);
+ // Pages are a coverage checklist, not the structure of a learning note.
+ // Historical revised-* inputs are handled by mandatory thematic integration.
+ if(!require("./thematic-revisions.cjs").isHistoricalRevision(slug)){
+  const pageHeading=/^#{1,6}\s+(?:(?:PDF\s*)?第?\s*\d+\s*页\s*[｜|：:]|PPT\s*第?\s*\d+\s*[页｜|：:]|逐页(?:讲解|总结|笔记|梳理))/gmi;
+  if(pageHeading.test(body))throw Error("Use knowledge-topic headings rather than page-by-page commentary: "+slug);
+ }
  const md=renderer(slug), tokens=md.parse(body,{});
  const heads=[];
  for(let i=0;i<tokens.length;i++){

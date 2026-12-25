@@ -9,3 +9,7 @@ The existing archive is shipped as `course-notes.zip`. Keep it unchanged when ad
 4. Wait for **Publish course notes** on the repository's Actions tab. The note becomes available at `https://linyf85.github.io/course-notes/<slug>.html`. Check the site, then report only verified additions.
 
 This site and all branches of the repository are public. The publishing step doesn't use a browser session or local machine. If a build fails, fix the new entry and retry; the currently deployed site stays readable.
+
+## Course-note quality gate
+
+Use a knowledge-centered structure: chapter question and conceptual map, related theories and their connections, complete assumptions/derivations/proofs, examples and common mistakes, academic and intuitive explanations for difficult points, and a short mind map. Review the source page by page privately for completeness, but do not use page numbers to organize the actual note. Source page references belong after thematic passages. New notes with page-by-page headings fail rendering; the historic revision sources are reorganized into curated thematic groups with exact page coverage before publication.

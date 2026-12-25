@@ -1,5 +1,6 @@
 "use strict";
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
+const {teacherGroups,statsHTML}=require('./thematic-revisions.cjs');
 const numbered={
  'methods-classification':['n1-03','1–7:2|8–24:11|25–50:25|51–67:39|68–97:43|98–102:67'],
  'methods-separation':['n1-02','1–10:4|11–16:8|17–22:14|23–33:20|34–49:27|50–59:39|60–72:45|73–75:58|76–79:55'],
@@ -96,8 +97,10 @@ module.exports=function integrate(site){
    const [range,q,v]=rule.split(':'),[a,b=a]=range.split('–').map(Number);const target=v?q:dest,sec=v||q;
    const chosen=parts.filter(x=>x.p>=a&&x.p<=b);
    if(chosen.length!==b-a+1)throw Error(key+': wrong range '+range+' '+chosen.length);
-   const tag='proof-'+key+'-'+a, label=notable[key+':'+a]||'原课件推导、图解与例题';
-   panel(target,sec,chosen.map(x=>{if(covered.has(x.p))throw Error(key+' duplicate '+x.p);covered.add(x.p);return clean(x.html,key,x.old)}).join(''),tag,label+' · 第 '+(a===b?a:a+'–'+b)+' 页',open.has(key+':'+a));
+   const tag='proof-'+key+'-'+a;
+   for(const x of chosen){if(covered.has(x.p))throw Error(key+' duplicate '+x.p);covered.add(x.p);}
+   const grouped=teacherGroups(key,chosen);
+   panel(target,sec,grouped.html,tag,notable[key+':'+a]||grouped.label,open.has(key+':'+a));
    if(!first)first=target+'.html#'+tag;
   }
   if(covered.size!==parts.length)throw Error(key+' missing pages '+parts.filter(x=>!covered.has(x.p)).map(x=>x.p));
@@ -118,7 +121,7 @@ module.exports=function integrate(site){
   let first;
   for(const [id,chunks] of bins){
    const tag='proof-'+key+'-'+id;
-   panel(target,id,chunks.map(x=>clean(x.html,key,x.old)).join(''),tag,'教材原例、完整步骤与校勘',false);
+   panel(target,id,statsHTML(key,chunks,clean),tag,'知识专题：教材原例、完整步骤与校勘',false);
    if(!first)first=target+'.html#'+tag;
   }
   moved.set('revised-'+key+'.html',first);
@@ -160,7 +163,7 @@ module.exports=function integrate(site){
  }
  const kept=rec.filter(x=>!revisions.has(x.path));
  const newIndex=new Map(kept.map(x=>[x.path,x]));
- const style='<style>.integrated-proof{margin:.8rem 0 1rem}.integrated-proof summary{cursor:pointer}.integrated-proof[open] summary{margin-bottom:1rem}.integrated-proof .integrated-content{min-width:0;overflow-wrap:anywhere}.integrated-subheading{font-size:1.02rem;margin:1.5rem 0 .45rem}.integrated-proof pre{overflow-x:auto}.integrated-proof .math-block{max-width:100%;overflow-x:auto}</style>';
+ const style='<style>.integrated-proof{margin:.8rem 0 1rem}.integrated-proof summary{cursor:pointer}.integrated-proof[open] summary{margin-bottom:1rem}.integrated-proof .integrated-content{min-width:0;overflow-wrap:anywhere}.integrated-subheading{font-size:1.02rem;margin:1.5rem 0 .45rem}.integrated-proof pre{overflow-x:auto}.thematic-unit+.thematic-unit{margin-top:2rem;border-top:1px solid var(--line,#ddd);padding-top:1rem}.thematic-bridge{border-left:3px solid #5288ab;padding-left:.85rem;color:inherit;font-weight:500}.thematic-sources{font-size:.82rem;margin-top:.9rem;opacity:.86}.thematic-sources nav{display:flex;gap:.5rem;flex-wrap:wrap}.thematic-reference{font-size:.8rem;opacity:.72}.source-anchor{display:block;scroll-margin-top:5rem}.integrated-proof .math-block{max-width:100%;overflow-x:auto}</style>';
  const names=['index.html',...kept.filter(r=>typeof r.path==='string'&&/^[a-z0-9-]+\.html$/.test(r.path)).map(r=>r.path)];
  names.push(...fs.readdirSync(site).filter(f=>/^n[1-8]-[0-9]{2}-original\.html$/.test(f)));
  for(const f of new Set(names)){
@@ -169,7 +172,7 @@ module.exports=function integrate(site){
   prune($);$('.sidebar small').text(kept.length+' 篇笔记 · '+new Set(kept.map(r=>r.subject)).size+' 个学科');
   if(f==='index.html'){
    $('.page-header .example-label').text(kept.length+' 篇笔记');
-   $('.study-home p').first().text('校订推导、原题与勘误已按主题融入原笔记。展开对应段落可逐页核对，原版仍可从笔记内打开。');
+   $('.study-home p').first().text('知识概念、推导证明和原例已按主题融入原笔记。课件对应位置仅用于溯源，原版仍可从笔记内打开。');
   }
   if(targets.has(f.replace(/\.html$/,''))){
    $('head').append(style);
@@ -184,5 +187,5 @@ module.exports=function integrate(site){
   write(from,'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+esc(to.split('#')[0])+'"><meta http-equiv="refresh" content="0;url='+esc(to)+'"><title>已并入原课程笔记</title><p>这部分已并入<a href="'+esc(to)+'">原课程笔记</a>。</p></html>');
  }
  fs.writeFileSync(path.join(site,index),JSON.stringify(kept));
- console.log('Merged '+present.length+' revision inputs, '+teacher+' original pages, into '+targets.size+' original notes without parallel entries.');
+ console.log('Merged '+present.length+' revision inputs, '+teacher+' source pages covered by conceptual topics, into '+targets.size+' original notes without parallel entries.');
 };
