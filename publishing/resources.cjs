@@ -43,13 +43,14 @@ function rowLink($,note,short=true){
 function makeReader(o){
  const {slug,title,note,subject,key,from,to,data,jump}=o,count=to-from+1,label=esc(title);
  const multi=from!==1||to!==data.pages;
+ const pdf=`slide-pdfs/${key}.pdf`, nativePDF=fs.existsSync(path.join(site,pdf));
  const slides=Array.from({length:count},(_,i)=>{
    const n=i+1, source=from+i, img=digit(source);
    const [w,h]=data.shapes?.[source]??[data.width,data.height];
    if(!Number.isInteger(w)||!Number.isInteger(h)||w<100||h<100)throw Error("Bad canvas "+key+"/"+img);
    const rel=`slide-assets/${key}/${img}.webp`;
    if(!fs.existsSync(path.join(site,rel)))throw Error("Missing "+rel);
-   return `<figure class="slide-canvas" id="p-${n}" data-slide-page="${n}"><img class="slide-picture" src="${rel}" width="${w}" height="${h}" loading="${n===1?"eager":"lazy"}" decoding="async" alt="${label}，第 ${n} 页资料"><figcaption class="page-caption"><span>第 ${n} 页${multi?", 原件第 "+source+" 页":""}</span><button type="button" data-enlarge="${n}" aria-label="放大第 ${n} 页" hidden>放大</button></figcaption></figure>`;
+   return `<figure class="slide-canvas" id="p-${n}" data-slide-page="${n}"><img class="slide-picture" src="${rel}${nativePDF?"?v=pdf-20261227":""}" width="${w}" height="${h}" loading="${n===1?"eager":"lazy"}" decoding="async" alt="${label}，第 ${n} 页资料"><figcaption class="page-caption"><span>第 ${n} 页${multi?", 原件第 "+source+" 页":""}</span><button type="button" data-enlarge="${n}" aria-label="放大第 ${n} 页" hidden>放大</button></figcaption></figure>`;
  }).join("\n");
  const shortcuts=(jump??[]).map(([p,name])=>{
    if(!Number.isInteger(p)||p<from||p>to)throw Error("Bad chapter anchor "+slug);
@@ -57,7 +58,7 @@ function makeReader(o){
  }).join("");
  const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css?v=library"><script src="slide-reader.js?v=library-end" defer></script></head>
 <body><main class="reader" data-slide-reader>
-<header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回资料目录</a>${note?`<a href="${note}.html">阅读对应笔记</a>`:""}</nav></header>
+<header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读${nativePDF?" · 原生 PDF 导出":""}</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回资料目录</a>${note?`<a href="${note}.html">阅读对应笔记</a>`:""}${nativePDF?`<a href="${pdf}#page=${from}" target="_blank" rel="noopener">打开 PDF 原版</a>`:""}</nav></header>
 ${shortcuts?'<details class="reading-index"><summary>本资料内容速跳</summary><nav aria-label="课件内容">'+shortcuts+'</nav></details>':""}
 <div class="toolbar" aria-label="阅读位置"><span data-counter>第 1 / ${count} 页</span><form class="jump-form"><label for="page">页码</label><input id="page" type="number" min="1" max="${count}" step="1" inputmode="numeric" placeholder="1" aria-label="输入页码" required><button type="submit">跳到</button></form></div>
 <section class="slide-pages" aria-label="全部页面">${slides}</section>

@@ -36,3 +36,8 @@ with tempfile.TemporaryDirectory() as temp:
             f.parent.mkdir(parents=True,exist_ok=True)
             f.write_bytes(data)
 print(f"Verified {len(expected)} approved static images across {len(allowed)} original files")
+
+# Current optics slides are rebuilt from the native PowerPoint PDF export.
+if (root/"optics-pdf-manifest.json").exists():
+    import subprocess
+    subprocess.run([sys.executable,str(root/"prepare-optics-pdf.py"),str(target)],check=True)
