@@ -41,3 +41,8 @@ print(f"Verified {len(expected)} approved static images across {len(allowed)} or
 if (root/"optics-pdf-manifest.json").exists():
     import subprocess
     subprocess.run([sys.executable,str(root/"prepare-optics-pdf.py"),str(target)],check=True)
+
+# Additional reviewed diffraction deck, stored with its verified PDF and image archive.
+if (root/"diffraction-2-manifest.json").exists():
+    import subprocess
+    subprocess.run([sys.executable,str(root/"prepare-diffraction-2.py"),str(target)],check=True)
