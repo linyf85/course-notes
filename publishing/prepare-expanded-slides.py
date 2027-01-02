@@ -46,3 +46,8 @@ if (root/"optics-pdf-manifest.json").exists():
 if (root/"diffraction-2-manifest.json").exists():
     import subprocess
     subprocess.run([sys.executable,str(root/"prepare-diffraction-2.py"),str(target)],check=True)
+
+# Reviewed final-exam documents, with pinned full PDF and image hashes.
+if (root/"atomic-final-review-manifest.json").exists():
+    import subprocess
+    subprocess.run([sys.executable,str(root/"prepare-final-review-20270102.py"),str(target)],check=True)

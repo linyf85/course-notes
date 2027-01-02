@@ -4,6 +4,7 @@ const site=path.resolve(process.argv[2]||"_site");
 const read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8"));
 const old=read("slide-viewer-data.json").decks, add=read("expanded-slide-data.json").decks, decks={...old,...add,...(fs.existsSync(path.join(__dirname,"atomic-slides.json"))?read("atomic-slides.json").decks:{})};
 if(fs.existsSync(path.join(__dirname,"diffraction-2-manifest.json")))Object.assign(decks,read("diffraction-2-manifest.json").decks);
+for(const manifest of ["atomic-final-review-manifest.json","optics-sample-explanations-manifest.json"])if(fs.existsSync(path.join(__dirname,manifest)))Object.assign(decks,read(manifest).decks);
 const groups=read("courseware-catalog.json");
 const open=f=>load(fs.readFileSync(path.join(site,f),"utf8"));
 const write=(f,$)=>fs.writeFileSync(path.join(site,f),$.html());
@@ -59,7 +60,7 @@ function makeReader(o){
  }).join("");
  const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${label} · 课件阅读</title><link rel="stylesheet" href="slide-reader.css?v=library"><script src="slide-reader.js?v=library-end" defer></script></head>
 <body><main class="reader" data-slide-reader>
-<header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读${nativePDF?(key==="optics-diffraction-2"?" · PDF 导出":" · 原生 PDF 导出"):""}</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回资料目录</a>${note?`<a href="${note}.html">阅读对应笔记</a>`:""}${nativePDF?`<a href="${pdf}#page=${from}" target="_blank" rel="noopener">打开 PDF 原版</a>`:""}</nav></header>
+<header class="slide-head"><div><h1>${label}</h1><p>${esc(subject)} · 共 ${count} 页${multi?" · 原件第 "+from+"–"+to+" 页":""} · 向下滚动连续阅读${nativePDF?(["optics-diffraction-2","atomic-final-review","optics-sample-explanations"].includes(key)?" · PDF 导出":" · 原生 PDF 导出"):""}</p></div><nav class="slide-links" aria-label="返回入口"><a href="resources.html#${slug}">返回资料目录</a>${note?`<a href="${note}.html">阅读对应笔记</a>`:""}${nativePDF?`<a href="${pdf}#page=${from}" target="_blank" rel="noopener">打开 PDF 原版</a>`:""}</nav></header>
 ${shortcuts?'<details class="reading-index"><summary>本资料内容速跳</summary><nav aria-label="课件内容">'+shortcuts+'</nav></details>':""}
 <div class="toolbar" aria-label="阅读位置"><span data-counter>第 1 / ${count} 页</span><form class="jump-form"><label for="page">页码</label><input id="page" type="number" min="1" max="${count}" step="1" inputmode="numeric" placeholder="1" aria-label="输入页码" required><button type="submit">跳到</button></form></div>
 <section class="slide-pages" aria-label="全部页面">${slides}</section>
